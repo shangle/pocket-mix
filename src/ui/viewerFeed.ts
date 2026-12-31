@@ -364,16 +364,27 @@ export class ViewerFeed {
     tr.subEl.classList.toggle('over', stats.totalChars > POCKET_CAP_CHARS);
   }
 
+  private syncAudioToVisibleIndex(idx: number): void {
+    if (!this.audioUnlocked || document.body.classList.contains('mode-play')) return;
+    const tr = this.visibleTracks[idx];
+    if (!tr) return;
+    if (!this.engine.isSameCartridge(tr.cart) || !this.engine.isPlaying) {
+      this.engine.pause();
+      this.engine.loadCartridge(tr.cart, true);
+      void this.engine.play(0);
+    }
+  }
+
   public scrollToTrackId(trackId: number, instant = false): void {
     let idx = this.visibleTracks.findIndex((t) => t.id === trackId);
     if (idx === -1) {
       this.setChannel('all', false);
       idx = this.visibleTracks.findIndex((t) => t.id === trackId);
     }
-    if (idx >= 0) this.scrollToVisibleIndex(idx, instant);
+    if (idx >= 0) this.scrollToVisibleIndex(idx, instant, false);
   }
 
-  public scrollToVisibleIndex(idx: number, instant = false): void {
+  public scrollToVisibleIndex(idx: number, instant = false, syncAudio = true): void {
     if (!this.visibleTracks.length) return;
     const clamped = Math.max(0, Math.min(this.visibleTracks.length - 1, idx));
     const slide = this.visibleTracks[clamped]?.slide;
@@ -388,6 +399,9 @@ export class ViewerFeed {
       this.activeIndex = clamped;
       this.updateNav();
       slide.scrollIntoView({ behavior: 'smooth' });
+    }
+    if (syncAudio) {
+      this.syncAudioToVisibleIndex(clamped);
     }
   }
 
@@ -443,27 +457,27 @@ export class ViewerFeed {
     });
 
     let scrollTimer: number | null = null;
+    const onScrollSettled = () => {
+      if (performance.now() < this.progScrollLockUntil) return;
+      const h = this.scroller.clientHeight || 1;
+      const idx = Math.round(this.scroller.scrollTop / h);
+      if (idx >= 0 && idx < this.visibleTracks.length) {
+        if (idx !== this.activeIndex) {
+          this.activeIndex = idx;
+          this.updateNav();
+        }
+        this.syncAudioToVisibleIndex(idx);
+      }
+    };
     this.scroller.addEventListener(
       'scroll',
       () => {
         if (scrollTimer !== null) clearTimeout(scrollTimer);
-        scrollTimer = window.setTimeout(() => {
-          if (performance.now() < this.progScrollLockUntil) return;
-          const h = this.scroller.clientHeight || 1;
-          const idx = Math.round(this.scroller.scrollTop / h);
-          if (idx !== this.activeIndex && idx >= 0 && idx < this.visibleTracks.length) {
-            this.activeIndex = idx;
-            this.updateNav();
-            if (this.audioUnlocked && !document.body.classList.contains('mode-play')) {
-              this.engine.pause();
-              this.engine.loadCartridge(this.visibleTracks[idx].cart, true);
-              this.engine.play(0);
-            }
-          }
-        }, 90);
+        scrollTimer = window.setTimeout(onScrollSettled, 90);
       },
       { passive: true }
     );
+    this.scroller.addEventListener('scrollend', onScrollSettled, { passive: true });
 
     this.scroller.addEventListener(
       'wheel',
