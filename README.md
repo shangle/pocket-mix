@@ -11,7 +11,7 @@
 Every **Pocket Mix cartridge** is completely self-contained inside the URL fragment (`#v1.` or `#e1.`)—no backend, no database, no accounts, and no asset downloads. Music, knowledge, and life should be free.
 
 - **Full-Screen Mobile-First Broadcast Feed**: Edge-to-edge vertical 9:16 visuals on phones with a clean floating icon-only rail (`DECK`, `QR`, `MIX`, `SND`, `HELP`) and a smooth GPU-accelerated transition directly into the playable PM-06 hardware deck.
-- **Demoscene WebGL1 + 2D Engine**: A single shared offscreen WebGL1 renderer powers 24 radically different visual worlds—3D raymarched cyber tunnels, torchlit stone corridors, megacity flythroughs, chrome liquid metaballs, Mode-7 highways, 1-bit Swiss Bayer-dithered paper posters, Voronoi stained glass, Julia fractals, sumi-e ink marbles, spinning vinyl grooves, daylight ocean caustics, and audio-reactive vector oscilloscopes.
+- **Pocket Cinema (`mv`) URL-Native Music Videos**: All 24 tracks are individually directed 4-scene animated short-form music videos—with articulated characters, speech bubbles, kinetic story captions, camera moves, weather, film grades (`vhs`, `crt`, `8bit`, `cinema`, `noir`, `riso`), and scene transitions—layered over atmospheric WebGL1 sky shaders. Every single video + full song + playable 6×4 deck compresses cleanly to **1,494–1,944 chars** inside a single QR-scannable `#v1.` URL.
 - **Real-time Web Audio Synthesizer (`ZzFXM+`)**: Four voice sub-buses with stereo panning, phone-audible saturated bass, kick-to-bass micro-sidechain ducking, low-pass pluck envelopes, stereo chorus, multi-kit percussion, and momentary **Punch-In FX** (`stutter`, `stop`, `sweep`, `drop`, `crush`, `dub`).
 - **3 Physical Hardware Editions**:
   - `0` — **TE Stone** (warm light industrial chassis)
@@ -114,7 +114,7 @@ src/
 ├── styles/      # Teenage Engineering skeuomorphic hardware CSS across all 3 skins & mobile layouts
 ├── types/       # Shared Cartridge, DeckModule, FX, DIP, and GolfStats types
 ├── ui/          # 3D-flip chassis shell, full-screen broadcast feed & interactive Field Boot tutorial
-├── visual/      # Shared offscreen WebGL1 shader runner & 2D SVG/physics rig renderer
+├── visual/      # Shared offscreen WebGL1 sky runner, Pocket Cinema 2D story engine & rig renderer
 └── main.ts      # App bootstrap, URL fragment loading, and state orchestration
 ```
 

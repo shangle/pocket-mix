@@ -18,6 +18,7 @@ import {
   triggerRigNote,
   type RigInstance
 } from './visual/rigRenderer';
+import { createCinemaState, renderCinema2D } from './visual/cinemaRenderer';
 import { ViewerFeed } from './ui/viewerFeed';
 import { ChassisShell } from './ui/chassisShell';
 import { TutorialOverlay } from './ui/tutorialOverlay';
@@ -56,6 +57,7 @@ let playMode = false;
 let transitionUntil = 0;
 let activePlayTrackId = -1;
 let playRigInst: RigInstance | null = null;
+let playCinemaState = createCinemaState();
 let playSparkFx = false;
 let playDips: DipState = { hyper: false, slow: false, crush: false, mirror: false };
 let encodeDebounce: number | null = null;
@@ -141,6 +143,7 @@ function mountPlayCartridge(cart: Cartridge): void {
   engine.loadCartridge(cart, true);
   chassis.loadCartridge(cart);
   playRigInst = createRigInstance(cart, engine.getExtracted());
+  playCinemaState = createCinemaState();
   chassis.deck.setComboDisplay(0);
 }
 
@@ -399,6 +402,23 @@ function frame(nowMs: number): void {
         c2: actColors.c2,
         c3: actColors.c3
       });
+
+      if (tr.cart.mv && tr.cart.mv.length > 0) {
+        renderCinema2D(
+          playCtx,
+          cssW,
+          cssH,
+          t,
+          dt,
+          p.duration,
+          engine.getEffectiveBpm(),
+          tr.cart,
+          actColors,
+          ve,
+          playCinemaState,
+          cssH < 280
+        );
+      }
 
       renderGenericRig2D(playCtx, cssW, cssH, t, dt, playRigInst, engine.getExtracted(), actColors, {
         isIdle: false,

@@ -1,6 +1,8 @@
 import {
   type CapColorToken,
   type Cartridge,
+  type CinemaActor,
+  type CinemaScene,
   type DeckModule,
   type GolfStats,
   type LayoutTuple,
@@ -71,6 +73,39 @@ async function inflateBytes(compressed: Uint8Array): Promise<Uint8Array> {
   return new Uint8Array(buf);
 }
 
+function r2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+function compactCinemaForEncode(mv: CinemaScene[]): CinemaScene[] {
+  return mv.map((sc) => {
+    const out: CinemaScene = { t: r2(sc.t), cast: [] };
+    if (sc.env) out.env = sc.env;
+    if (sc.cam && sc.cam !== 'static') out.cam = sc.cam;
+    if (sc.tr && sc.tr !== 'cut') out.tr = sc.tr;
+    if (sc.fx && sc.fx !== 'clean') out.fx = sc.fx;
+    if (sc.txt) out.txt = sc.txt;
+    if (sc.sub) out.sub = sc.sub;
+    if (sc.ts) out.ts = sc.ts;
+    if (sc.wx) out.wx = sc.wx;
+    out.cast = (sc.cast || []).map((a) => {
+      const ca: CinemaActor = { s: a.s, p: [r2(a.p[0]), r2(a.p[1])] };
+      if (a.to) ca.to = [r2(a.to[0]), r2(a.to[1])];
+      if (a.z !== undefined && a.z !== 1) ca.z = r2(a.z);
+      if (a.z2 !== undefined) ca.z2 = r2(a.z2);
+      if (a.r !== undefined && a.r !== 0) ca.r = Math.round(a.r);
+      if (a.fl) ca.fl = 1;
+      if (a.c) ca.c = a.c;
+      if (a.c2) ca.c2 = a.c2;
+      if (a.v !== undefined && a.v !== 0) ca.v = a.v;
+      if (a.a && a.a !== 'idle') ca.a = a.a;
+      if (a.say) ca.say = a.say;
+      return ca;
+    });
+    return out;
+  });
+}
+
 /** Strip runtime-only keys (like module `id`) before serializing into compact URL payloads */
 export function sanitizeCartridgeForEncode(cart: Cartridge): Cartridge {
   const clean: Cartridge = {
@@ -96,9 +131,12 @@ export function sanitizeCartridgeForEncode(cart: Cartridge): Cartridge {
       if (mod.n !== undefined) m.n = mod.n;
       if (mod.l !== undefined && mod.l !== '') m.l = mod.l;
       if (mod.c !== undefined) m.c = mod.c;
-      if (mod.val !== undefined) m.val = Math.round(mod.val * 100) / 100;
+      if (mod.val !== undefined) m.val = r2(mod.val);
       return m;
     });
+  }
+  if (cart.mv && cart.mv.length > 0) {
+    clean.mv = compactCinemaForEncode(cart.mv);
   }
   return clean;
 }
@@ -121,7 +159,82 @@ function sanitizeLayout(raw: unknown): LayoutTuple {
   if (type === 'ring') return ['ring', nums(1, 0.5), nums(2, 0.5), nums(3, 0.32), nums(4, 0.2), nums(5, 0.15)];
   if (type === 'stairs') return ['stairs', nums(1, 0.15), nums(2, 0.85), nums(3, 0.65), nums(4, 0.35)];
   if (type === 'grid') return ['grid', Math.max(1, Math.min(16, Math.round(nums(1, 4)))), nums(2, 0.2), nums(3, 0.8), nums(4, 0.3), nums(5, 0.7)];
+  if (type === 'spiral') return ['spiral', nums(1, 0.5), nums(2, 0.5), nums(3, 0.08), nums(4, 0.4), nums(5, 1.5), nums(6, 0.6)];
+  if (type === 'wave') return ['wave', nums(1, 0.14), nums(2, 0.86), nums(3, 0.5), nums(4, 0.1), nums(5, 1.2)];
   return ['row', 0.15, 0.85, 0.5];
+}
+
+function sanitizeToken(v: unknown, maxLen = 18): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  const clean = v.replace(/[^a-zA-Z0-9_-]/g, '').slice(0, maxLen);
+  return clean || undefined;
+}
+
+function sanitizeActorColor(v: unknown): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  const s = v.trim();
+  if (s === 'c1' || s === 'c2' || s === 'c3') return s;
+  return HEX_COLOR_RE.test(s) ? s : undefined;
+}
+
+function sanitizeCinema(raw: unknown): CinemaScene[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: CinemaScene[] = [];
+  for (const item of raw.slice(0, 8)) {
+    if (!item || typeof item !== 'object') continue;
+    const sc = item as Partial<CinemaScene>;
+    const cast: CinemaActor[] = [];
+    if (Array.isArray(sc.cast)) {
+      for (const act of sc.cast.slice(0, 10)) {
+        if (!act || typeof act !== 'object') continue;
+        const a = act as Partial<CinemaActor>;
+        const s = sanitizeToken(a.s, 18);
+        if (!s || !Array.isArray(a.p) || a.p.length < 2) continue;
+        const cleanA: CinemaActor = {
+          s,
+          p: [sanitizeFiniteNumber(a.p[0], 0.5, -0.5, 1.5), sanitizeFiniteNumber(a.p[1], 0.5, -0.5, 1.5)]
+        };
+        if (Array.isArray(a.to) && a.to.length >= 2) {
+          cleanA.to = [sanitizeFiniteNumber(a.to[0], cleanA.p[0], -0.5, 1.5), sanitizeFiniteNumber(a.to[1], cleanA.p[1], -0.5, 1.5)];
+        }
+        if (typeof a.z === 'number' && Number.isFinite(a.z)) cleanA.z = sanitizeFiniteNumber(a.z, 1, 0.15, 4);
+        if (typeof a.z2 === 'number' && Number.isFinite(a.z2)) cleanA.z2 = sanitizeFiniteNumber(a.z2, 1, 0.15, 4);
+        if (typeof a.r === 'number' && Number.isFinite(a.r)) cleanA.r = sanitizeFiniteNumber(a.r, 0, -720, 720);
+        if (a.fl) cleanA.fl = 1;
+        const c = sanitizeActorColor(a.c);
+        if (c) cleanA.c = c;
+        const c2 = sanitizeActorColor(a.c2);
+        if (c2) cleanA.c2 = c2;
+        if (typeof a.v === 'number' && Number.isFinite(a.v)) cleanA.v = Math.max(0, Math.min(3, Math.round(a.v)));
+        const anim = sanitizeToken(a.a, 14);
+        if (anim) cleanA.a = anim;
+        if (typeof a.say === 'string' && a.say.trim()) cleanA.say = a.say.trim().slice(0, 22);
+        cast.push(cleanA);
+      }
+    }
+    const cleanSc: CinemaScene = {
+      t: sanitizeFiniteNumber(sc.t, 0, 0, 1),
+      cast
+    };
+    const env = sanitizeToken(sc.env, 18);
+    if (env) cleanSc.env = env;
+    const cam = sanitizeToken(sc.cam, 14);
+    if (cam) cleanSc.cam = cam;
+    const tr = sanitizeToken(sc.tr, 12);
+    if (tr) cleanSc.tr = tr;
+    const fx = sanitizeToken(sc.fx, 12);
+    if (fx) cleanSc.fx = fx;
+    const ts = sanitizeToken(sc.ts, 12);
+    if (ts) cleanSc.ts = ts;
+    const wx = sanitizeToken(sc.wx, 12);
+    if (wx) cleanSc.wx = wx;
+    if (typeof sc.txt === 'string' && sc.txt.trim()) cleanSc.txt = sc.txt.trim().slice(0, 28);
+    if (typeof sc.sub === 'string' && sc.sub.trim()) cleanSc.sub = sc.sub.trim().slice(0, 34);
+    out.push(cleanSc);
+  }
+  if (out.length === 0) return undefined;
+  out.sort((a, b) => a.t - b.t);
+  return out;
 }
 
 function sanitizeDeck(raw: unknown): DeckModule[] | undefined {
@@ -262,7 +375,8 @@ export function normalizeCartridge(raw: unknown): Cartridge {
     rigs,
     g: typeof c.g === 'string' ? c.g.slice(0, 12000) : 'void main(){gl_FragColor=vec4(u_c1,1.0);}',
     skin: skinVal,
-    deck: sanitizeDeck(c.deck)
+    deck: sanitizeDeck(c.deck),
+    mv: sanitizeCinema(c.mv)
   };
 }
 
@@ -391,7 +505,7 @@ export async function measureGolfStats(cart: Cartridge, hashStr: string): Promis
   const clean = sanitizeCartridgeForEncode(cart);
   const [audioCh, rigCh, glslCh, deckCh] = await Promise.all([
     measureSectionChars({ bpm: clean.bpm, spb: clean.spb, i: clean.i, p: clean.p, s: clean.s }),
-    measureSectionChars({ t: clean.t, acts: clean.acts, shapes: clean.shapes, rigs: clean.rigs }),
+    measureSectionChars({ t: clean.t, acts: clean.acts, shapes: clean.shapes, rigs: clean.rigs, mv: clean.mv }),
     measureSectionChars({ g: clean.g }),
     clean.deck && clean.deck.length ? measureSectionChars({ deck: clean.deck }) : Promise.resolve(0)
   ]);

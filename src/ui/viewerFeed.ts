@@ -4,6 +4,7 @@ import { MIXTAPE_CHANNELS, type MixChannelId } from '../cartridges/presets';
 import { escapeHtml } from '../codec/cartridgeCodec';
 import { extractNotesFromCartridge, ZzfxmEngine } from '../audio/zzfxmEngine';
 import { createRigInstance, getInterpolatedActColors, renderGenericRig2D, type RigInstance } from '../visual/rigRenderer';
+import { createCinemaState, renderCinema2D, type CinemaState } from '../visual/cinemaRenderer';
 import { sharedWebGL } from '../visual/webglRunner';
 
 export interface ViewerTrack {
@@ -13,6 +14,7 @@ export interface ViewerTrack {
   cart: Cartridge;
   extracted: ExtractedSong;
   rigInst: RigInstance;
+  cinemaState: CinemaState;
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
   stats: GolfStats;
@@ -122,6 +124,7 @@ export class ViewerFeed {
     const id = this.nextTrackId++;
     const extracted = extractNotesFromCartridge(cart);
     const rigInst = createRigInstance(cart, extracted);
+    const cinemaState = createCinemaState();
     const skin = cart.skin ?? 0;
 
     const slide = document.createElement('section');
@@ -198,6 +201,7 @@ export class ViewerFeed {
       cart,
       extracted,
       rigInst,
+      cinemaState,
       canvas,
       ctx,
       stats,
@@ -353,6 +357,7 @@ export class ViewerFeed {
     tr.slide.dataset.skin = String(cart.skin ?? 0);
     tr.extracted = extractNotesFromCartridge(cart);
     tr.rigInst = createRigInstance(cart, tr.extracted);
+    tr.cinemaState = createCinemaState();
     tr.titleEl.textContent = cart.t;
     tr.playLabelEl.textContent = cart.t;
     tr.subEl.textContent = `${Math.round(cart.bpm)} BPM • ${stats.totalChars.toLocaleString()} ch`;
@@ -545,6 +550,23 @@ export class ViewerFeed {
         c2: actColors.c2,
         c3: actColors.c3
       });
+
+      if (tr.cart.mv && tr.cart.mv.length > 0) {
+        renderCinema2D(
+          tr.ctx,
+          cssW,
+          cssH,
+          t,
+          dt,
+          tr.extracted.duration,
+          tr.cart.bpm,
+          tr.cart,
+          actColors,
+          ve,
+          tr.cinemaState,
+          false
+        );
+      }
 
       renderGenericRig2D(tr.ctx, cssW, cssH, t, dt, tr.rigInst, tr.extracted, actColors, {
         isIdle: false,

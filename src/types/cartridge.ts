@@ -76,6 +76,56 @@ export interface DeckModule {
   val?: number;
 }
 
+export interface CinemaActor {
+  /** Built-in animated sprite key OR custom SVG path key in cart.shapes */
+  s: string;
+  /** Start [x, y] normalized 0..1 */
+  p: [number, number];
+  /** Optional end [x, y] over the scene duration */
+  to?: [number, number];
+  /** Scale multiplier (default 1) */
+  z?: number;
+  /** Optional end scale multiplier */
+  z2?: number;
+  /** Optional rotation in degrees */
+  r?: number;
+  /** Optional horizontal flip (1 = flipped) */
+  fl?: number;
+  /** Primary color: 'c1' | 'c2' | 'c3' | '#hex' */
+  c?: string;
+  /** Secondary accent color */
+  c2?: string;
+  /** Voice reactivity 0..3 (default 0) */
+  v?: number;
+  /** Behavior: 'idle'|'walk'|'run'|'bounce'|'drift'|'dance'|'fly'|'shake'|'spin'|'stalk'|'play' */
+  a?: string;
+  /** Optional short speech bubble / comic SFX callout (<= 22 chars) */
+  say?: string;
+}
+
+export interface CinemaScene {
+  /** Scene start progress 0..1 */
+  t: number;
+  /** Set/world backdrop */
+  env?: string;
+  /** Camera move: 'static'|'pan_r'|'pan_l'|'zoom_in'|'zoom_out'|'dolly'|'handheld'|'tilt_beat'|'shake' */
+  cam?: string;
+  /** Transition into scene: 'cut'|'flash'|'wipe'|'iris'|'glitch'|'fade' */
+  tr?: string;
+  /** Film look: 'clean'|'vhs'|'noir'|'cinema'|'8bit'|'riso'|'crt' */
+  fx?: string;
+  /** Kinetic story caption / title (<= 28 chars) */
+  txt?: string;
+  /** Subtitle / punchline (<= 34 chars) */
+  sub?: string;
+  /** Text style: 'title'|'sub'|'comic'|'hud' */
+  ts?: string;
+  /** Ambient weather: 'rain'|'snow'|'sparks'|'hearts'|'notes'|'confetti'|'speed'|'petals'|'embers'|'stars'|'smoke' */
+  wx?: string;
+  /** Cast of animated actors & props (up to 10 per scene) */
+  cast: CinemaActor[];
+}
+
 export interface Cartridge {
   /** Title */
   t: string;
@@ -101,6 +151,8 @@ export interface Cartridge {
   skin?: number;
   /** Optional 6x4 pegboard modular deck definition */
   deck?: DeckModule[];
+  /** Optional URL-native Pocket Cinema storyboard scenes */
+  mv?: CinemaScene[];
 }
 
 export interface NoteEvent {
