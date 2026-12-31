@@ -2,7 +2,7 @@
 
 **No platform. No server. No EULA. A pirate-signal, Teenage Engineering × Snap Circuits–inspired 6×4 modular synth deck and full-screen vertical broadcast feed where every song, demoscene visual world, hardware skin, and playable instrument rig compresses into a single shareable URL.**
 
-**Live app:** https://shangle.me/pocket-mix/
+**Live app:** https://shangle.me/pocket-mix/ • **Origin Lore & Control Glossary:** [FIELD_MANUAL.md](FIELD_MANUAL.md)
 
 ---
 
@@ -11,14 +11,15 @@
 Every **Pocket Mix cartridge** is completely self-contained inside the URL fragment (`#v1.` or `#e1.`)—no backend, no database, no accounts, and no asset downloads. Music, knowledge, and life should be free.
 
 - **Full-Screen Mobile-First Broadcast Feed**: Edge-to-edge vertical 9:16 visuals on phones with a clean floating icon-only rail (`DECK`, `QR`, `MIX`, `SND`, `HELP`) and a smooth GPU-accelerated transition directly into the playable PM-06 hardware deck.
-- **Pocket Cinema (`mv`) URL-Native Music Videos**: All 24 tracks are individually directed 4-scene animated short-form music videos—with articulated characters, speech bubbles, kinetic story captions, camera moves, weather, film grades (`vhs`, `crt`, `8bit`, `cinema`, `noir`, `riso`), and scene transitions—layered over atmospheric WebGL1 sky shaders. Every single video + full song + playable 6×4 deck compresses cleanly to **1,494–1,944 chars** inside a single QR-scannable `#v1.` URL.
+- **Zero-Bloat URL-Native Procedural Cinema (`mv`)**: All 24 tracks are individually directed 4-scene visual poems & short-form films packed completely inside the `#v1.` URL (**1,313–1,906 chars**, QR-scannable)—with **zero hardcoded clipart sprites or stock backgrounds**. Each film defines its own compact SVG `shapes` + 6 pure math primitives (`ring`, `orb`, `line`, `arc`, `beam`, `wave`) rendered through cached 128×128 procedural textures (`grain`, `halftone`, `paper`, `chrome`, `water`, `chalk`, `crt`), multi-pass filters (`glow`, `chroma`, `echo`, `duotone`, `ink`, `glass`, `neon`, `ripple`, `wake`), rack-focus blur, billowing smoke wakes, and motif-driven color shifting over WebGL1 shaders (`u_pat`, `u_vel`, `u_note`).
+- **24 Distinct Hardware Decks**: Every cartridge ships with its own unique 6×4 modular pegboard archetype—from a 2-button toy deck and calm lullaby chime bar to a 6-key piano, handheld D-pad gamepad, 8-pad MPC, DJ crossfader console, 5-knob modular skiff, and cathedral pipe organ.
 - **Real-time Web Audio Synthesizer (`ZzFXM+`)**: Four voice sub-buses with stereo panning, phone-audible saturated bass, kick-to-bass micro-sidechain ducking, low-pass pluck envelopes, stereo chorus, multi-kit percussion, and momentary **Punch-In FX** (`stutter`, `stop`, `sweep`, `drop`, `crush`, `dub`).
 - **3 Physical Hardware Editions**:
   - `0` — **TE Stone** (warm light industrial chassis)
   - `1` — **Pocket GT Charcoal** (dark anodized shell with satin aluminum QR inlay)
   - `2` — **Playdate Signal Yellow** (bold yellow pocket edition)
 - **Tactile Zero-Asset Foley & Haptics**: Synthesized mechanical clicks, snap-lock thuds, toggle switches, dial ticks, and safe `navigator.vibrate` haptics.
-- **Interactive Field Boot Tutorial**: First-run 5-step guided tour (replayable anytime via `?`) that drives the live app across Feed, Play, Expand, Build, and Dead-Drop QR Share.
+- **Interactive Field Boot Guide (`TOUR | MANUAL`)**: First-run 5-step guided tour (replayable anytime via `?` / `HELP`) plus an embedded `MANUAL` tab with Origin Lore and the canonical Control Glossary (`FEED`, `DECK`, `▶ RUN` / `■ STOP`, `JAM | BUILD`, `REC`, `EXPAND`, `SHARE`, `HATCH`—zero duplicate `PLAY` buttons).
 
 ---
 
@@ -59,7 +60,7 @@ Browse the interleaved `ALL` feed, jump into a dedicated channel (`🔥 VIRAL`, 
 
 The playable instrument sits directly on a **6×4 modular pegboard**:
 
-- **Zero-Rescale `BUILD` Workbench**: Toggle `PLAY / BUILD` to light up open **`+` pegs** directly on the board. A fixed-footprint Workbench Dock (`+ ADD PARTS` / `⚙ EDIT BLOCK`) slides cleanly over the monitor so the physical 6×4 chassis never shifts or rescales.
+- **Zero-Rescale `BUILD` Workbench**: Toggle `JAM | BUILD` to light up open **`+` pegs** directly on the board. A fixed-footprint Workbench Dock (`+ ADD PARTS` / `⚙ EDIT BLOCK`) slides cleanly over the monitor so the physical 6×4 chassis never shifts or rescales.
 - **Snap, Rotate & Resize**: Tap any `+` peg to target it, then tap or drag any part from the tray to snap it in. Select any placed module to rename, recolor, rewire its voice (`V1–V4`), or tap **`↻ ROT / SIZE`** to rotate rectangular faders/pads and cycle pad cap sizes physically.
 - **Full-Screen Chrome-Free Expand (`⤢`)**: Strip away all top/bottom bezels and monitor chrome so the 6×4 instrument grid takes up the entire screen.
 - **Junior Mode & Smart Harmony**: Bar-locked melody stepping and bass-root chord-aware harmony voices so every tap sounds musical right away.

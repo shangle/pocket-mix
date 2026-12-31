@@ -1,14 +1,11 @@
 import type { Cartridge } from '../types/cartridge';
 
-/**
- * PACK 3: CHILL — 6 Individually Directed Pocket Cinema Music Videos
- */
 export const PACK_CHILL: Cartridge[] = [
   {
     "t": "Pocket Pop (2-Btn)",
-    "skin": 0,
     "bpm": 124,
     "spb": 2,
+    "skin": 0,
     "i": [
       [
         0.92,
@@ -258,295 +255,208 @@ export const PACK_CHILL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#f4f1e6",
-        "#ff6b35",
-        "#1c2541"
+        "#f5efe0",
+        "#ff551a",
+        "#1e40af"
       ],
       [
-        0.5,
-        "#f6f4e8",
-        "#19c39b",
-        "#1b2432"
+        0.45,
+        "#f7f2e4",
+        "#10b981",
+        "#ff551a"
+      ],
+      [
+        0.8,
+        "#f3ede0",
+        "#2563eb",
+        "#10b981"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "w": "M-34-34H6A30 30 0 0 1 36-4V34H-6A28 28 0 0 1-34 6Z",
+      "t": "M-32 0A32 32 0 1 1 32 0L16 0A16 16 0 1 0-16 0Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;float b=0.5+0.5*sin(u_beat*3.14);vec2 g=fract(p*vec2(6.0,10.0)+u_time*0.12)-0.5;float d=1.0-smoothstep(0.18,0.26,length(g)-0.06*b);gl_FragColor=vec4(mix(u_c1,u_c2,0.14+0.24*d+0.08*p.y),1.0);}",
+    "g": "void main(){vec2 p=(vUv-.5)*u_res/u_res.y;float d=smoothstep(.3,.26,length(p)-.06*u_v0);gl_FragColor=vec4(mix(mix(u_c1+n2(vUv*50.)*.04,u_c2,d*.2),u_c3,(u_v2+.2)*.15*sin(u_beat+u_pat+u_time+p.x*8.+u_v1+u_v3)),1.);}",
     "deck": [
       {
         "k": "pad",
         "x": 0,
         "y": 0,
-        "w": 2,
-        "h": 2,
+        "w": 3,
+        "h": 3,
         "v": 0,
         "m": "step",
-        "l": "MELODY",
+        "l": "TUNE",
         "c": "o"
       },
       {
         "k": "pad",
-        "x": 2,
+        "x": 3,
         "y": 0,
-        "w": 2,
-        "h": 2,
+        "w": 3,
+        "h": 3,
         "v": 2,
         "m": "harm",
-        "l": "HARM",
+        "l": "CHORD",
         "c": "g"
       },
       {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "POP!"
-      },
-      {
-        "k": "toggle",
-        "x": 4,
-        "y": 1,
+        "k": "knob",
+        "x": 0,
+        "y": 3,
         "w": 1,
         "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
+        "m": "bpm",
+        "l": "BPM",
+        "val": 0.47
+      },
+      {
+        "k": "oled",
+        "x": 1,
+        "y": 3,
+        "w": 2,
+        "h": 1,
+        "m": "scope"
       },
       {
         "k": "toggle",
-        "x": 5,
-        "y": 1,
+        "x": 3,
+        "y": 3,
         "w": 1,
         "h": 1,
         "v": 3,
         "m": "groove",
         "l": "DRUM",
-        "c": "y",
-        "val": 1
+        "c": "y"
       },
       {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
+        "k": "toggle",
+        "x": 4,
+        "y": 3,
         "w": 1,
         "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.47
-      },
-      {
-        "k": "knob",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "k0",
-        "l": "PAPER",
-        "val": 0.52
+        "v": 1,
+        "m": "groove",
+        "l": "BASS",
+        "c": "b"
       },
       {
         "k": "pad",
-        "x": 2,
-        "y": 2,
+        "x": 5,
+        "y": 3,
         "w": 1,
         "h": 1,
         "m": "perf_stutter",
         "l": "STTR",
-        "c": "o"
-      },
-      {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
-        "m": "tone",
-        "l": "TONE",
-        "val": 0.85
+        "c": "c"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "poster",
-        "cam": "dolly",
-        "tr": "iris",
-        "fx": "riso",
-        "txt": "POCKET POP",
-        "sub": "SLEEPY BOT FINDS BEAT",
-        "wx": "stars",
+        "tr": "fade",
+        "gr": "riso",
+        "wx": "dust",
         "cast": [
           {
-            "s": "bot",
+            "s": "w",
             "p": [
-              0.24,
-              0.62
-            ],
-            "to": [
-              0.42,
-              0.62
-            ],
-            "z": 1.15,
-            "c": "c3",
-            "c2": "c2",
-            "a": "walk",
-            "say": "zzz..."
-          },
-          {
-            "s": "boombox",
-            "p": [
-              0.68,
+              0.35,
               0.64
             ],
-            "z": 1.1,
+            "to": [
+              0.35,
+              0.5
+            ],
+            "op": 0,
+            "op2": 0.95,
+            "bl": 10,
+            "bl2": 0,
             "c": "c2",
-            "c2": "c3"
+            "a": "emerge"
+          },
+          {
+            "s": "t",
+            "p": [
+              0.65,
+              0.54
+            ],
+            "op": 0,
+            "op2": 0.95,
+            "bl": 10,
+            "bl2": 0,
+            "c": "c3",
+            "a": "emerge"
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "poster",
-        "cam": "zoom_in",
-        "tr": "flash",
-        "txt": "2-BTN PLAY!",
-        "ts": "comic",
-        "wx": "notes",
-        "cast": [
-          {
-            "s": "bot",
-            "p": [
-              0.38,
-              0.62
-            ],
-            "z": 1.25,
-            "c": "c3",
-            "c2": "c2",
-            "a": "bounce",
-            "say": "BOP!"
-          },
-          {
-            "s": "boombox",
-            "p": [
-              0.64,
-              0.6
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c3",
-            "a": "shake"
-          },
-          {
-            "s": "bolt",
-            "p": [
-              0.2,
-              0.44
-            ],
-            "z": 0.85,
-            "r": -12,
-            "c": "c2",
-            "a": "spin"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "city",
-        "cam": "tilt_beat",
-        "tr": "wipe",
-        "fx": "riso",
-        "txt": "WAKE UP TOWN!",
-        "ts": "sub",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "bot",
-            "p": [
-              0.3,
-              0.62
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "c2": "c2",
-            "a": "dance",
-            "say": "BOUNCE!"
-          },
-          {
-            "s": "cat",
-            "p": [
-              0.54,
-              0.64
-            ],
-            "fl": 1,
-            "c": "#ff6b35",
-            "c2": "c3",
-            "a": "bounce",
-            "say": "MEOW!"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.74,
-              0.42
-            ],
-            "to": [
-              0.58,
-              0.4
-            ],
-            "z": 0.9,
-            "fl": 1,
-            "c": "c2",
-            "a": "fly"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "stage",
-        "cam": "handheld",
-        "tr": "flash",
-        "txt": "BOUNCE PARTY!",
-        "ts": "hud",
+        "cam": "dolly",
         "wx": "confetti",
         "cast": [
           {
-            "s": "bot",
+            "s": "w",
             "p": [
-              0.32,
-              0.6
+              0.36,
+              0.5
             ],
-            "z": 1.3,
+            "c": "c2",
+            "mat": "paper",
+            "flt": "duotone",
+            "a": "pulse",
+            "mc": 1
+          },
+          {
+            "s": "t",
+            "p": [
+              0.64,
+              0.5
+            ],
             "c": "c3",
-            "c2": "c2",
-            "a": "dance",
-            "say": "YAY!"
-          },
+            "v": 2,
+            "mat": "halftone",
+            "flt": "ink",
+            "a": "sway",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.55,
+        "cam": "zoom_in",
+        "wx": "confetti",
+        "cast": [
           {
-            "s": "dancer",
-            "p": [
-              0.68,
-              0.6
-            ],
-            "z": 1.25,
-            "fl": 1,
-            "c": "#ff6b35",
-            "c2": "c3",
-            "a": "bounce"
-          },
-          {
-            "s": "boombox",
+            "s": "t",
             "p": [
               0.5,
-              0.66
+              0.5
             ],
             "z": 1.2,
             "c": "c2",
-            "c2": "c3",
-            "a": "bounce"
+            "mat": "halftone",
+            "flt": "duotone",
+            "a": "leap",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.8,
+        "tr": "fade",
+        "wx": "dust",
+        "cast": [
+          {
+            "s": "w",
+            "p": [
+              0.46,
+              0.5
+            ],
+            "op2": 0,
+            "bl2": 12,
+            "a": "dissolve"
           }
         ]
       }
@@ -554,9 +464,9 @@ export const PACK_CHILL: Cartridge[] = [
   },
   {
     "t": "Lo-Fi Rainy Cat",
-    "skin": 0,
     "bpm": 84,
     "spb": 4,
+    "skin": 0,
     "i": [
       [
         0.85,
@@ -782,304 +692,227 @@ export const PACK_CHILL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#12162e",
-        "#28325c",
-        "#f0a860"
+        "#112",
+        "#e94",
+        "#fec"
       ],
       [
-        0.5,
-        "#3b2848",
-        "#d97b6c",
-        "#ffd68a"
+        0.4,
+        "#123",
+        "#d85",
+        "#fda"
+      ],
+      [
+        0.7,
+        "#223",
+        "#c75",
+        "#edc"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "d": "M0,-34C16,4,16,34,0,34,-16,34,-16,4,0,-34Z",
+      "w": "M-4,36C-18,12,14,0,-2,-16,-14,-28,4,-36,6,-36,-4,-24,16,-8,-4,36Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;vec3 col=mix(u_c1,u_c2,p.y)+u_c3*smoothstep(0.9,0.0,length(p-vec2(0.65,0.7)))*0.25;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv;vec3 c=mix(u_c1,u_c2,.2*fbm(p*3.+u_time*.04)+.1*n2(rot(.1)*p*8.+u_time*.4))+u_c3*smoothstep(.3,.0,length((p-.5)*u_res/u_res.y+vec2(.05*sin(u_time+u_pat),.1)))*(.3+.2*u_v0+.1*(u_v1+u_v2)+.05*u_v3*sin(u_beat));gl_FragColor=vec4(clamp(c,0.,1.),1.);}",
     "deck": [
       {
-        "k": "strip",
+        "k": "knob",
         "x": 0,
         "y": 0,
-        "w": 4,
+        "w": 1,
         "h": 1,
-        "v": 0,
-        "m": "scale",
-        "n": [
-          65,
-          69,
-          72,
-          74
-        ],
-        "l": "RHODES",
-        "c": "c"
+        "m": "decay",
+        "l": "DC"
+      },
+      {
+        "k": "knob",
+        "x": 1,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "tone",
+        "l": "TN"
       },
       {
         "k": "oled",
-        "x": 4,
+        "x": 2,
         "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "LO-FI"
+        "m": "scope"
+      },
+      {
+        "k": "toggle",
+        "x": 4,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "v": 1,
+        "m": "groove",
+        "l": "BS",
+        "c": "b"
+      },
+      {
+        "k": "toggle",
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "v": 3,
+        "m": "groove",
+        "l": "DR",
+        "c": "y"
       },
       {
         "k": "pad",
         "x": 0,
         "y": 1,
         "w": 2,
-        "h": 1,
-        "v": 2,
-        "m": "harm",
-        "l": "COZY",
-        "c": "g"
+        "h": 2,
+        "v": 0,
+        "m": "step",
+        "l": "ML",
+        "c": "o"
       },
       {
         "k": "pad",
         "x": 2,
         "y": 1,
         "w": 2,
-        "h": 1,
-        "m": "perf_dub",
-        "l": "ECHO",
-        "c": "o"
+        "h": 2,
+        "v": 2,
+        "m": "harm",
+        "l": "HM",
+        "c": "g"
       },
       {
-        "k": "toggle",
+        "k": "fader",
         "x": 4,
         "y": 1,
         "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "BEAT",
-        "c": "y",
-        "val": 1
-      },
-      {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.09
-      },
-      {
-        "k": "knob",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
+        "h": 2,
         "m": "k0",
-        "l": "LAMP",
-        "val": 0.55
+        "l": "FG"
       },
       {
         "k": "fader",
         "x": 5,
-        "y": 2,
+        "y": 1,
         "w": 1,
         "h": 2,
-        "m": "tone",
-        "l": "WARM",
-        "val": 0.58
+        "m": "pitch",
+        "l": "PT",
+        "val": 0.5
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 3,
+        "w": 6,
+        "h": 1,
+        "v": 0,
+        "m": "scale",
+        "n": [
+          64,
+          65,
+          67,
+          69,
+          72,
+          74
+        ],
+        "l": "KY"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "rain_window",
-        "wx": "rain",
         "cam": "dolly",
         "tr": "fade",
-        "fx": "vhs",
-        "txt": "Lo-Fi Rainy Cat",
+        "gr": "warm",
+        "wx": "rain",
         "cast": [
           {
-            "s": "cat",
+            "s": "d",
             "p": [
-              0.36,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c3",
-            "c2": "c2",
-            "v": 1,
-            "say": "rainy..."
-          },
-          {
-            "s": "ramen",
-            "p": [
-              0.58,
-              0.62
-            ],
-            "c": "#ffe0a3",
-            "c2": "#d96b43",
-            "a": "bounce"
-          },
-          {
-            "s": "coffee",
-            "p": [
-              0.72,
-              0.64
-            ],
-            "z": 0.85,
-            "c": "c3"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "space",
-        "wx": "stars",
-        "cam": "pan_r",
-        "tr": "iris",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "daydreaming...",
-        "cast": [
-          {
-            "s": "cat",
-            "p": [
-              0.32,
-              0.56
+              0.4,
+              0.2
             ],
             "to": [
               0.4,
-              0.5
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "v": 1,
-            "a": "drift"
-          },
-          {
-            "s": "vinyl",
-            "p": [
-              0.66,
-              0.48
-            ],
-            "z": 1.35,
-            "c": "#1b1b2f",
-            "c2": "c3",
-            "a": "spin"
-          },
-          {
-            "s": "planet",
-            "p": [
-              0.78,
-              0.4
-            ],
-            "z": 0.8,
-            "c": "c2",
-            "c2": "c3",
-            "a": "drift"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "cafe",
-        "wx": "notes",
-        "cam": "tilt_beat",
-        "tr": "wipe",
-        "fx": "vhs",
-        "ts": "sub",
-        "txt": "warm F Maj9",
-        "cast": [
-          {
-            "s": "cat",
-            "p": [
-              0.38,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c3",
-            "v": 1,
-            "a": "bounce",
-            "say": "*purr*"
-          },
-          {
-            "s": "piano",
-            "p": [
-              0.66,
               0.6
             ],
-            "z": 1.15,
-            "c": "#3b2848",
-            "c2": "c3",
-            "a": "play"
-          },
-          {
-            "s": "heart",
-            "p": [
-              0.52,
-              0.42
-            ],
-            "z": 0.75,
-            "c": "c2",
-            "a": "drift"
+            "z2": 1.2,
+            "bl": 8,
+            "bl2": 2,
+            "mat": "water",
+            "flt": "glass"
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "rooftop",
-        "wx": "petals",
-        "cam": "zoom_out",
+        "t": 0.28,
         "tr": "fade",
-        "ts": "sub",
-        "txt": "golden dawn",
+        "gr": "warm",
+        "wx": "rain",
         "cast": [
           {
-            "s": "cat",
+            "s": "ring",
             "p": [
-              0.44,
-              0.6
+              0.5,
+              0.7
             ],
-            "z": 1.3,
+            "z2": 1.5,
+            "op2": 0.3,
             "c": "c3",
-            "c2": "c2",
-            "v": 1,
-            "say": "morning"
-          },
+            "v": 2,
+            "flt": "ripple",
+            "a": "breathe"
+          }
+        ]
+      },
+      {
+        "t": 0.62,
+        "tr": "fade",
+        "gr": "warm",
+        "wx": "mist",
+        "cast": [
           {
-            "s": "coffee",
+            "s": "w",
             "p": [
-              0.64,
-              0.64
-            ],
-            "z": 0.95,
-            "c": "#ffd68a"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.78,
-              0.42
+              0.5,
+              0.6
             ],
             "to": [
-              0.66,
-              0.44
+              0.5,
+              0.4
             ],
-            "z": 0.85,
-            "fl": 1,
+            "bl": 6,
+            "bl2": 2,
             "c": "c3",
-            "a": "fly"
+            "mat": "paper",
+            "flt": "glow",
+            "a": "breathe"
+          }
+        ]
+      },
+      {
+        "t": 0.84,
+        "tr": "fade",
+        "gr": "warm",
+        "wx": "mist",
+        "cast": [
+          {
+            "s": "w",
+            "p": [
+              0.5,
+              0.4
+            ],
+            "op2": 0,
+            "bl2": 16,
+            "c": "c3",
+            "mat": "paper",
+            "a": "dissolve"
           }
         ]
       }
@@ -1087,9 +920,9 @@ export const PACK_CHILL: Cartridge[] = [
   },
   {
     "t": "Music Box Lullaby",
-    "skin": 0,
     "bpm": 96,
     "spb": 3,
+    "skin": 0,
     "i": [
       [
         0.88,
@@ -1284,104 +1117,104 @@ export const PACK_CHILL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#141c3a",
-        "#d4a548",
-        "#f5eedc"
+        "#112",
+        "#ca5",
+        "#eed"
       ],
       [
-        0.5,
-        "#4a3b6e",
-        "#f2c968",
-        "#fff6e0"
+        0.35,
+        "#224",
+        "#eb7",
+        "#ffe"
+      ],
+      [
+        0.75,
+        "#112",
+        "#a85",
+        "#dde"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "h": "M0,-14C12,-34 38,-22 34,2C30,18 12,28 0,36C-12,28 -30,18 -34,2C-38,-22 -12,-34 0,-14Z",
+      "c": "M6,-30C-22,-22 -22,22 6,30C-9,16 -9,-16 6,-30ZM16,-18Q17,-10 25,-9Q17,-8 16,0Q15,-8 7,-9Q15,-10 16,-18Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;vec3 c=mix(u_c1,vec3(0.24,0.18,0.38),p.y);float s=fract(sin(dot(floor(gl_FragCoord.xy*0.25),vec2(12.9,78.2)))*4375.5);c+=u_c3*step(0.994,s)*0.7;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;float m=fbm(rot(u_time*.04+u_pat*.2)*p*2.+u_time*.03),r=length(p),h=pow(max(0.,1.-r*1.2),2.),w=.5+.5*sin(r*12.-u_beat*1.5);vec3 c=mix(u_c1,u_c2,(m+h)*.4+u_v2*.2)+u_c3*(h*.4+w*h*u_v0*.3+n2(p*6.)*.06*(u_v1+u_v3));gl_FragColor=vec4(clamp(c,0.,1.),1.);}",
     "deck": [
       {
-        "k": "pad",
+        "k": "strip",
         "x": 0,
         "y": 0,
-        "w": 2,
+        "w": 4,
         "h": 2,
-        "v": 0,
-        "m": "step",
-        "l": "WIND-UP",
-        "c": "c"
+        "m": "scale",
+        "n": [
+          74,
+          79,
+          81,
+          83,
+          84,
+          86
+        ],
+        "l": "CHIME"
       },
       {
         "k": "pad",
-        "x": 2,
+        "x": 4,
         "y": 0,
         "w": 2,
         "h": 2,
         "v": 2,
         "m": "harm",
-        "l": "CHIME",
-        "c": "g"
-      },
-      {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "WALTZ"
+        "l": "HARM",
+        "c": "c"
       },
       {
         "k": "pad",
-        "x": 4,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_dub",
-        "l": "ECHO",
-        "c": "b"
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "knob",
         "x": 0,
         "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.2
+        "w": 2,
+        "h": 2,
+        "v": 0,
+        "m": "step",
+        "l": "LULLABY"
       },
       {
-        "k": "knob",
-        "x": 1,
+        "k": "oled",
+        "x": 2,
         "y": 2,
-        "w": 1,
+        "w": 2,
         "h": 1,
-        "v": 0,
-        "m": "decay",
-        "l": "TAIL",
-        "val": 0.72
+        "m": "scope"
       },
       {
         "k": "knob",
         "x": 2,
-        "y": 2,
+        "y": 3,
         "w": 1,
         "h": 1,
-        "m": "k0",
-        "l": "BRASS",
-        "val": 0.6
+        "m": "bpm",
+        "val": 0.2
+      },
+      {
+        "k": "knob",
+        "x": 3,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "m": "decay",
+        "val": 0.7
+      },
+      {
+        "k": "toggle",
+        "x": 4,
+        "y": 2,
+        "w": 1,
+        "h": 2,
+        "v": 1,
+        "m": "groove",
+        "l": "BASS",
+        "c": "b"
       },
       {
         "k": "fader",
@@ -1390,217 +1223,98 @@ export const PACK_CHILL: Cartridge[] = [
         "w": 1,
         "h": 2,
         "m": "tone",
-        "l": "SOFT",
-        "val": 0.72
+        "l": "TONE",
+        "val": 0.7
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "clockwork",
-        "cam": "zoom_in",
-        "tr": "iris",
-        "fx": "cinema",
-        "txt": "Music Box",
-        "wx": "notes",
+        "tr": "fade",
+        "gr": "warm",
+        "wx": "mist",
         "cast": [
           {
-            "s": "dancer",
+            "s": "h",
             "p": [
-              0.38,
-              0.6
+              0.5,
+              0.5
             ],
-            "to": [
-              0.46,
-              0.56
-            ],
-            "c": "c3",
-            "c2": "c2",
-            "a": "dance",
-            "say": "1-2-3~"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.62,
-              0.6
-            ],
-            "to": [
-              0.54,
-              0.56
-            ],
-            "fl": 1,
-            "c": "c2",
-            "c2": "c3",
-            "v": 1,
-            "a": "dance"
-          },
-          {
-            "s": "bell",
-            "p": [
-              0.22,
-              0.44
-            ],
-            "z": 0.8,
-            "r": -10,
-            "c": "c2",
-            "a": "shake"
+            "op": 0,
+            "op2": 0.82,
+            "bl": 14,
+            "bl2": 2,
+            "flt": "glass glow",
+            "a": "emerge"
           }
         ]
       },
       {
-        "t": 0.25,
-        "env": "clockwork",
-        "cam": "tilt_beat",
-        "tr": "wipe",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "golden gears",
-        "wx": "notes",
+        "t": 0.28,
+        "gr": "warm",
+        "wx": "dust",
         "cast": [
           {
-            "s": "dancer",
+            "s": "h",
             "p": [
-              0.32,
-              0.56
+              0.5,
+              0.5
             ],
-            "to": [
-              0.48,
-              0.52
-            ],
-            "r": 5,
-            "c": "c3",
-            "c2": "c2",
-            "a": "spin"
+            "op": 0.82,
+            "mat": "paper",
+            "flt": "glass glow ripple",
+            "a": "breathe",
+            "mc": 1
           },
           {
-            "s": "dancer",
+            "s": "c",
             "p": [
-              0.54,
-              0.56
+              0.35,
+              0.38
             ],
-            "to": [
-              0.68,
-              0.58
-            ],
-            "fl": 1,
-            "r": -5,
-            "c": "c2",
-            "c2": "c3",
+            "z": 0.6,
             "v": 2,
-            "a": "dance"
-          },
-          {
-            "s": "cat",
-            "p": [
-              0.8,
-              0.66
-            ],
-            "z": 0.75,
-            "fl": 1,
-            "c": "c3",
-            "a": "bounce"
+            "flt": "ripple",
+            "a": "sway"
           }
         ]
       },
       {
-        "t": 0.5,
-        "env": "snow_village",
-        "cam": "dolly",
-        "tr": "fade",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "quiet snow",
-        "wx": "snow",
+        "t": 0.62,
+        "gr": "warm",
+        "wx": "mist",
         "cast": [
           {
-            "s": "dancer",
+            "s": "h",
             "p": [
-              0.36,
-              0.62
-            ],
-            "to": [
               0.5,
-              0.58
+              0.5
             ],
-            "c": "c3",
-            "c2": "c2",
-            "a": "dance"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.74,
-              0.44
-            ],
-            "to": [
-              0.62,
-              0.42
-            ],
-            "z": 0.75,
-            "fl": 1,
-            "c": "c3",
-            "a": "fly"
-          },
-          {
-            "s": "piano",
-            "p": [
-              0.72,
-              0.66
-            ],
-            "z": 0.9,
-            "c": "c2",
-            "c2": "c3",
-            "a": "play"
+            "op": 0.82,
+            "mat": "paper",
+            "flt": "glass glow ripple",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "space",
-        "cam": "zoom_out",
+        "t": 0.82,
         "tr": "fade",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "sweet dreams",
-        "wx": "stars",
+        "gr": "warm",
+        "wx": "mist",
         "cast": [
           {
-            "s": "dancer",
+            "s": "h",
             "p": [
-              0.46,
-              0.56
-            ],
-            "to": [
               0.5,
-              0.48
+              0.5
             ],
-            "z2": 0.7,
-            "r": -8,
-            "c": "c3",
-            "c2": "c2",
-            "a": "drift",
-            "say": "goodnight"
-          },
-          {
-            "s": "planet",
-            "p": [
-              0.24,
-              0.42
-            ],
-            "z": 1.1,
-            "c": "c2",
-            "c2": "c1",
-            "a": "spin"
-          },
-          {
-            "s": "heart",
-            "p": [
-              0.76,
-              0.44
-            ],
-            "z": 0.7,
-            "c": "c2"
+            "op": 0.82,
+            "op2": 0,
+            "bl": 2,
+            "bl2": 18,
+            "flt": "glow",
+            "a": "dissolve"
           }
         ]
       }
@@ -1608,9 +1322,9 @@ export const PACK_CHILL: Cartridge[] = [
   },
   {
     "t": "Tropical Steelpan",
-    "skin": 2,
     "bpm": 114,
     "spb": 4,
+    "skin": 2,
     "i": [
       [
         0.92,
@@ -1840,20 +1554,29 @@ export const PACK_CHILL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#14c8d8",
-        "#ff6b5a",
-        "#ffd84d"
+        "#09a",
+        "#d72",
+        "#fe7"
       ],
       [
         0.5,
-        "#ff8c42",
-        "#ff3e6c",
-        "#ffe066"
+        "#1bc",
+        "#e93",
+        "#ff9"
+      ],
+      [
+        0.84,
+        "#4cd",
+        "#ea6",
+        "#ffe"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "petal": "M0,-44Q16,-14 44,0 16,14 0,44-16,14-44,0-16,-14 0,-44Z",
+      "crest": "M-44,12Q-24,-34 0,-18 24,-38 44,6 20,28 0,14-20,28-44,12Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;float w=0.02*sin(u.x*10.0+u_time*2.0);vec3 k=mix(u_c2,u_c1,smoothstep(0.15,0.85,u.y+w));float s=1.0-smoothstep(0.02,0.28,length(u-vec2(0.75,0.72)));k=mix(k,u_c3,s*0.8);gl_FragColor=vec4(clamp(k,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;float d=length(p),c=fbm(rot(u_time*.1+u_pat)*p*4.+u_time*.2),w=pow(max(0.,1.-abs(c-.5)*3.),2.)+(1.+sin(d*22.-u_beat*3.-u_v0*2.))*max(0.,.5-d);gl_FragColor=vec4(clamp(u_c1+u_c2*u_v1*.25+u_c3*w*(.4+.3*(u_v2+u_v3)),0.,1.),1.);}",
     "deck": [
       {
         "k": "strip",
@@ -1861,16 +1584,14 @@ export const PACK_CHILL: Cartridge[] = [
         "y": 0,
         "w": 4,
         "h": 1,
-        "v": 0,
+        "v": 2,
         "m": "scale",
         "n": [
-          77,
-          79,
-          81,
-          84
+          65,
+          69,
+          72
         ],
-        "l": "PAN",
-        "c": "y"
+        "c": "g"
       },
       {
         "k": "oled",
@@ -1878,8 +1599,7 @@ export const PACK_CHILL: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "SUN"
+        "m": "scope"
       },
       {
         "k": "pad",
@@ -1887,270 +1607,169 @@ export const PACK_CHILL: Cartridge[] = [
         "y": 1,
         "w": 2,
         "h": 1,
-        "v": 0,
-        "m": "step",
-        "l": "CALYPSO",
-        "c": "o"
+        "v": 2,
+        "m": "harm",
+        "l": "HARM",
+        "c": "g"
+      },
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "v": 2,
+        "m": "chord",
+        "n": [
+          65,
+          69,
+          72
+        ],
+        "l": "FMJ"
       },
       {
         "k": "pad",
         "x": 2,
         "y": 1,
         "w": 2,
-        "h": 1,
-        "m": "perf_dub",
-        "l": "ECHO",
-        "c": "g"
+        "h": 2,
+        "v": 0,
+        "m": "step",
+        "l": "MELODY",
+        "c": "y"
       },
       {
-        "k": "toggle",
+        "k": "pad",
         "x": 4,
         "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
+        "w": 2,
         "h": 1,
         "v": 3,
-        "m": "groove",
-        "l": "SHKR",
-        "c": "y",
-        "val": 1
+        "n": 56,
+        "l": "BELL",
+        "c": "o",
+        "m": "note"
       },
       {
-        "k": "knob",
+        "k": "pad",
+        "x": 4,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "v": 1,
+        "n": 41,
+        "l": "BASS",
+        "c": "b",
+        "m": "note"
+      },
+      {
+        "k": "strip",
         "x": 0,
-        "y": 2,
-        "w": 1,
+        "y": 3,
+        "w": 6,
         "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.37
-      },
-      {
-        "k": "knob",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "k0",
-        "l": "WAVE",
-        "val": 0.6
-      },
-      {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
-        "m": "tone",
-        "l": "TONE",
-        "val": 0.85
+        "v": 0,
+        "m": "scale",
+        "n": [
+          76,
+          77,
+          79,
+          81,
+          82,
+          84
+        ],
+        "c": "y"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "beach",
-        "cam": "pan_r",
+        "cam": "dolly",
         "tr": "fade",
-        "txt": "TROPICAL PAN",
+        "gr": "warm",
+        "wx": "ripples",
+        "cast": [
+          {
+            "s": "orb",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "mat": "water",
+            "flt": "ripple glow",
+            "mc": 1
+          },
+          {
+            "s": "petal",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "mat": "paper",
+            "flt": "glow",
+            "a": "spin"
+          }
+        ]
+      },
+      {
+        "t": 0.28,
+        "cam": "orbit",
+        "gr": "warm",
+        "wx": "ripples",
+        "cast": [
+          {
+            "s": "ring",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z2": 2.2,
+            "c": "c3",
+            "flt": "ripple glow",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.6,
+        "cam": "dolly",
+        "gr": "warm",
         "wx": "petals",
         "cast": [
           {
-            "s": "palm",
-            "p": [
-              0.18,
-              0.52
-            ],
-            "z": 1.3,
-            "c": "#2ecc71",
-            "a": "bounce"
-          },
-          {
-            "s": "palm",
-            "p": [
-              0.82,
-              0.5
-            ],
-            "z": 1.2,
-            "fl": 1,
-            "c": "#27ae60",
-            "a": "bounce"
-          },
-          {
-            "s": "musician",
-            "p": [
-              0.46,
-              0.62
-            ],
-            "z": 1.1,
-            "c": "c2",
-            "c2": "c3",
-            "v": 2,
-            "a": "play",
-            "say": "ISLAND!"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.28,
-              0.4
-            ],
-            "to": [
-              0.66,
-              0.42
-            ],
-            "z": 0.9,
-            "c": "c3",
-            "c2": "c2",
-            "a": "fly"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "beach",
-        "cam": "dolly",
-        "tr": "wipe",
-        "ts": "comic",
-        "txt": "CALYPSO HEAT",
-        "wx": "notes",
-        "cast": [
-          {
-            "s": "musician",
-            "p": [
-              0.42,
-              0.62
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "c2": "c3",
-            "v": 2,
-            "a": "play"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.62,
-              0.46
-            ],
-            "fl": 1,
-            "c": "c3",
-            "c2": "c1",
-            "a": "fly",
-            "say": "CAW!"
-          },
-          {
-            "s": "boombox",
-            "p": [
-              0.76,
-              0.68
-            ],
-            "z": 0.9,
-            "c": "c1",
-            "c2": "c3",
-            "a": "bounce"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "beach",
-        "cam": "tilt_beat",
-        "tr": "flash",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "GOLDEN SUNSET",
-        "wx": "confetti",
-        "cast": [
-          {
-            "s": "musician",
+            "s": "crest",
             "p": [
               0.5,
-              0.6
+              0.5
             ],
-            "z": 1.1,
-            "c": "c2",
-            "c2": "c3",
             "v": 2,
-            "a": "play"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.26,
-              0.64
-            ],
-            "c": "c1",
-            "c2": "c3",
-            "v": 2,
-            "a": "dance"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.74,
-              0.64
-            ],
-            "fl": 1,
-            "c": "c3",
-            "c2": "c2",
-            "v": 1,
-            "a": "dance",
-            "say": "GROOVE!"
+            "mat": "water",
+            "flt": "ripple glow",
+            "a": "sway",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "beach",
+        "t": 0.84,
         "cam": "zoom_out",
-        "tr": "iris",
-        "fx": "cinema",
-        "txt": "SUNSET FINALE",
-        "wx": "hearts",
+        "tr": "fade",
+        "gr": "warm",
+        "wx": "petals",
         "cast": [
           {
-            "s": "palm",
+            "s": "petal",
             "p": [
-              0.16,
+              0.5,
               0.5
             ],
-            "z": 1.3,
-            "c": "c1",
-            "a": "bounce"
-          },
-          {
-            "s": "musician",
-            "p": [
-              0.5,
-              0.62
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "c2": "c3",
-            "v": 2,
-            "a": "play",
-            "say": "ENCORE!"
-          },
-          {
-            "s": "crowd",
-            "p": [
-              0.5,
-              0.7
-            ],
-            "c": "c1",
-            "a": "bounce"
+            "op2": 0,
+            "bl2": 12,
+            "mat": "paper",
+            "flt": "ripple glow",
+            "a": "dissolve",
+            "mc": 1
           }
         ]
       }
@@ -2158,9 +1777,9 @@ export const PACK_CHILL: Cartridge[] = [
   },
   {
     "t": "Bossa Café",
-    "skin": 0,
     "bpm": 116,
     "spb": 4,
+    "skin": 0,
     "i": [
       [
         0.86,
@@ -2390,102 +2009,118 @@ export const PACK_CHILL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#F6E9D7",
-        "#D66843",
-        "#3B2318"
+        "#f5e8d3",
+        "#d86b42",
+        "#3a2217"
       ],
       [
-        0.5,
-        "#A9C4A4",
-        "#F4B48E",
-        "#3B2318"
+        0.45,
+        "#f7dfb9",
+        "#c97d3b",
+        "#2d3a2c"
+      ],
+      [
+        0.85,
+        "#f5e8d3",
+        "#d86b42",
+        "#3a2217"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "leaf": "M0,42C-24,18-28,-16-8,-40L0,-8L16,-28C28,-8,22,22,0,42Z",
+      "cup": "M-36,0Q0,-36,36,0Q0,-14,-36,0ZM-26,10Q0,36,26,10Q0,22,-26,10Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;float s=0.5+0.5*sin(p.x*3.0+p.y*2.0);gl_FragColor=vec4(mix(u_c1,u_c2,p.y*0.6+s*0.18),1.0);}",
+    "g": "void main(){vec2 p=(vUv-.5)*u_res/u_res.y;float w=fbm(rot(.4)*p*3.+vec2(u_time*.06,u_pat)),r=sin(length(p)*14.-u_beat+u_v0);vec3 c=mix(mix(u_c1,u_c2,.2+.1*r+.1*(u_v1+u_v2)),u_c3,.2*w+.1*u_v3);gl_FragColor=vec4(clamp(c+.08*u_c2*pow(max(0.,1.-length(p)),2.),0.,1.),1.);}",
     "deck": [
       {
         "k": "strip",
         "x": 0,
         "y": 0,
-        "w": 4,
+        "w": 3,
         "h": 1,
-        "v": 0,
         "m": "scale",
         "n": [
-          64,
           67,
           71,
           74
-        ],
-        "l": "KEYS",
-        "c": "c"
-      },
-      {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "VINYL"
+        ]
       },
       {
         "k": "pad",
         "x": 0,
         "y": 1,
         "w": 2,
-        "h": 1,
+        "h": 2,
         "v": 2,
         "m": "harm",
-        "l": "VAMP",
+        "l": "HARM",
         "c": "g"
       },
       {
         "k": "pad",
-        "x": 2,
-        "y": 1,
+        "x": 0,
+        "y": 3,
         "w": 2,
         "h": 1,
-        "v": 0,
-        "m": "step",
-        "l": "MELODY",
+        "v": 2,
+        "m": "chord",
+        "n": [
+          62,
+          65,
+          69
+        ],
+        "l": "Dm7"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 2,
+        "m": "note",
+        "n": 64,
+        "l": "E4",
         "c": "o"
       },
       {
-        "k": "toggle",
-        "x": 4,
-        "y": 1,
-        "w": 1,
+        "k": "oled",
+        "x": 3,
+        "y": 0,
+        "w": 2,
         "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "BRUSH",
-        "c": "y",
-        "val": 1
+        "m": "scope"
       },
       {
         "k": "knob",
-        "x": 0,
-        "y": 2,
+        "x": 5,
+        "y": 0,
         "w": 1,
         "h": 1,
         "m": "bpm",
-        "l": "SPEED",
         "val": 0.39
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "m": "step",
+        "l": "STEP",
+        "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 3,
+        "w": 2,
+        "h": 1,
+        "v": 3,
+        "m": "note",
+        "n": 42,
+        "l": "BRSH"
       },
       {
         "k": "fader",
@@ -2494,195 +2129,93 @@ export const PACK_CHILL: Cartridge[] = [
         "w": 1,
         "h": 2,
         "m": "tone",
-        "l": "WARM",
+        "l": "SOFT",
         "val": 0.65
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "cafe",
-        "cam": "zoom_in",
-        "tr": "fade",
-        "fx": "cinema",
-        "txt": "BOSSA CAFÉ",
-        "wx": "smoke",
-        "cast": [
-          {
-            "s": "coffee",
-            "p": [
-              0.42,
-              0.58
-            ],
-            "z": 1.25,
-            "c": "c3",
-            "c2": "c1",
-            "a": "bounce",
-            "say": "Espresso!"
-          },
-          {
-            "s": "vinyl",
-            "p": [
-              0.64,
-              0.56
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "c2": "c2",
-            "a": "spin"
-          },
-          {
-            "s": "palm",
-            "p": [
-              0.2,
-              0.48
-            ],
-            "z": 1.3,
-            "c": "c2"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "cafe",
         "cam": "dolly",
-        "tr": "wipe",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "Warm Bossa Chords",
-        "wx": "notes",
+        "tr": "fade",
+        "gr": "warm",
+        "wx": "dust",
         "cast": [
           {
-            "s": "musician",
+            "s": "leaf",
             "p": [
-              0.42,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c1",
-            "a": "play",
-            "say": "Cmaj7~"
-          },
-          {
-            "s": "coffee",
-            "p": [
-              0.64,
-              0.62
+              0.35,
+              0.44
             ],
             "c": "c3",
-            "c2": "c1"
-          },
-          {
-            "s": "vinyl",
-            "p": [
-              0.76,
-              0.56
-            ],
-            "z": 0.9,
-            "c": "c3",
-            "c2": "c2",
-            "a": "spin"
+            "mat": "chalk",
+            "flt": "duotone",
+            "a": "sway",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.5,
-        "env": "cafe",
-        "cam": "tilt_beat",
-        "tr": "iris",
-        "fx": "riso",
-        "ts": "comic",
-        "txt": "A Visitor!",
+        "t": 0.28,
+        "gr": "grain",
         "wx": "petals",
         "cast": [
           {
-            "s": "bird",
+            "s": "cup",
             "p": [
-              0.2,
-              0.4
+              0.55,
+              0.56
             ],
-            "to": [
-              0.56,
-              0.48
-            ],
-            "z": 0.9,
-            "z2": 1.1,
             "c": "c2",
-            "c2": "c1",
-            "a": "fly",
-            "say": "Chirp♪"
-          },
-          {
-            "s": "musician",
-            "p": [
-              0.4,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c3",
-            "a": "play"
-          },
-          {
-            "s": "cat",
-            "p": [
-              0.72,
-              0.64
-            ],
-            "fl": 1,
-            "c": "c1",
-            "c2": "c3",
-            "a": "bounce"
+            "v": 2,
+            "mat": "paper",
+            "flt": "ripple",
+            "a": "breathe",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "cafe",
-        "cam": "pan_r",
-        "tr": "fade",
-        "ts": "sub",
-        "txt": "Sunny Sidewalk",
-        "wx": "notes",
+        "t": 0.62,
+        "cam": "orbit",
+        "gr": "warm",
+        "wx": "petals",
         "cast": [
           {
-            "s": "dancer",
-            "p": [
-              0.24,
-              0.6
-            ],
-            "to": [
-              0.38,
-              0.62
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c1",
-            "a": "dance",
-            "say": "Bom dia!"
-          },
-          {
-            "s": "musician",
+            "s": "leaf",
             "p": [
               0.5,
-              0.54
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c3",
-            "a": "play"
-          },
-          {
-            "s": "crowd",
-            "p": [
-              0.74,
-              0.62
+              0.48
             ],
             "fl": 1,
-            "c": "c1",
-            "c2": "c3",
-            "a": "dance"
+            "c": "c2",
+            "v": 1,
+            "mat": "paper",
+            "flt": "glass",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.84,
+        "tr": "fade",
+        "gr": "grain",
+        "wx": "dust",
+        "cast": [
+          {
+            "s": "cup",
+            "p": [
+              0.5,
+              0.56
+            ],
+            "op2": 0,
+            "bl2": 12,
+            "c": "c3",
+            "v": 2,
+            "mat": "chalk",
+            "flt": "duotone",
+            "a": "dissolve",
+            "mc": 1
           }
         ]
       }
@@ -2690,9 +2223,9 @@ export const PACK_CHILL: Cartridge[] = [
   },
   {
     "t": "Space Ambient Lab",
-    "skin": 1,
     "bpm": 76,
     "spb": 4,
+    "skin": 1,
     "i": [
       [
         0.82,
@@ -2918,297 +2451,218 @@ export const PACK_CHILL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#0b0f33",
-        "#38bdf8",
-        "#a855f7"
+        "#012",
+        "#3cf",
+        "#a8f"
       ],
       [
-        0.5,
-        "#062e26",
-        "#34d399",
-        "#fbbf24"
+        0.45,
+        "#022",
+        "#2db",
+        "#eaf"
+      ],
+      [
+        0.84,
+        "#001",
+        "#456",
+        "#cde"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "halo": "M-44 0A44 16 0 1 0 44 0A44 16 0 1 0-44 0",
+      "neb": "M0-38Q38-12 22 26Q-8 44-30 16Q-36-20 0-38Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv-0.5;float d=length(p);float w=sin(p.x*5.0+u_time)*cos(p.y*5.0-u_time*0.7)+0.5*sin(d*9.0-u_time);vec3 col=mix(u_c1,u_c2,clamp(0.5+0.4*w,0.0,1.0));col=mix(col,u_c3,(1.0-smoothstep(0.0,0.7,d))*0.55);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=(vUv-.5)*u_res/u_res.y*rot(u_time*.03+u_pat);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,fbm(p*2.+u_time*.04)*(.6+u_v2*.3))+u_c3*(exp(-abs(length(p)-.3)*16.)*(.4+u_v0*.4+u_v1*.2)+.03*sin(u_beat))+pow(max(0.,h21(vUv*u_res)),18.)*(.6+u_v3*.3),0.,1.),1.);}",
     "deck": [
       {
-        "k": "knob",
+        "k": "fader",
         "x": 0,
         "y": 0,
         "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.05
+        "h": 3,
+        "m": "k0",
+        "l": "NEB"
       },
       {
-        "k": "knob",
+        "k": "fader",
         "x": 1,
         "y": 0,
         "w": 1,
-        "h": 1,
-        "m": "k0",
-        "l": "CHROME",
-        "val": 0.7
-      },
-      {
-        "k": "knob",
-        "x": 2,
-        "y": 0,
-        "w": 1,
-        "h": 1,
-        "v": 0,
+        "h": 2,
         "m": "decay",
-        "l": "TAIL",
-        "val": 0.85
-      },
-      {
-        "k": "knob",
-        "x": 3,
-        "y": 0,
-        "w": 1,
-        "h": 1,
-        "m": "pitch",
-        "l": "PITCH",
-        "val": 0.5
+        "l": "TL",
+        "val": 0.8
       },
       {
         "k": "oled",
-        "x": 4,
+        "x": 2,
         "y": 0,
         "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "LAB"
-      },
-      {
-        "k": "pad",
-        "x": 0,
-        "y": 1,
-        "w": 2,
         "h": 2,
-        "v": 2,
-        "m": "harm",
-        "l": "COSMOS",
-        "c": "g"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 1,
-        "w": 2,
-        "h": 1,
-        "v": 0,
-        "m": "step",
-        "l": "ORBIT",
-        "c": "b"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "perf_dub",
-        "l": "ECHO",
-        "c": "b"
-      },
-      {
-        "k": "pad",
-        "x": 3,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "perf_sweep",
-        "l": "DRIFT",
-        "c": "o"
+        "m": "scope"
       },
       {
         "k": "fader",
         "x": 4,
-        "y": 1,
+        "y": 0,
         "w": 1,
         "h": 2,
-        "m": "tone",
-        "l": "DARK",
-        "val": 0.6
+        "m": "pitch",
+        "l": "PT"
       },
       {
         "k": "fader",
         "x": 5,
-        "y": 1,
+        "y": 0,
         "w": 1,
-        "h": 2,
-        "m": "k0",
-        "l": "GLOW",
-        "val": 0.7
+        "h": 3,
+        "m": "tone",
+        "l": "TN"
+      },
+      {
+        "k": "pad",
+        "x": 1,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "v": 2,
+        "m": "harm",
+        "l": "HM",
+        "c": "g"
+      },
+      {
+        "k": "knob",
+        "x": 3,
+        "y": 2,
+        "w": 1,
+        "h": 1,
+        "m": "bpm",
+        "val": 0.01
+      },
+      {
+        "k": "toggle",
+        "x": 4,
+        "y": 2,
+        "w": 1,
+        "h": 1,
+        "v": 1,
+        "m": "groove",
+        "l": "BS",
+        "c": "b"
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 3,
+        "w": 6,
+        "h": 1,
+        "m": "scale",
+        "n": [
+          69,
+          72,
+          74,
+          76,
+          79,
+          81
+        ]
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "space",
-        "cam": "pan_r",
         "tr": "fade",
-        "fx": "cinema",
-        "txt": "DEEP SPACE",
+        "gr": "cold",
         "wx": "stars",
         "cast": [
           {
-            "s": "planet",
+            "s": "neb",
             "p": [
-              0.74,
-              0.44
+              0.5,
+              0.5
             ],
             "z": 1.7,
-            "r": -12,
+            "op": 0.2,
+            "op2": 0.7,
+            "bl": 10,
+            "bl2": 2,
             "c": "c3",
-            "c2": "c2"
-          },
-          {
-            "s": "astro",
-            "p": [
-              0.22,
-              0.56
-            ],
-            "to": [
-              0.46,
-              0.52
-            ],
-            "r": 8,
-            "c": "c2",
-            "a": "drift",
-            "say": "Peaceful..."
+            "v": 2,
+            "mat": "water",
+            "flt": "glass glow",
+            "a": "breathe",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.25,
-        "env": "space",
-        "cam": "dolly",
-        "tr": "iris",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "FIRST CONTACT",
-        "wx": "notes",
+        "t": 0.28,
+        "cam": "orbit",
+        "gr": "grain",
+        "wx": "mist",
         "cast": [
           {
-            "s": "astro",
+            "s": "halo",
             "p": [
-              0.34,
-              0.58
+              0.5,
+              0.5
             ],
-            "c": "c2",
-            "a": "drift",
-            "say": "A UFO?!"
-          },
-          {
-            "s": "ufo",
-            "p": [
-              0.78,
-              0.42
-            ],
-            "to": [
-              0.64,
-              0.46
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "c2": "c3",
-            "a": "play",
-            "say": "Bleep!"
+            "z": 2,
+            "bl": 2,
+            "bl2": 6,
+            "r": -16,
+            "mat": "grain",
+            "flt": "glass ripple",
+            "a": "orbit",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.5,
-        "env": "space",
-        "cam": "tilt_beat",
-        "tr": "flash",
-        "fx": "cinema",
-        "ts": "comic",
-        "txt": "ZERO-G GROOVE",
-        "wx": "notes",
+        "t": 0.62,
+        "gr": "cold",
+        "wx": "stars",
         "cast": [
           {
-            "s": "astro",
+            "s": "orb",
             "p": [
-              0.38,
-              0.56
+              0.5,
+              0.5
             ],
-            "z": 1.1,
-            "r": -6,
-            "c": "c2",
-            "c2": "c3",
-            "a": "dance"
-          },
-          {
-            "s": "ufo",
-            "p": [
-              0.62,
-              0.48
-            ],
-            "z": 1.15,
-            "r": 6,
+            "bl": 1,
+            "bl2": 7,
             "c": "c3",
-            "c2": "c2",
-            "a": "dance",
-            "say": "Vibes!"
+            "v": 1,
+            "mat": "water",
+            "flt": "glow",
+            "a": "breathe",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "space",
-        "cam": "zoom_in",
+        "t": 0.84,
+        "cam": "zoom_out",
         "tr": "fade",
-        "fx": "cinema",
-        "ts": "hud",
-        "txt": "STAR PORTAL",
-        "wx": "sparks",
+        "gr": "cold",
+        "wx": "stars",
         "cast": [
           {
-            "s": "portal",
+            "s": "halo",
             "p": [
-              0.72,
+              0.5,
               0.5
             ],
-            "z": 1.5,
-            "z2": 1.8,
-            "c": "c3",
-            "c2": "c2",
-            "a": "spin"
-          },
-          {
-            "s": "astro",
-            "p": [
-              0.28,
-              0.56
-            ],
-            "to": [
-              0.68,
-              0.5
-            ],
-            "z2": 0.5,
-            "r": 15,
-            "c": "c2",
-            "a": "drift"
-          },
-          {
-            "s": "ufo",
-            "p": [
-              0.44,
-              0.42
-            ],
-            "to": [
-              0.7,
-              0.48
-            ],
-            "z2": 0.5,
-            "c": "c3",
-            "a": "fly"
+            "z": 2,
+            "z2": 2.3,
+            "op": 0.6,
+            "op2": 0,
+            "bl": 7,
+            "bl2": 18,
+            "r": 24,
+            "flt": "glass glow",
+            "a": "dissolve",
+            "mc": 1
           }
         ]
       }

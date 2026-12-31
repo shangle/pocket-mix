@@ -83,7 +83,8 @@ function compactCinemaForEncode(mv: CinemaScene[]): CinemaScene[] {
     if (sc.env) out.env = sc.env;
     if (sc.cam && sc.cam !== 'static') out.cam = sc.cam;
     if (sc.tr && sc.tr !== 'cut') out.tr = sc.tr;
-    if (sc.fx && sc.fx !== 'clean') out.fx = sc.fx;
+    if (sc.gr && sc.gr !== 'clean') out.gr = sc.gr;
+    if (sc.fx && sc.fx !== 'clean' && !out.gr) out.gr = sc.fx;
     if (sc.txt) out.txt = sc.txt;
     if (sc.sub) out.sub = sc.sub;
     if (sc.ts) out.ts = sc.ts;
@@ -93,12 +94,20 @@ function compactCinemaForEncode(mv: CinemaScene[]): CinemaScene[] {
       if (a.to) ca.to = [r2(a.to[0]), r2(a.to[1])];
       if (a.z !== undefined && a.z !== 1) ca.z = r2(a.z);
       if (a.z2 !== undefined) ca.z2 = r2(a.z2);
+      if (a.op !== undefined && a.op !== 1) ca.op = r2(a.op);
+      if (a.op2 !== undefined) ca.op2 = r2(a.op2);
+      if (a.bl !== undefined && a.bl !== 0) ca.bl = r2(a.bl);
+      if (a.bl2 !== undefined) ca.bl2 = r2(a.bl2);
       if (a.r !== undefined && a.r !== 0) ca.r = Math.round(a.r);
+      if (a.r2 !== undefined) ca.r2 = Math.round(a.r2);
       if (a.fl) ca.fl = 1;
       if (a.c) ca.c = a.c;
       if (a.c2) ca.c2 = a.c2;
       if (a.v !== undefined && a.v !== 0) ca.v = a.v;
-      if (a.a && a.a !== 'idle') ca.a = a.a;
+      if (a.mat) ca.mat = a.mat;
+      if (a.flt) ca.flt = a.flt;
+      if (a.a && a.a !== 'drift') ca.a = a.a;
+      if (a.mc) ca.mc = 1;
       if (a.say) ca.say = a.say;
       return ca;
     });
@@ -177,6 +186,15 @@ function sanitizeActorColor(v: unknown): string | undefined {
   return HEX_COLOR_RE.test(s) ? s : undefined;
 }
 
+function sanitizeFilterTokens(v: unknown): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  const clean = v
+    .replace(/[^a-zA-Z0-9_,\-\s]/g, '')
+    .trim()
+    .slice(0, 32);
+  return clean || undefined;
+}
+
 function sanitizeCinema(raw: unknown): CinemaScene[] | undefined {
   if (!Array.isArray(raw)) return undefined;
   const out: CinemaScene[] = [];
@@ -197,17 +215,27 @@ function sanitizeCinema(raw: unknown): CinemaScene[] | undefined {
         if (Array.isArray(a.to) && a.to.length >= 2) {
           cleanA.to = [sanitizeFiniteNumber(a.to[0], cleanA.p[0], -0.5, 1.5), sanitizeFiniteNumber(a.to[1], cleanA.p[1], -0.5, 1.5)];
         }
-        if (typeof a.z === 'number' && Number.isFinite(a.z)) cleanA.z = sanitizeFiniteNumber(a.z, 1, 0.15, 4);
-        if (typeof a.z2 === 'number' && Number.isFinite(a.z2)) cleanA.z2 = sanitizeFiniteNumber(a.z2, 1, 0.15, 4);
+        if (typeof a.z === 'number' && Number.isFinite(a.z)) cleanA.z = sanitizeFiniteNumber(a.z, 1, 0.08, 5);
+        if (typeof a.z2 === 'number' && Number.isFinite(a.z2)) cleanA.z2 = sanitizeFiniteNumber(a.z2, 1, 0.08, 5);
+        if (typeof a.op === 'number' && Number.isFinite(a.op)) cleanA.op = sanitizeFiniteNumber(a.op, 1, 0, 1);
+        if (typeof a.op2 === 'number' && Number.isFinite(a.op2)) cleanA.op2 = sanitizeFiniteNumber(a.op2, 1, 0, 1);
+        if (typeof a.bl === 'number' && Number.isFinite(a.bl)) cleanA.bl = sanitizeFiniteNumber(a.bl, 0, 0, 24);
+        if (typeof a.bl2 === 'number' && Number.isFinite(a.bl2)) cleanA.bl2 = sanitizeFiniteNumber(a.bl2, 0, 0, 24);
         if (typeof a.r === 'number' && Number.isFinite(a.r)) cleanA.r = sanitizeFiniteNumber(a.r, 0, -720, 720);
+        if (typeof a.r2 === 'number' && Number.isFinite(a.r2)) cleanA.r2 = sanitizeFiniteNumber(a.r2, 0, -1080, 1080);
         if (a.fl) cleanA.fl = 1;
         const c = sanitizeActorColor(a.c);
         if (c) cleanA.c = c;
         const c2 = sanitizeActorColor(a.c2);
         if (c2) cleanA.c2 = c2;
         if (typeof a.v === 'number' && Number.isFinite(a.v)) cleanA.v = Math.max(0, Math.min(3, Math.round(a.v)));
+        const mat = sanitizeToken(a.mat, 14);
+        if (mat) cleanA.mat = mat;
+        const flt = sanitizeFilterTokens(a.flt);
+        if (flt) cleanA.flt = flt;
         const anim = sanitizeToken(a.a, 14);
         if (anim) cleanA.a = anim;
+        if (a.mc) cleanA.mc = 1;
         if (typeof a.say === 'string' && a.say.trim()) cleanA.say = a.say.trim().slice(0, 22);
         cast.push(cleanA);
       }
@@ -220,13 +248,13 @@ function sanitizeCinema(raw: unknown): CinemaScene[] | undefined {
     if (env) cleanSc.env = env;
     const cam = sanitizeToken(sc.cam, 14);
     if (cam) cleanSc.cam = cam;
-    const tr = sanitizeToken(sc.tr, 12);
+    const tr = sanitizeToken(sc.tr, 14);
     if (tr) cleanSc.tr = tr;
-    const fx = sanitizeToken(sc.fx, 12);
-    if (fx) cleanSc.fx = fx;
+    const gr = sanitizeToken(sc.gr || sc.fx, 14);
+    if (gr) cleanSc.gr = gr;
     const ts = sanitizeToken(sc.ts, 12);
     if (ts) cleanSc.ts = ts;
-    const wx = sanitizeToken(sc.wx, 12);
+    const wx = sanitizeToken(sc.wx, 14);
     if (wx) cleanSc.wx = wx;
     if (typeof sc.txt === 'string' && sc.txt.trim()) cleanSc.txt = sc.txt.trim().slice(0, 28);
     if (typeof sc.sub === 'string' && sc.sub.trim()) cleanSc.sub = sc.sub.trim().slice(0, 34);

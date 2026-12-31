@@ -380,6 +380,9 @@ function frame(nowMs: number): void {
       const actColors = getInterpolatedActColors(tr.cart, t, p.duration);
       const knobs = chassis.deck.getVisualKnobs();
       const ve = playRigInst.voiceEnergy;
+      const maxE = Math.max(ve[0], ve[1], ve[2], ve[3]);
+      const patInfo = engine.getCurrentPatternInfo();
+      const noteNorm = Math.max(0, Math.min(1, (patInfo.lastMelodyMidi - 36) / 48));
 
       playCtx.save();
       playCtx.scale(dpr, dpr);
@@ -388,7 +391,7 @@ function frame(nowMs: number): void {
         beat: t * (engine.getEffectiveBpm() / 60),
         prog,
         act: actColors.actIndex,
-        energy: Math.max(ve[0], ve[1], ve[2], ve[3]),
+        energy: maxE,
         v0: ve[0],
         v1: ve[1],
         v2: ve[2],
@@ -397,6 +400,9 @@ function frame(nowMs: number): void {
         k1: knobs.k1,
         k2: knobs.k2,
         k3: knobs.k3,
+        pat: patInfo.patIdx,
+        vel: maxE,
+        note: noteNorm,
         mirror: playDips.mirror ? 1.0 : 0.0,
         c1: actColors.c1,
         c2: actColors.c2,
@@ -416,7 +422,8 @@ function frame(nowMs: number): void {
           actColors,
           ve,
           playCinemaState,
-          cssH < 280
+          cssH < 280,
+          { patIdx: patInfo.patIdx, vel: maxE, noteNorm }
         );
       }
 

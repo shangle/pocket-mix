@@ -1,14 +1,11 @@
 import type { Cartridge } from '../types/cartridge';
 
-/**
- * PACK 1: VIRAL — 6 Individually Directed Pocket Cinema Music Videos
- */
 export const PACK_VIRAL: Cartridge[] = [
   {
     "t": "Drift Phonk 808",
-    "skin": 1,
     "bpm": 130,
     "spb": 4,
+    "skin": 1,
     "i": [
       [
         0.95,
@@ -316,20 +313,29 @@ export const PACK_VIRAL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#0b0d14",
-        "#ff2a6d",
-        "#05d9e8"
+        "#0b1",
+        "#eef",
+        "#f24"
       ],
       [
-        0.5,
-        "#12081c",
-        "#ff5e00",
-        "#00f5d4"
+        0.45,
+        "#101",
+        "#f42",
+        "#8df"
+      ],
+      [
+        0.82,
+        "#091",
+        "#f14",
+        "#fd6"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "a": "M-44,22Q-6,-38 44,-16L16,4 42,26Q-4,6-44,22Z",
+      "b": "M-20,-42H20L38,38 0,20-38,38Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=gl_FragCoord.xy/u_res;float h=exp(-abs(p.y-0.38)*6.0);vec3 col=mix(u_c1,u_c2,h*(0.5+0.5*sin(u_beat*3.14)));float s=0.5+0.5*sin(p.x*18.0-u_time*3.0);col+=u_c3*h*s*0.35*(0.4+u_v0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv*2.-1.,q=p*rot(sin(u_time*.6)*.4);float b=exp(-abs(q.y-.2*abs(q.x))*8.),f=pow(max(0.,fbm(p*2.-u_time*.3)),1.4);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,b*(.3+u_v3*.7))+u_c3*f*(.2+u_k0*.5+u_v1*.5),0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
@@ -337,42 +343,29 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 2,
-        "v": 0,
-        "m": "step",
+        "v": 3,
+        "m": "note",
+        "n": 56,
         "l": "COWBELL",
         "c": "o"
       },
       {
-        "k": "pad",
+        "k": "fader",
         "x": 2,
         "y": 0,
-        "w": 2,
-        "h": 1,
-        "v": 1,
-        "m": "note",
-        "n": 42,
-        "l": "808 SLAM",
-        "c": "d"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 1,
         "w": 1,
-        "h": 1,
-        "m": "perf_stutter",
-        "l": "STTR",
-        "c": "o"
+        "h": 2,
+        "m": "k0",
+        "l": "SUB"
       },
       {
-        "k": "pad",
+        "k": "fader",
         "x": 3,
-        "y": 1,
+        "y": 0,
         "w": 1,
-        "h": 1,
-        "m": "perf_stop",
-        "l": "STOP",
-        "c": "y"
+        "h": 2,
+        "m": "tone",
+        "l": "TONE"
       },
       {
         "k": "oled",
@@ -380,303 +373,165 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "SCOPE"
+        "m": "scope"
+      },
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "m": "perf_drop",
+        "l": "DROP",
+        "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 3,
+        "w": 2,
+        "h": 1,
+        "m": "perf_stutter",
+        "l": "STTR",
+        "c": "y"
+      },
+      {
+        "k": "strip",
+        "x": 2,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "m": "scale",
+        "n": [
+          73,
+          78
+        ],
+        "l": "RIFF"
       },
       {
         "k": "toggle",
         "x": 4,
-        "y": 1,
+        "y": 2,
         "w": 1,
         "h": 1,
         "v": 1,
         "m": "groove",
         "l": "808",
-        "c": "b",
-        "val": 1
+        "c": "b"
       },
       {
         "k": "toggle",
         "x": 5,
-        "y": 1,
+        "y": 2,
         "w": 1,
         "h": 1,
         "v": 3,
         "m": "groove",
-        "l": "TRAP",
-        "c": "y",
-        "val": 1
-      },
-      {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.52
-      },
-      {
-        "k": "knob",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "k0",
-        "l": "GLOW",
-        "val": 0.65
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 36,
-        "l": "KICK",
-        "c": "d"
-      },
-      {
-        "k": "pad",
-        "x": 3,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 56,
-        "l": "BELL",
-        "c": "g"
-      },
-      {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
-        "m": "tone",
-        "l": "TONE",
-        "val": 0.88
+        "l": "DRUM",
+        "c": "y"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "highway",
         "cam": "dolly",
-        "fx": "vhs",
-        "txt": "DRIFT PHONK 808",
-        "sub": "MIDNIGHT WANGAN RUN",
-        "wx": "speed",
+        "tr": "fade",
+        "gr": "noir",
+        "wx": "mist",
         "cast": [
           {
-            "s": "tower",
+            "s": "beam",
             "p": [
-              0.8,
-              0.44
+              0.5,
+              0.5
             ],
-            "z": 1.3,
-            "c": "c2"
-          },
-          {
-            "s": "car",
-            "p": [
-              0.25,
-              0.65
-            ],
-            "to": [
-              0.68,
-              0.65
-            ],
-            "z": 1.3,
-            "c": "c3",
-            "c2": "c2",
-            "a": "drift"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.72,
-              0.42
-            ],
-            "to": [
-              0.45,
-              0.45
-            ],
-            "z": 0.9,
-            "fl": 1,
+            "r": -20,
+            "r2": 18,
+            "op": 0,
+            "op2": 0.9,
+            "bl": 12,
+            "bl2": 0,
             "c": "c2",
-            "a": "stalk",
-            "say": "TARGET LOCK"
+            "v": 3,
+            "a": "emerge"
           }
         ]
       },
       {
-        "t": 0.25,
-        "env": "city",
-        "cam": "shake",
-        "tr": "glitch",
-        "fx": "crt",
-        "txt": "CORPO DRONES",
-        "ts": "hud",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "drone",
-            "p": [
-              0.26,
-              0.42
-            ],
-            "to": [
-              0.36,
-              0.44
-            ],
-            "z": 1.1,
-            "c": "c2",
-            "a": "fly",
-            "say": "NO LICENSE!"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.74,
-              0.44
-            ],
-            "to": [
-              0.62,
-              0.48
-            ],
-            "fl": 1,
-            "c": "c2",
-            "a": "stalk",
-            "say": "HALT!"
-          },
-          {
-            "s": "car",
-            "p": [
-              0.68,
-              0.66
-            ],
-            "to": [
-              0.3,
-              0.66
-            ],
-            "z": 1.4,
-            "fl": 1,
-            "r": -6,
-            "c": "c3",
-            "c2": "c2",
-            "a": "drift"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "highway",
+        "t": 0.28,
         "cam": "tilt_beat",
-        "tr": "flash",
-        "fx": "cinema",
-        "txt": "NITRO DRIFT",
-        "ts": "comic",
-        "wx": "embers",
-        "cast": [
-          {
-            "s": "car",
-            "p": [
-              0.35,
-              0.64
-            ],
-            "to": [
-              0.78,
-              0.62
-            ],
-            "z": 1.5,
-            "z2": 1.7,
-            "r": -12,
-            "c": "c3",
-            "c2": "c2",
-            "a": "drift",
-            "say": "808 BOOST!"
-          },
-          {
-            "s": "bolt",
-            "p": [
-              0.22,
-              0.62
-            ],
-            "to": [
-              0.6,
-              0.6
-            ],
-            "z": 1.2,
-            "r": 15,
-            "c": "c2",
-            "a": "shake"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.24,
-              0.42
-            ],
-            "to": [
-              0.18,
-              0.48
-            ],
-            "z": 0.8,
-            "c": "c1",
-            "a": "spin",
-            "say": "LOST HIM!"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "highway",
-        "cam": "zoom_out",
-        "tr": "wipe",
-        "txt": "GHOST IN SMOKE",
-        "ts": "sub",
+        "gr": "vhs",
         "wx": "smoke",
         "cast": [
           {
-            "s": "car",
+            "s": "a",
             "p": [
-              0.45,
-              0.66
+              0.2,
+              0.6
             ],
             "to": [
-              0.62,
-              0.46
+              0.8,
+              0.4
             ],
-            "z": 1.6,
-            "z2": 0.6,
+            "z2": 1.4,
             "c": "c3",
-            "c2": "c2",
-            "a": "drift"
-          },
+            "v": 1,
+            "mc": 1,
+            "mat": "grain",
+            "flt": "echo wake"
+          }
+        ]
+      },
+      {
+        "t": 0.62,
+        "cam": "shake",
+        "tr": "glitch",
+        "gr": "cinema",
+        "wx": "sparks",
+        "cast": [
           {
-            "s": "portal",
+            "s": "b",
             "p": [
-              0.64,
-              0.44
+              0.8,
+              0.5
             ],
-            "z": 1.4,
-            "c": "c3",
-            "c2": "c2",
-            "a": "spin"
-          },
-          {
-            "s": "skull",
-            "p": [
-              0.24,
-              0.52
+            "to": [
+              0.2,
+              0.4
             ],
             "c": "c2",
-            "a": "bounce"
+            "v": 3,
+            "mc": 1,
+            "mat": "chrome",
+            "flt": "chroma echo",
+            "a": "sway"
+          }
+        ]
+      },
+      {
+        "t": 0.84,
+        "cam": "zoom_out",
+        "tr": "smoke_wipe",
+        "gr": "noir",
+        "wx": "smoke",
+        "cast": [
+          {
+            "s": "b",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "to": [
+              0.5,
+              0.2
+            ],
+            "z2": 0.4,
+            "op2": 0,
+            "bl2": 12,
+            "c": "c3",
+            "v": 1,
+            "flt": "wake chroma",
+            "a": "leap"
           }
         ]
       }
@@ -684,9 +539,9 @@ export const PACK_VIRAL: Cartridge[] = [
   },
   {
     "t": "Baile Funk 135",
-    "skin": 2,
     "bpm": 135,
     "spb": 4,
+    "skin": 2,
     "i": [
       [
         0.95,
@@ -920,20 +775,29 @@ export const PACK_VIRAL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#00e676",
-        "#ffea00",
-        "#00b0ff"
+        "#212",
+        "#f51",
+        "#fd3"
       ],
       [
-        0.5,
-        "#ff1493",
-        "#00f5ff",
-        "#ffe600"
+        0.4,
+        "#312",
+        "#f26",
+        "#fb0"
+      ],
+      [
+        0.8,
+        "#210",
+        "#fa0",
+        "#ff9"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "cone": "M-36-36H36V36H-36ZM0-24A24 24 0 1 0 0 24A24 24 0 1 0 0-24Z",
+      "arch": "M-44 14A44 44 0 0 1 44 14H26A26 26 0 0 0-26 14Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;float s=0.5+0.5*sin(u.x*12.0+u.y*6.0);vec3 c=mix(vec3(0.05,0.02,0.18),vec3(0.0,0.5,0.35),u.y);c+=vec3(0.35,0.05,0.25)*s*(1.0-u.y);gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;float r=length(p),w=sin(r*18.-u_beat*3.1-u_v1*4.+fbm(rot(u_pat)*p*3.-u_time*.3));gl_FragColor=vec4(clamp(mix(u_c1,u_c2,w*.5+.5+u_v2*.2)+u_c3*(pow(max(0.,1.-r),2.)*(.4+u_v3)+max(0.,w)*.2*u_v0),0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
@@ -941,11 +805,9 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 0,
         "w": 1,
         "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 36,
-        "l": "KICK",
-        "c": "d"
+        "m": "perf_stutter",
+        "l": "ST",
+        "c": "o"
       },
       {
         "k": "pad",
@@ -953,46 +815,26 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 0,
         "w": 1,
         "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 39,
-        "l": "CLAP",
-        "c": "y"
-      },
-      {
-        "k": "pad",
-        "x": 0,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 56,
-        "l": "BELL",
-        "c": "g"
-      },
-      {
-        "k": "pad",
-        "x": 1,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 46,
-        "l": "OPEN",
-        "c": "c"
+        "m": "perf_drop",
+        "l": "DR"
       },
       {
         "k": "pad",
         "x": 2,
         "y": 0,
-        "w": 2,
-        "h": 2,
-        "v": 0,
-        "m": "step",
-        "l": "BAILE",
-        "c": "o"
+        "w": 1,
+        "h": 1,
+        "m": "perf_sweep",
+        "l": "SW"
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "perf_dub",
+        "l": "DB"
       },
       {
         "k": "oled",
@@ -1000,318 +842,162 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "AMIGA"
+        "m": "scope"
       },
       {
         "k": "pad",
+        "x": 0,
+        "y": 1,
+        "w": 2,
+        "h": 2,
+        "v": 1,
+        "n": 40,
+        "l": "BS",
+        "c": "b",
+        "m": "note"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 1,
+        "w": 2,
+        "h": 2,
+        "v": 3,
+        "n": 56,
+        "l": "BL",
+        "c": "o",
+        "m": "note"
+      },
+      {
+        "k": "fader",
         "x": 4,
         "y": 1,
         "w": 1,
-        "h": 1,
-        "m": "perf_drop",
-        "l": "DROP",
-        "c": "b"
-      },
-      {
-        "k": "pad",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_stutter",
-        "l": "STTR",
-        "c": "o"
-      },
-      {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.57
-      },
-      {
-        "k": "knob",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
+        "h": 2,
         "m": "k0",
-        "l": "BARS",
-        "val": 0.65
-      },
-      {
-        "k": "toggle",
-        "x": 2,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "BEAT",
-        "c": "y",
-        "val": 1
+        "l": "HT"
       },
       {
         "k": "fader",
         "x": 5,
-        "y": 2,
+        "y": 1,
         "w": 1,
         "h": 2,
         "m": "tone",
-        "l": "TONE",
-        "val": 0.88
+        "l": "TN"
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 3,
+        "w": 4,
+        "h": 1,
+        "m": "scale",
+        "n": [
+          64,
+          65,
+          67,
+          71
+        ],
+        "l": "LD"
+      },
+      {
+        "k": "toggle",
+        "x": 4,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 1,
+        "m": "mute",
+        "l": "M1"
+      },
+      {
+        "k": "toggle",
+        "x": 5,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 3,
+        "m": "groove",
+        "l": "G3"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "alley",
-        "cam": "shake",
-        "tr": "flash",
-        "fx": "cinema",
-        "txt": "BAILE FUNK 135",
-        "wx": "sparks",
         "cast": [
           {
-            "s": "speaker",
+            "s": "arch",
             "p": [
               0.5,
-              0.54
+              0.5
             ],
-            "z": 1.8,
-            "c": "c1",
-            "c2": "c2",
-            "a": "shake",
-            "say": "BOOM!"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.24,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c3",
-            "a": "bounce"
-          },
-          {
-            "s": "boombox",
-            "p": [
-              0.76,
-              0.6
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "c2": "c1",
-            "a": "shake"
-          },
-          {
-            "s": "cat",
-            "p": [
-              0.36,
-              0.68
-            ],
-            "to": [
-              0.22,
-              0.66
-            ],
-            "z": 0.9,
-            "c": "c2",
-            "a": "run",
-            "say": "MIAU?!"
+            "op": 0,
+            "op2": 0.95,
+            "bl": 10,
+            "bl2": 0,
+            "a": "emerge"
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "stage",
-        "cam": "zoom_in",
-        "tr": "glitch",
-        "fx": "vhs",
-        "txt": "DROP THE FUNK!",
-        "ts": "comic",
-        "wx": "notes",
-        "cast": [
-          {
-            "s": "dj",
-            "p": [
-              0.5,
-              0.52
-            ],
-            "z": 1.5,
-            "z2": 1.7,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "play",
-            "say": "SOLTA O SOM!"
-          },
-          {
-            "s": "vinyl",
-            "p": [
-              0.24,
-              0.5
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "c2": "c2",
-            "a": "spin"
-          },
-          {
-            "s": "vinyl",
-            "p": [
-              0.76,
-              0.5
-            ],
-            "z": 1.2,
-            "c": "c1",
-            "c2": "c3",
-            "a": "spin"
-          },
-          {
-            "s": "palm",
-            "p": [
-              0.82,
-              0.46
-            ],
-            "z": 1.3,
-            "c": "c1",
-            "c2": "c2"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "city",
         "cam": "tilt_beat",
-        "tr": "wipe",
-        "txt": "BAILE NA RUA",
-        "ts": "sub",
-        "wx": "speed",
+        "gr": "riso",
         "cast": [
           {
-            "s": "dancer",
+            "s": "cone",
             "p": [
               0.5,
-              0.58
-            ],
-            "to": [
-              0.54,
-              0.56
+              0.5
             ],
             "z": 1.5,
-            "c": "c1",
-            "c2": "c2",
-            "v": 2,
-            "a": "dance",
-            "say": "VAI! VAI!"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.22,
-              0.6
-            ],
-            "to": [
-              0.32,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c1",
             "v": 1,
-            "a": "bounce"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.78,
-              0.6
-            ],
-            "to": [
-              0.68,
-              0.58
-            ],
-            "z": 1.3,
-            "fl": 1,
-            "c": "c3",
-            "c2": "c1",
-            "v": 2,
-            "a": "dance"
-          },
-          {
-            "s": "crowd",
-            "p": [
-              0.5,
-              0.7
-            ],
-            "z": 1.3,
-            "c": "c1",
-            "c2": "c3",
-            "a": "bounce"
+            "mc": 1,
+            "mat": "halftone",
+            "flt": "ripple duotone",
+            "a": "pulse"
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "rooftop",
-        "cam": "zoom_out",
-        "tr": "iris",
-        "fx": "cinema",
-        "txt": "135 BPM // FREE",
-        "ts": "hud",
-        "wx": "confetti",
+        "t": 0.55,
+        "cam": "tilt_beat",
+        "gr": "riso",
         "cast": [
           {
-            "s": "sign",
+            "s": "arch",
             "p": [
               0.5,
-              0.42
-            ],
-            "z": 1.5,
-            "c": "c1",
-            "c2": "c2",
-            "a": "bounce",
-            "say": "BAILE FREE!"
-          },
-          {
-            "s": "dj",
-            "p": [
-              0.28,
-              0.6
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c1",
-            "a": "dance"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.72,
-              0.6
-            ],
-            "z": 1.3,
-            "fl": 1,
-            "c": "c1",
-            "c2": "c3",
-            "a": "dance"
-          },
-          {
-            "s": "crowd",
-            "p": [
-              0.5,
-              0.7
+              0.5
             ],
             "z": 1.4,
-            "c": "c3",
-            "c2": "c1",
-            "a": "bounce"
+            "v": 3,
+            "mc": 1,
+            "mat": "halftone",
+            "flt": "ripple duotone",
+            "a": "shake"
+          }
+        ]
+      },
+      {
+        "t": 0.8,
+        "tr": "flash",
+        "cast": [
+          {
+            "s": "cone",
+            "p": [
+              0.5,
+              0.6
+            ],
+            "to": [
+              0.5,
+              0.2
+            ],
+            "op2": 0,
+            "bl2": 12,
+            "flt": "wake glow",
+            "a": "leap"
           }
         ]
       }
@@ -1319,9 +1005,9 @@ export const PACK_VIRAL: Cartridge[] = [
   },
   {
     "t": "Hyperpop Glitch",
-    "skin": 0,
     "bpm": 162,
     "spb": 4,
+    "skin": 0,
     "i": [
       [
         0.9,
@@ -1555,62 +1241,66 @@ export const PACK_VIRAL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#ff0099",
-        "#00f0ff",
-        "#16002e"
+        "#104",
+        "#f29",
+        "#0ff"
       ],
       [
-        0.5,
-        "#ff2a9d",
-        "#00ffcc",
-        "#ffdd00"
+        0.4,
+        "#204",
+        "#bf0",
+        "#fef"
+      ],
+      [
+        0.8,
+        "#102",
+        "#f36",
+        "#eff"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "sh": "M0,-44L28,-8L10,44L-36,12Z",
+      "st": "M0,-44Q6,-6 44,0Q6,6 0,44Q-6,6 -44,0Q-6,-6 0,-44Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;float g=step(0.9,fract(p.x*12.0+floor(p.y*9.0)*sin(u_time*4.0)));float w=0.5+0.5*sin(p.y*8.0-u_time*5.0);vec3 c=mix(vec3(0.1,0.0,0.2),u_c1,w*0.8)+g*u_c2;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=rot(u_time+u_pat)*(vUv-.5)*u_res/u_res.y;gl_FragColor=vec4(clamp(mix(mix(u_c1,u_c2,n2(p*4.-u_beat)*u_v1),u_c3,pow(max(0.0,cos(fbm(p+u_time)*4.+u_v0)),4.)+u_v2*.3)+u_v3*h21(vUv+u_time)*.3,0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
         "x": 0,
         "y": 0,
-        "w": 2,
+        "w": 1,
         "h": 2,
-        "v": 0,
-        "m": "step",
-        "l": "CHOP",
+        "m": "perf_stutter",
+        "l": "ST",
         "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 1,
+        "y": 0,
+        "w": 1,
+        "h": 2,
+        "m": "perf_crush",
+        "l": "CR"
       },
       {
         "k": "pad",
         "x": 2,
         "y": 0,
-        "w": 2,
-        "h": 1,
-        "v": 2,
-        "m": "harm",
-        "l": "SPARK",
-        "c": "g"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 1,
         "w": 1,
-        "h": 1,
-        "m": "perf_crush",
-        "l": "CRUSH",
-        "c": "d"
+        "h": 2,
+        "m": "perf_stop",
+        "l": "SP"
       },
       {
         "k": "pad",
         "x": 3,
-        "y": 1,
+        "y": 0,
         "w": 1,
-        "h": 1,
-        "m": "perf_stutter",
-        "l": "STTR",
-        "c": "o"
+        "h": 2,
+        "m": "perf_drop",
+        "l": "DP"
       },
       {
         "k": "oled",
@@ -1618,306 +1308,167 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "VHS"
+        "m": "scope"
       },
       {
-        "k": "pad",
+        "k": "knob",
         "x": 4,
         "y": 1,
         "w": 1,
         "h": 1,
-        "m": "perf_sweep",
-        "l": "SWEEP",
-        "c": "b"
+        "m": "bpm",
+        "val": 0.83
       },
       {
-        "k": "pad",
+        "k": "knob",
         "x": 5,
         "y": 1,
         "w": 1,
         "h": 1,
-        "m": "perf_stop",
-        "l": "STOP",
-        "c": "y"
+        "m": "k0"
       },
       {
-        "k": "knob",
+        "k": "pad",
         "x": 0,
         "y": 2,
-        "w": 1,
+        "w": 3,
+        "h": 2,
+        "m": "step",
+        "l": "LD",
+        "c": "o"
+      },
+      {
+        "k": "strip",
+        "x": 3,
+        "y": 2,
+        "w": 3,
         "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.82
+        "m": "scale",
+        "n": [
+          80,
+          85,
+          89
+        ]
       },
       {
         "k": "toggle",
-        "x": 1,
-        "y": 2,
+        "x": 3,
+        "y": 3,
         "w": 1,
         "h": 1,
         "v": 1,
         "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
+        "l": "BS"
       },
       {
         "k": "toggle",
-        "x": 2,
-        "y": 2,
+        "x": 4,
+        "y": 3,
         "w": 1,
         "h": 1,
         "v": 3,
         "m": "groove",
-        "l": "BEAT",
-        "c": "y",
-        "val": 1
+        "l": "DR"
       },
       {
-        "k": "fader",
+        "k": "pad",
         "x": 5,
-        "y": 2,
+        "y": 3,
         "w": 1,
-        "h": 2,
-        "m": "k0",
-        "l": "GLITCH",
-        "val": 0.7
+        "h": 1,
+        "v": 2,
+        "m": "harm",
+        "l": "HM",
+        "c": "g"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "city",
-        "cam": "dolly",
-        "tr": "glitch",
-        "fx": "crt",
-        "txt": "FIREWALL 403",
-        "ts": "hud",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "hero",
-            "p": [
-              0.22,
-              0.62
-            ],
-            "to": [
-              0.38,
-              0.6
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "stalk",
-            "say": "JACKING IN"
-          },
-          {
-            "s": "sign",
-            "p": [
-              0.62,
-              0.48
-            ],
-            "z": 1.2,
-            "c": "c1",
-            "c2": "c3",
-            "a": "shake",
-            "say": "403 BANNED"
-          },
-          {
-            "s": "bot",
-            "p": [
-              0.74,
-              0.64
-            ],
-            "fl": 1,
-            "c": "c1",
-            "c2": "#ff0033",
-            "say": "DENIED"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "city",
-        "cam": "shake",
-        "tr": "glitch",
-        "fx": "vhs",
-        "txt": "BASS OVERLOAD!",
-        "ts": "comic",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "hero",
-            "p": [
-              0.3,
-              0.6
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "play",
-            "say": "DROP BASS!"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.2,
-              0.62
-            ],
-            "z": 1.3,
-            "c": "c1",
-            "c2": "c2",
-            "a": "bounce"
-          },
-          {
-            "s": "bolt",
-            "p": [
-              0.44,
-              0.54
-            ],
-            "to": [
-              0.66,
-              0.52
-            ],
-            "z": 1.2,
-            "r": 90,
-            "c": "c2",
-            "c2": "#ffff00",
-            "a": "fly"
-          },
-          {
-            "s": "bot",
-            "p": [
-              0.78,
-              0.64
-            ],
-            "r": 25,
-            "fl": 1,
-            "c": "c1",
-            "a": "shake",
-            "say": "ERR 403!"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "rooftop",
         "cam": "zoom_in",
-        "tr": "flash",
-        "txt": "JAILBREAK!",
-        "wx": "stars",
+        "gr": "8bit",
         "cast": [
           {
-            "s": "hero",
+            "s": "st",
             "p": [
-              0.3,
-              0.62
+              0.5,
+              0.5
             ],
-            "to": [
-              0.54,
-              0.58
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "run",
-            "say": "UNLOCKED!"
-          },
-          {
-            "s": "sign",
-            "p": [
-              0.26,
-              0.44
-            ],
-            "z": 1.15,
-            "r": 6,
-            "c": "c2",
-            "c2": "c1",
-            "a": "bounce",
-            "say": "FREE SIGNAL"
-          },
-          {
-            "s": "portal",
-            "p": [
-              0.74,
-              0.54
-            ],
-            "z": 1.2,
-            "z2": 1.6,
-            "c": "c2",
-            "c2": "c1",
-            "a": "spin"
+            "z": 0.5,
+            "z2": 1,
+            "r2": 180,
+            "mat": "chrome",
+            "flt": "glass chroma",
+            "a": "emerge",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "space",
-        "cam": "tilt_beat",
-        "tr": "iris",
-        "txt": "HYPER BLISS",
-        "ts": "sub",
+        "t": 0.24,
+        "cam": "shake",
+        "gr": "crt",
+        "cast": [
+          {
+            "s": "sh",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z2": 2,
+            "r2": 360,
+            "v": 3,
+            "mat": "chrome",
+            "flt": "chroma echo",
+            "a": "shake",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.54,
+        "gr": "8bit",
+        "cast": [
+          {
+            "s": "orb",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z": 0.4,
+            "z2": 2,
+            "v": 1,
+            "mat": "chrome",
+            "flt": "glass neon",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.78,
+        "tr": "glitch",
+        "gr": "crt",
         "wx": "confetti",
         "cast": [
           {
-            "s": "portal",
+            "s": "sh",
             "p": [
-              0.24,
-              0.54
-            ],
-            "z": 1.3,
-            "c": "c1",
-            "c2": "c2",
-            "a": "spin"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.32,
-              0.54
+              0.5,
+              0.5
             ],
             "to": [
-              0.54,
-              0.58
+              0,
+              0
             ],
-            "z": 1.25,
-            "r": 12,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "dance",
-            "say": "FREE!"
-          },
-          {
-            "s": "cat",
-            "p": [
-              0.7,
-              0.64
-            ],
-            "c": "c2",
-            "c2": "c1",
-            "v": 2,
-            "a": "bounce",
-            "say": "NYAN!"
-          },
-          {
-            "s": "heart",
-            "p": [
-              0.52,
-              0.4
-            ],
-            "to": [
-              0.52,
-              0.38
-            ],
-            "z": 1.1,
-            "c": "c1",
-            "a": "fly"
+            "z2": 2,
+            "op2": 0,
+            "bl2": 12,
+            "v": 3,
+            "mat": "chrome",
+            "flt": "chroma wake",
+            "a": "leap",
+            "mc": 1
           }
         ]
       }
@@ -1925,9 +1476,9 @@ export const PACK_VIRAL: Cartridge[] = [
   },
   {
     "t": "Neon Outrun 1984",
-    "skin": 1,
     "bpm": 118,
     "spb": 4,
+    "skin": 1,
     "i": [
       [
         0.92,
@@ -2161,326 +1712,226 @@ export const PACK_VIRAL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#8A2BE2",
-        "#FF1E8E",
-        "#FFD700"
+        "#102",
+        "#f28",
+        "#fd6"
       ],
       [
-        0.5,
-        "#0E2168",
-        "#00F0FF",
-        "#FF00CC"
+        0.3,
+        "#113",
+        "#f39",
+        "#0ef"
+      ],
+      [
+        0.7,
+        "#202",
+        "#d0f",
+        "#f84"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "s": "M-44,2A44,44 0 1,1 44,2ZM-40,10H40V16H-40ZM-33,23H33V28H-33Z",
+      "c": "M-46,40L-5,-18H-2L-34,40ZM46,40L5,-18H2L34,40Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;vec3 s=mix(u_c1,u_c2,smoothstep(0.3,0.95,u.y));float d=length((u-vec2(0.5,0.5))*vec2(1.6,1.0));float c=mix(1.0,step(0.3,fract(u.y*24.0-u_time*0.3)),step(u.y,0.5));s=mix(s,u_c3,(1.0-smoothstep(0.27,0.28,d))*c);gl_FragColor=vec4(clamp(s,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv;float y=p.y-.5,d=max(.02,-y),g=step(y,0.)*pow(max(0.,max(cos((p.x-.5)*u_res.x/u_res.y/d*6.),cos(1./d*6.+u_time*9.))),12.)*-y*2.,h=exp(-abs(y)*(9.-u_v1*4.));gl_FragColor=vec4(mix(u_c1,u_c2,min(1.,h+n2(p*6.+u_pat)*.3*u_v2))+u_c3*(g*(.5+u_v3)+h*u_v0*fract(-u_beat)),1.);}",
     "deck": [
+      {
+        "k": "oled",
+        "x": 0,
+        "y": 0,
+        "w": 2,
+        "h": 1,
+        "m": "scope"
+      },
+      {
+        "k": "knob",
+        "x": 2,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "k0"
+      },
+      {
+        "k": "knob",
+        "x": 3,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "k1"
+      },
+      {
+        "k": "knob",
+        "x": 4,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "pitch"
+      },
+      {
+        "k": "knob",
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "tone"
+      },
       {
         "k": "strip",
         "x": 0,
-        "y": 0,
-        "w": 4,
+        "y": 1,
+        "w": 6,
         "h": 1,
         "v": 0,
-        "m": "scale",
         "n": [
           69,
           71,
           72,
-          76
+          74,
+          76,
+          79
         ],
-        "l": "LEAD",
-        "c": "o"
-      },
-      {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "1984"
+        "m": "scale"
       },
       {
         "k": "pad",
         "x": 0,
-        "y": 1,
+        "y": 2,
         "w": 2,
-        "h": 1,
+        "h": 2,
         "v": 2,
         "m": "harm",
-        "l": "ARP",
-        "c": "g"
+        "l": "CHD",
+        "c": "b"
       },
       {
         "k": "pad",
         "x": 2,
-        "y": 1,
+        "y": 2,
         "w": 2,
-        "h": 1,
-        "m": "perf_sweep",
-        "l": "SWEEP",
-        "c": "b"
+        "h": 2,
+        "v": 0,
+        "m": "step",
+        "l": "LED",
+        "c": "o"
       },
       {
-        "k": "toggle",
+        "k": "pad",
         "x": 4,
-        "y": 1,
+        "y": 2,
         "w": 1,
         "h": 1,
         "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
+        "n": 45,
+        "l": "BAS",
+        "m": "note"
       },
       {
-        "k": "toggle",
+        "k": "pad",
         "x": 5,
-        "y": 1,
+        "y": 2,
         "w": 1,
         "h": 1,
         "v": 3,
-        "m": "groove",
-        "l": "80S",
-        "c": "y",
-        "val": 1
+        "n": 36,
+        "l": "DRM",
+        "m": "note"
       },
       {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
-        "w": 1,
+        "k": "pad",
+        "x": 4,
+        "y": 3,
+        "w": 2,
         "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.41
-      },
-      {
-        "k": "knob",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "k0",
-        "l": "GRID",
-        "val": 0.6
-      },
-      {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
-        "m": "tone",
-        "l": "FILT",
-        "val": 0.8
+        "m": "perf_dub",
+        "l": "DUB",
+        "c": "g"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "highway",
         "cam": "dolly",
-        "tr": "fade",
-        "fx": "cinema",
-        "txt": "NEON OUTRUN 1984",
+        "gr": "vhs",
         "wx": "stars",
         "cast": [
           {
-            "s": "car",
+            "s": "s",
             "p": [
-              0.24,
-              0.64
-            ],
-            "to": [
-              0.56,
-              0.58
-            ],
-            "z": 1.35,
-            "z2": 0.95,
-            "c": "c2",
-            "c2": "c3",
-            "v": 1,
-            "a": "drift",
-            "say": "HIT THE GAS"
-          },
-          {
-            "s": "palm",
-            "p": [
-              0.82,
-              0.52
-            ],
-            "to": [
-              0.74,
-              0.56
-            ],
-            "z": 1.1,
-            "z2": 1.4,
-            "c": "c1"
-          },
-          {
-            "s": "palm",
-            "p": [
-              0.18,
-              0.54
-            ],
-            "to": [
-              0.16,
-              0.58
-            ],
-            "z": 0.9,
-            "z2": 1.2,
-            "fl": 1,
-            "c": "c1"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "highway",
-        "cam": "pan_r",
-        "tr": "wipe",
-        "fx": "vhs",
-        "txt": "FREE FM 84",
-        "ts": "sub",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "car",
-            "p": [
-              0.28,
-              0.64
-            ],
-            "to": [
-              0.76,
-              0.62
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c3",
-            "v": 1,
-            "a": "run",
-            "say": "TUNE IN"
-          },
-          {
-            "s": "tower",
-            "p": [
-              0.68,
-              0.44
-            ],
-            "z": 1.6,
-            "c": "c3",
-            "c2": "c2",
-            "v": 1,
-            "a": "play",
-            "say": "FREE FM 84"
-          },
-          {
-            "s": "bolt",
-            "p": [
-              0.68,
-              0.38
-            ],
-            "z": 0.8,
-            "c": "c3",
-            "a": "spin"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "city",
-        "cam": "shake",
-        "tr": "glitch",
-        "fx": "vhs",
-        "txt": "88 MPH ESCAPE",
-        "ts": "hud",
-        "wx": "speed",
-        "cast": [
-          {
-            "s": "car",
-            "p": [
-              0.56,
-              0.65
-            ],
-            "to": [
-              0.82,
-              0.63
-            ],
-            "z": 1.25,
-            "c": "c2",
-            "c2": "c3",
-            "v": 1,
-            "a": "drift",
-            "say": "EAT DUST"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.2,
-              0.46
-            ],
-            "to": [
-              0.44,
-              0.52
-            ],
-            "z": 1.15,
-            "r": 12,
-            "c": "c3",
-            "c2": "c1",
-            "v": 2,
-            "a": "stalk",
-            "say": "HALT"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "highway",
-        "cam": "zoom_out",
-        "tr": "flash",
-        "fx": "cinema",
-        "txt": "OUTRUN HORIZON",
-        "wx": "embers",
-        "cast": [
-          {
-            "s": "car",
-            "p": [
-              0.48,
-              0.68
-            ],
-            "to": [
               0.5,
-              0.48
+              0.4
             ],
-            "z": 1.5,
-            "z2": 0.55,
-            "c": "c2",
-            "c2": "c3",
+            "c": "c3",
             "v": 1,
-            "a": "drift",
-            "say": "1984"
-          },
+            "mat": "crt",
+            "flt": "glow",
+            "a": "emerge",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.28,
+        "cam": "zoom_in",
+        "gr": "vhs",
+        "wx": "mist",
+        "cast": [
           {
-            "s": "palm",
+            "s": "c",
             "p": [
-              0.2,
-              0.56
+              0.5,
+              0.6
             ],
-            "z": 1.2,
-            "c": "c1"
-          },
+            "z2": 1.3,
+            "c": "c2",
+            "v": 2,
+            "mat": "chrome",
+            "flt": "neon",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.6,
+        "cam": "dolly",
+        "gr": "vhs",
+        "wx": "stars",
+        "cast": [
           {
-            "s": "palm",
+            "s": "s",
             "p": [
-              0.8,
-              0.56
+              0.5,
+              0.4
             ],
-            "z": 1.2,
-            "fl": 1,
-            "c": "c1"
+            "c": "c3",
+            "v": 1,
+            "mat": "chrome",
+            "flt": "chroma",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.84,
+        "cam": "zoom_in",
+        "tr": "smoke_wipe",
+        "gr": "vhs",
+        "wx": "mist",
+        "cast": [
+          {
+            "s": "c",
+            "p": [
+              0.5,
+              0.6
+            ],
+            "op2": 0,
+            "bl2": 12,
+            "c": "c2",
+            "v": 2,
+            "flt": "echo",
+            "a": "dissolve",
+            "mc": 1
           }
         ]
       }
@@ -2488,9 +1939,9 @@ export const PACK_VIRAL: Cartridge[] = [
   },
   {
     "t": "Pocket Beatbox MPC",
-    "skin": 1,
     "bpm": 112,
     "spb": 4,
+    "skin": 1,
     "i": [
       [
         0.88,
@@ -2720,20 +2171,29 @@ export const PACK_VIRAL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#476282",
-        "#f59e0b",
-        "#94a3b8"
+        "#1c1c1e",
+        "#e6842e",
+        "#d6d3ce"
       ],
       [
-        0.5,
-        "#00e5ff",
-        "#ff6b1a",
-        "#fde047"
+        0.45,
+        "#252422",
+        "#f5a623",
+        "#ece8e0"
+      ],
+      [
+        0.8,
+        "#17181b",
+        "#ff5c1c",
+        "#b8b5ad"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "pad": "M-28,-36H28Q36,-36 36,-28V28Q36,36 28,36H-28Q-36,36 -36,28V-28Q-36,-36 -28,-36Z",
+      "bkt": "M-16,-40H-36V40H-16V30H-26V-30H-16ZM16,-40H36V40H16V30H26V-30H16Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;vec3 c=mix(vec3(0.04,0.06,0.11),vec3(0.11,0.15,0.23),p.y);float b=1.0-smoothstep(0.0,0.18,abs(p.y-0.28));c+=vec3(0.12,0.06,0.02)*b*(0.5+0.5*sin(p.x*16.0));gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=rot(u_pat*0.4)*(vUv-0.5)*vec2(u_res.x/u_res.y,1.0);float d=max(abs(p.x),abs(p.y));float s=exp(-abs(d-0.2-0.12*u_v1)*16.0)*u_v3;float k=pow(max(0.0,0.5+0.5*sin(d*24.0-u_beat*6.283)),3.0)*(0.2+0.8*u_v1);vec3 c=mix(u_c1,u_c3,0.18*fbm(p*5.0+u_time*0.1)+0.18*u_v0+0.1*u_v2)+u_c2*(s*0.9+k*0.35)+(h21(vUv*u_res+u_time)-0.5)*0.07;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
     "deck": [
       {
         "k": "pad",
@@ -2756,7 +2216,7 @@ export const PACK_VIRAL: Cartridge[] = [
         "v": 3,
         "m": "note",
         "n": 38,
-        "l": "SNARE",
+        "l": "SNR",
         "c": "o"
       },
       {
@@ -2780,8 +2240,7 @@ export const PACK_VIRAL: Cartridge[] = [
         "v": 3,
         "m": "note",
         "n": 42,
-        "l": "HAT",
-        "c": "c"
+        "l": "HAT"
       },
       {
         "k": "pad",
@@ -2813,9 +2272,11 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 1,
         "w": 1,
         "h": 1,
-        "m": "perf_stutter",
-        "l": "STTR",
-        "c": "o"
+        "v": 1,
+        "m": "note",
+        "n": 34,
+        "l": "SUB-",
+        "c": "d"
       },
       {
         "k": "pad",
@@ -2823,8 +2284,46 @@ export const PACK_VIRAL: Cartridge[] = [
         "y": 1,
         "w": 1,
         "h": 1,
+        "v": 1,
+        "m": "note",
+        "n": 36,
+        "l": "SUB",
+        "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 2,
+        "w": 2,
+        "h": 2,
+        "v": 2,
+        "m": "chord",
+        "n": [
+          60,
+          63,
+          67
+        ],
+        "l": "CHORD",
+        "c": "y"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 2,
+        "w": 2,
+        "h": 1,
+        "m": "perf_stutter",
+        "l": "STTR",
+        "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 3,
+        "w": 2,
+        "h": 1,
         "m": "perf_dub",
-        "l": "ECHO",
+        "l": "DUB",
         "c": "b"
       },
       {
@@ -2837,37 +2336,33 @@ export const PACK_VIRAL: Cartridge[] = [
         "l": "MPC"
       },
       {
-        "k": "pad",
+        "k": "knob",
         "x": 4,
         "y": 1,
-        "w": 2,
-        "h": 1,
-        "v": 0,
-        "m": "step",
-        "l": "ZAP",
-        "c": "o"
-      },
-      {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
         "w": 1,
         "h": 1,
         "m": "bpm",
-        "l": "SPEED",
+        "l": "BPM",
         "val": 0.35
       },
       {
-        "k": "toggle",
-        "x": 1,
-        "y": 2,
+        "k": "knob",
+        "x": 5,
+        "y": 1,
         "w": 1,
         "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "BEAT",
-        "c": "y",
-        "val": 1
+        "m": "decay",
+        "l": "DECAY"
+      },
+      {
+        "k": "fader",
+        "x": 4,
+        "y": 2,
+        "w": 1,
+        "h": 2,
+        "m": "k0",
+        "l": "K0",
+        "val": 0.55
       },
       {
         "k": "fader",
@@ -2877,244 +2372,222 @@ export const PACK_VIRAL: Cartridge[] = [
         "h": 2,
         "m": "tone",
         "l": "TONE",
-        "val": 0.9
+        "val": 0.85
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "subway",
         "cam": "dolly",
         "tr": "fade",
-        "fx": "cinema",
-        "txt": "SUBWAY CYPHER",
-        "wx": "speed",
+        "gr": "grain",
+        "wx": "dust",
         "cast": [
           {
-            "s": "hero",
+            "s": "pad",
             "p": [
-              0.28,
-              0.62
+              0.35,
+              0.55
             ],
-            "to": [
-              0.44,
-              0.62
-            ],
-            "z": 1.1,
+            "z": 0.8,
+            "z2": 1,
+            "op": 0.2,
+            "op2": 1,
+            "bl": 6,
+            "bl2": 0,
             "c": "c2",
-            "c2": "c1",
+            "c2": "c3",
             "v": 1,
-            "a": "walk",
-            "say": "CHECK MIC"
+            "mat": "grain",
+            "flt": "duotone ripple",
+            "a": "emerge",
+            "mc": 1
           },
           {
-            "s": "boombox",
+            "s": "bkt",
             "p": [
-              0.54,
-              0.68
+              0.65,
+              0.45
             ],
-            "z": 0.9,
-            "c": "c1",
-            "c2": "c2"
-          },
-          {
-            "s": "suit",
-            "p": [
-              0.74,
-              0.6
-            ],
-            "fl": 1,
+            "z": 0.8,
+            "z2": 1,
+            "op": 0.2,
+            "op2": 1,
+            "bl": 5,
+            "bl2": 0,
             "c": "c3",
-            "c2": "c1",
-            "say": "ZZZ..."
+            "c2": "c2",
+            "v": 3,
+            "mat": "chalk",
+            "flt": "ink ripple",
+            "a": "emerge",
+            "mc": 1
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "subway",
-        "cam": "zoom_in",
-        "fx": "cinema",
-        "txt": "BOOM BAP!",
-        "ts": "comic",
-        "wx": "notes",
+        "cam": "tilt_beat",
+        "tr": "wipe",
+        "gr": "grain",
+        "wx": "dust",
         "cast": [
           {
-            "s": "hero",
+            "s": "pad",
             "p": [
-              0.42,
-              0.62
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "bounce",
-            "say": "BOOM BAP!"
-          },
-          {
-            "s": "boombox",
-            "p": [
-              0.56,
-              0.67
-            ],
-            "z": 1.05,
-            "z2": 1.15,
-            "c": "c1",
-            "c2": "c2",
-            "a": "bounce"
-          },
-          {
-            "s": "suit",
-            "p": [
-              0.76,
-              0.6
+              0.34,
+              0.55
             ],
             "to": [
-              0.72,
-              0.6
+              0.43,
+              0.51
             ],
-            "fl": 1,
+            "c": "c2",
+            "c2": "c3",
+            "v": 1,
+            "mat": "grain",
+            "flt": "duotone ripple",
+            "a": "pulse",
+            "mc": 1
+          },
+          {
+            "s": "pad",
+            "p": [
+              0.66,
+              0.45
+            ],
+            "to": [
+              0.57,
+              0.49
+            ],
+            "r": 12,
+            "r2": 0,
             "c": "c3",
             "c2": "c2",
+            "v": 3,
+            "mat": "chalk",
+            "flt": "ink ripple",
             "a": "shake",
-            "say": "WAIT UP!"
+            "mc": 1
           },
           {
-            "s": "dancer",
+            "s": "wave",
             "p": [
-              0.22,
-              0.6
+              0.5,
+              0.75
             ],
-            "c": "c1",
-            "c2": "c3",
-            "v": 1,
-            "a": "bounce"
+            "op": 0.7,
+            "c": "c3",
+            "v": 0,
+            "flt": "ripple",
+            "a": "sway",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.5,
-        "env": "subway",
-        "cam": "tilt_beat",
-        "tr": "flash",
-        "fx": "vhs",
-        "txt": "CYPHER TIME!",
-        "ts": "hud",
-        "wx": "sparks",
+        "t": 0.55,
+        "cam": "shake",
+        "gr": "noir",
+        "wx": "dust",
         "cast": [
           {
-            "s": "hero",
-            "p": [
-              0.46,
-              0.6
-            ],
-            "z": 1.25,
-            "c": "c1",
-            "c2": "c2",
-            "v": 1,
-            "a": "play",
-            "say": "DROP IT!"
-          },
-          {
-            "s": "boombox",
+            "s": "pad",
             "p": [
               0.5,
-              0.69
+              0.5
             ],
-            "z": 1.15,
+            "z": 1.1,
+            "z2": 1.3,
+            "r2": 45,
             "c": "c2",
-            "c2": "c1",
-            "a": "bounce"
-          },
-          {
-            "s": "suit",
-            "p": [
-              0.74,
-              0.6
-            ],
-            "to": [
-              0.68,
-              0.6
-            ],
-            "fl": 1,
-            "c": "c1",
             "c2": "c3",
-            "v": 2,
-            "a": "dance"
+            "v": 1,
+            "mat": "grain",
+            "flt": "duotone ripple",
+            "a": "pulse",
+            "mc": 1
           },
           {
-            "s": "dancer",
-            "p": [
-              0.24,
-              0.6
-            ],
-            "to": [
-              0.3,
-              0.6
-            ],
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "dance",
-            "say": "GET IT!"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "subway",
-        "cam": "handheld",
-        "tr": "glitch",
-        "txt": "ROLLING PARTY!",
-        "ts": "comic",
-        "wx": "confetti",
-        "cast": [
-          {
-            "s": "crowd",
+            "s": "bkt",
             "p": [
               0.5,
-              0.52
-            ],
-            "z": 1.4,
-            "c": "c1",
-            "c2": "c2",
-            "a": "dance"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.48,
-              0.63
+              0.5
             ],
             "z": 1.3,
-            "c": "c2",
-            "c2": "c1",
-            "v": 1,
-            "a": "dance",
-            "say": "ALL NIGHT!"
+            "z2": 1.5,
+            "r2": -45,
+            "c": "c3",
+            "c2": "c2",
+            "v": 3,
+            "mat": "chalk",
+            "flt": "ink ripple",
+            "a": "shake",
+            "mc": 1
           },
           {
-            "s": "boombox",
+            "s": "ring",
             "p": [
               0.5,
-              0.7
+              0.5
+            ],
+            "z2": 1.8,
+            "op": 0.8,
+            "op2": 0.2,
+            "c": "c2",
+            "v": 3,
+            "flt": "ripple",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.8,
+        "cam": "zoom_out",
+        "tr": "smoke_wipe",
+        "gr": "noir",
+        "wx": "smoke",
+        "cast": [
+          {
+            "s": "pad",
+            "p": [
+              0.5,
+              0.5
             ],
             "z": 1.2,
-            "c": "c1",
+            "z2": 0.85,
+            "op": 0.85,
+            "op2": 0,
+            "bl": 1,
+            "bl2": 12,
+            "c": "c2",
             "c2": "c3",
-            "a": "shake"
+            "v": 1,
+            "mat": "grain",
+            "flt": "duotone",
+            "a": "dissolve",
+            "mc": 1
           },
           {
-            "s": "cat",
+            "s": "bkt",
             "p": [
-              0.68,
-              0.68
+              0.5,
+              0.5
             ],
-            "z": 0.8,
-            "fl": 1,
+            "z": 1.3,
+            "z2": 1.6,
+            "op": 0.8,
+            "op2": 0,
+            "bl": 1,
+            "bl2": 12,
             "c": "c3",
-            "a": "bounce"
+            "c2": "c2",
+            "v": 3,
+            "mat": "chalk",
+            "flt": "ink",
+            "a": "dissolve",
+            "mc": 1
           }
         ]
       }
@@ -3122,9 +2595,9 @@ export const PACK_VIRAL: Cartridge[] = [
   },
   {
     "t": "Jungle DnB Break",
-    "skin": 2,
     "bpm": 170,
     "spb": 4,
+    "skin": 2,
     "i": [
       [
         0.86,
@@ -3358,147 +2831,116 @@ export const PACK_VIRAL: Cartridge[] = [
     "acts": [
       [
         0,
-        "#00f5d4",
-        "#aaff00",
-        "#0b1d26"
+        "#011",
+        "#fd0",
+        "#fff"
       ],
       [
-        0.5,
-        "#9d4edd",
-        "#ffe600",
-        "#120824"
+        0.35,
+        "#102",
+        "#0fa",
+        "#fe0"
+      ],
+      [
+        0.7,
+        "#201",
+        "#f26",
+        "#fd0"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "w": "M-9,-45L22,-45L2,-9L32,-9L-20,45L-4,6L-30,6Z",
+      "v": "M-44,18L0,-28L44,18L28,34L0,6L-28,34Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;vec2 p=u-0.5;float r=length(p);float b=0.5+0.5*sin(u_beat*3.14);float w=0.5+0.5*sin(p.y*14.0-u_time*8.0+sin(p.x*10.0)*0.6);vec3 col=mix(u_c3,u_c1,smoothstep(0.0,0.8,u.y));col=mix(col,u_c2,clamp(w*0.4*b+0.12/(r+0.25),0.0,1.0));gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;float t=u_time*3.,b=pow(max(0.,sin(length(p)*20.-u_beat*6.28)),2.)*(.3+u_v1),z=step(.6,fract((p*rot(u_beat+u_pat)).x*4.+t))*(.2+u_v0*.4);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,b+z)+u_c3*(h21(vUv*60.+t)*(u_v2+u_v3)*.2+b*.4),0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
         "x": 0,
         "y": 0,
-        "w": 1,
-        "h": 1,
-        "m": "perf_stutter",
-        "l": "STTR",
-        "c": "o"
+        "w": 2,
+        "h": 2,
+        "v": 1,
+        "n": 37,
+        "l": "SUB",
+        "c": "d",
+        "m": "note"
       },
       {
-        "k": "pad",
-        "x": 1,
+        "k": "oled",
+        "x": 2,
         "y": 0,
-        "w": 1,
+        "w": 2,
         "h": 1,
-        "m": "perf_stop",
-        "l": "STOP",
-        "c": "y"
+        "m": "meter"
       },
       {
         "k": "pad",
         "x": 2,
-        "y": 0,
+        "y": 1,
         "w": 1,
         "h": 1,
-        "m": "perf_crush",
-        "l": "CRUSH",
-        "c": "d"
+        "m": "perf_stutter",
+        "l": "STR",
+        "c": "o"
       },
       {
         "k": "pad",
         "x": 3,
-        "y": 0,
+        "y": 1,
         "w": 1,
         "h": 1,
+        "m": "perf_crush",
+        "l": "CRS",
+        "c": "y"
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 3,
+        "w": 4,
+        "h": 1,
+        "v": 0,
+        "m": "scale",
+        "n": [
+          70,
+          72,
+          75,
+          77
+        ],
+        "l": "BRK"
+      },
+      {
+        "k": "pad",
+        "x": 4,
+        "y": 0,
+        "w": 1,
+        "h": 2,
         "m": "perf_drop",
-        "l": "DROP",
+        "l": "DRP",
         "c": "b"
       },
       {
         "k": "pad",
-        "x": 0,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_sweep",
-        "l": "SWEEP",
-        "c": "g"
-      },
-      {
-        "k": "pad",
-        "x": 1,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_dub",
-        "l": "ECHO",
-        "c": "c"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 36,
-        "l": "KICK",
-        "c": "d"
-      },
-      {
-        "k": "pad",
-        "x": 3,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 38,
-        "l": "SNARE",
-        "c": "o"
-      },
-      {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "AMEN"
-      },
-      {
-        "k": "toggle",
-        "x": 4,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
         "x": 5,
-        "y": 1,
+        "y": 0,
         "w": 1,
-        "h": 1,
+        "h": 2,
         "v": 3,
-        "m": "groove",
-        "l": "DRUM",
-        "c": "y",
-        "val": 1
+        "n": 38,
+        "l": "CHP",
+        "c": "o",
+        "m": "note"
       },
       {
-        "k": "knob",
-        "x": 0,
+        "k": "fader",
+        "x": 4,
         "y": 2,
         "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.9
+        "h": 2,
+        "m": "k0",
+        "l": "FX"
       },
       {
         "k": "fader",
@@ -3507,259 +2949,107 @@ export const PACK_VIRAL: Cartridge[] = [
         "w": 1,
         "h": 2,
         "m": "tone",
-        "l": "FILT",
-        "val": 0.85
+        "l": "FLT"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "rooftop",
-        "cam": "tilt_beat",
-        "fx": "crt",
-        "txt": "170BPM PIRATE FM",
-        "ts": "hud",
+        "cam": "shake",
+        "tr": "flash",
+        "gr": "riso",
         "wx": "sparks",
         "cast": [
           {
-            "s": "tower",
+            "s": "ring",
             "p": [
               0.5,
-              0.44
+              0.5
             ],
-            "z": 1.5,
-            "c": "c1",
-            "c2": "c2",
-            "a": "shake",
-            "say": "SIGNAL LIVE!"
-          },
-          {
-            "s": "dj",
-            "p": [
-              0.32,
-              0.64
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "c2": "c1",
+            "z": 2,
             "v": 1,
-            "a": "play",
-            "say": "FREE BREAKS"
+            "flt": "ripple",
+            "a": "pulse"
           },
           {
-            "s": "speaker",
+            "s": "w",
             "p": [
-              0.2,
-              0.65
+              0.5,
+              0.5
             ],
-            "z": 1.1,
-            "c": "c1",
-            "a": "bounce"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.78,
-              0.65
-            ],
-            "fl": 1,
-            "z": 1.1,
-            "c": "c1",
-            "a": "bounce"
+            "z": 1.4,
+            "mat": "halftone",
+            "flt": "duotone chroma",
+            "a": "shake",
+            "mc": 1
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "rooftop",
-        "cam": "handheld",
+        "cam": "tilt_beat",
         "tr": "glitch",
-        "fx": "vhs",
-        "txt": "EULA SWARM!",
-        "ts": "comic",
+        "gr": "vhs",
         "wx": "speed",
         "cast": [
           {
-            "s": "dj",
+            "s": "v",
             "p": [
-              0.25,
-              0.65
+              0.5,
+              0.5
             ],
-            "z": 1.1,
-            "c": "c2",
-            "a": "play",
-            "say": "JAMMING?!"
-          },
-          {
-            "s": "tower",
-            "p": [
-              0.42,
-              0.46
-            ],
-            "z": 1.3,
-            "c": "c1",
-            "a": "shake"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.82,
-              0.4
-            ],
-            "to": [
-              0.58,
-              0.44
-            ],
-            "fl": 1,
-            "c": "#ff2a6d",
-            "c2": "#ffffff",
-            "v": 1,
-            "a": "fly",
-            "say": "ACCEPT EULA!"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.84,
-              0.56
-            ],
-            "to": [
-              0.64,
-              0.54
-            ],
-            "fl": 1,
-            "z": 0.9,
-            "c": "#ff2a6d",
-            "v": 2,
-            "a": "stalk",
-            "say": "NO FAIR USE!"
+            "z": 1.5,
+            "v": 3,
+            "mat": "crt",
+            "flt": "wake",
+            "a": "shake",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.5,
-        "env": "stage",
-        "cam": "zoom_in",
-        "tr": "flash",
-        "fx": "crt",
-        "txt": "BASS OVERLOAD",
-        "ts": "hud",
+        "t": 0.52,
+        "gr": "riso",
         "wx": "sparks",
         "cast": [
           {
-            "s": "dj",
+            "s": "w",
             "p": [
               0.5,
-              0.6
+              0.5
             ],
-            "z": 1.25,
-            "z2": 1.45,
-            "c": "c2",
-            "c2": "c1",
-            "v": 2,
-            "a": "dance",
-            "say": "DROP IT!"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.22,
-              0.62
-            ],
-            "z": 1.2,
-            "z2": 1.75,
-            "r": -6,
-            "c": "c2",
-            "c2": "c1",
-            "a": "bounce",
-            "say": "WUB WUB!"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.78,
-              0.62
-            ],
-            "fl": 1,
-            "z": 1.2,
-            "z2": 1.75,
-            "r": 6,
-            "c": "c2",
-            "c2": "c1",
-            "a": "bounce"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.68,
-              0.44
-            ],
-            "fl": 1,
-            "c": "#ff2a6d",
-            "a": "shake",
-            "say": "TOO LOUD!"
+            "z": 1.7,
+            "c": "c3",
+            "v": 1,
+            "mat": "halftone",
+            "flt": "echo",
+            "a": "pulse"
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "rooftop",
-        "cam": "shake",
-        "tr": "flash",
-        "txt": "SIGNAL UNBROKEN",
-        "wx": "confetti",
+        "t": 0.78,
+        "tr": "glitch",
+        "gr": "vhs",
+        "wx": "speed",
         "cast": [
           {
-            "s": "speaker",
-            "p": [
-              0.22,
-              0.64
-            ],
-            "z": 1.65,
-            "c": "c2",
-            "c2": "c1",
-            "a": "bounce"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.78,
-              0.64
-            ],
-            "fl": 1,
-            "z": 1.65,
-            "c": "c2",
-            "c2": "c1",
-            "a": "bounce"
-          },
-          {
-            "s": "dj",
+            "s": "w",
             "p": [
               0.5,
-              0.62
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c1",
-            "v": 3,
-            "a": "dance",
-            "say": "PIRATE WINS!"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.66,
-              0.45
+              0.5
             ],
             "to": [
-              0.84,
-              0.38
+              0.5,
+              0
             ],
-            "r": 45,
-            "z2": 0.5,
-            "c": "#ff2a6d",
-            "a": "spin",
-            "say": "MAYDAY 404!"
+            "z": 1.6,
+            "z2": 2,
+            "op2": 0,
+            "bl2": 12,
+            "mat": "crt",
+            "flt": "wake",
+            "a": "leap"
           }
         ]
       }

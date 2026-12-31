@@ -2797,6 +2797,82 @@ body.mode-play .studio-root {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+}
+.tut-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 2px;
+}
+.tut-tab {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: rgba(244, 242, 236, 0.65);
+  cursor: pointer;
+}
+.tut-tab.active {
+  background: #ff5000;
+  color: #fff;
+}
+.tut-tour-body,
+.tut-manual-body {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.tut-tour-body[hidden],
+.tut-manual-body[hidden],
+.tut-foot[hidden] {
+  display: none !important;
+}
+.tut-manual-body {
+  max-height: 52vh;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+.tut-manual-body code {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: #ffe066;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.tut-gloss-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tut-gloss-row {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.tut-gloss-term {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  color: #ff702c;
+  letter-spacing: 0.05em;
+}
+.tut-gloss-desc {
+  font-size: 11px;
+  line-height: 1.35;
+  color: rgba(244, 242, 236, 0.85);
 }
 .tut-code {
   font-family: var(--mono);

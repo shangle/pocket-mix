@@ -133,7 +133,7 @@ export class ChassisShell {
 
     this.root.innerHTML = `
       <div class="expand-exit-pill" data-role="expand-exit">
-        <button type="button" class="exp-mini-btn" data-role="expand-play" title="Play / Stop">▶</button>
+        <button type="button" class="exp-mini-btn" data-role="expand-play" title="Run / Stop sequence">▶</button>
         <button type="button" class="exp-mini-btn exp-mini-close" data-role="expand-close" title="Exit full-screen grid">⤡ EXIT</button>
       </div>
 
@@ -183,15 +183,15 @@ export class ChassisShell {
 
             <div class="chassis-bottom">
               <div class="transport-cluster">
-                <button type="button" class="tr-btn tr-play" data-role="play">▶ PLAY</button>
+                <button type="button" class="tr-btn tr-play" data-role="play" title="Run or stop the sequencer">▶ RUN</button>
                 <button type="button" class="tr-btn tr-rec" data-role="rec"><span class="rec-dot"></span><span>REC</span></button>
                 <button type="button" class="tr-btn" data-role="undo" title="Undo last change">UNDO</button>
                 <button type="button" class="tr-btn" data-role="clr" title="Clear active voice">CLR</button>
               </div>
               <div class="speaker-grille" aria-hidden="true"></div>
               <div class="mode-right">
-                <button type="button" class="lock-switch" data-role="lock" title="Switch between Play and Build">
-                  <span class="lock-opt lock-play">PLAY</span>
+                <button type="button" class="lock-switch" data-role="lock" title="Switch between Jam and Build mode">
+                  <span class="lock-opt lock-play">JAM</span>
                   <span class="lock-opt lock-edit">BUILD</span>
                 </button>
                 <button type="button" class="tr-btn tr-flip" data-role="flip" title="Flip to Rear QR Plate & Share">↻ SHARE</button>
@@ -307,7 +307,7 @@ export class ChassisShell {
       <!-- Tap-to-Enlarge High-Contrast QR Scan Modal -->
       <div class="qr-modal" data-role="qr-modal">
         <div class="qr-modal-card">
-          <div class="qr-modal-title" data-role="qr-modal-title">SCAN TO PLAY</div>
+          <div class="qr-modal-title" data-role="qr-modal-title">SCAN SIGNAL</div>
           <div class="qr-modal-svg" data-role="qr-modal-svg"></div>
           <div class="qr-modal-sub" data-role="qr-modal-sub">Point any phone camera to load this cartridge</div>
           <button type="button" class="pill-btn pill-btn-play" data-role="qr-modal-close">DONE</button>
@@ -447,7 +447,7 @@ export class ChassisShell {
     this.btnLock.classList.toggle('is-edit', nextEdit);
     if (!silent) {
       this.engine.foley.playToggleClack(nextEdit);
-      this.callbacks.onShowToast(nextEdit ? 'BUILD MODE — Tap + Peg or Part' : 'LIVE PLAY READY');
+      this.callbacks.onShowToast(nextEdit ? 'BUILD MODE — Tap + Peg or Part' : 'JAM MODE — PEGS LOCKED');
     }
   }
 
@@ -497,7 +497,7 @@ export class ChassisShell {
 
   public syncTransportState(): void {
     this.btnPlay.classList.toggle('is-on', this.engine.isPlaying);
-    this.btnPlay.textContent = this.engine.isPlaying ? '■ STOP' : '▶ PLAY';
+    this.btnPlay.textContent = this.engine.isPlaying ? '■ STOP' : '▶ RUN';
     this.btnExpandPlay.classList.toggle('is-on', this.engine.isPlaying);
     this.btnExpandPlay.textContent = this.engine.isPlaying ? '■' : '▶';
     this.btnRec.classList.toggle('is-countin', this.engine.recState === 'count-in');

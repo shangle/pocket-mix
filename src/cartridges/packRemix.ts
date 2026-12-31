@@ -1,14 +1,11 @@
 import type { Cartridge } from '../types/cartridge';
 
-/**
- * PACK 4: REMIX — 6 Individually Directed Pocket Cinema Music Videos
- */
 export const PACK_REMIX: Cartridge[] = [
   {
     "t": "Hall of Mt. King",
-    "skin": 1,
     "bpm": 136,
     "spb": 4,
+    "skin": 1,
     "i": [
       [
         0.92,
@@ -390,20 +387,29 @@ export const PACK_REMIX: Cartridge[] = [
     "acts": [
       [
         0,
-        "#1c140c",
-        "#ff9e2c",
-        "#612814"
+        "#0b0d12",
+        "#8b9bb4",
+        "#d87a2a"
       ],
       [
-        0.5,
-        "#2b0606",
-        "#ff2626",
-        "#ffd700"
+        0.45,
+        "#1a080c",
+        "#ff4824",
+        "#ffd166"
+      ],
+      [
+        0.8,
+        "#080305",
+        "#ff1f3d",
+        "#fff1d0"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "arch": "M-46 46L-28-22L0-46L28-22L46 46L22 46L0-20L-22 46Z",
+      "spire": "M0-48L14-14L38-18L16 8L38 46L0 32L-38 46L-16 8L-38-18L-14-14Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;float r=pow(max(1.0-length(u-vec2(0.5,0.4)),0.001),2.0);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,u.y)+u_c3*r*0.35,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=(vUv-.5)*u_res/u_res.y;float r=length(p);gl_FragColor=vec4(clamp(mix(u_c1,u_c3,pow(max(0.,1.-r+u_v0*.3),2.))+u_c2*(max(0.,1.-abs(r-.3-fbm(rot(u_beat)*p*3.+u_time)*.4-u_pat*.1)*5.)*(.4+u_v1)+n2(p*9.)*(u_v2+u_v3)+h21(p)*.04),0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
@@ -411,10 +417,10 @@ export const PACK_REMIX: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 2,
-        "v": 0,
+        "v": 1,
         "m": "step",
-        "l": "SNEAK",
-        "c": "o"
+        "l": "BS",
+        "c": "d"
       },
       {
         "k": "pad",
@@ -422,10 +428,10 @@ export const PACK_REMIX: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 2,
-        "v": 2,
-        "m": "harm",
-        "l": "ROAR",
-        "c": "d"
+        "v": 0,
+        "m": "step",
+        "l": "TN",
+        "c": "o"
       },
       {
         "k": "oled",
@@ -433,277 +439,161 @@ export const PACK_REMIX: Cartridge[] = [
         "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "KING"
+        "m": "scope"
+      },
+      {
+        "k": "fader",
+        "x": 4,
+        "y": 1,
+        "w": 2,
+        "h": 1,
+        "m": "tone"
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 2,
+        "w": 6,
+        "h": 1,
+        "v": 0,
+        "m": "scale",
+        "n": [
+          59,
+          62,
+          64,
+          66,
+          69,
+          71
+        ]
+      },
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 3,
+        "w": 2,
+        "h": 1,
+        "v": 1,
+        "n": 35,
+        "l": "BS",
+        "c": "d",
+        "m": "note"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 3,
+        "w": 2,
+        "h": 1,
+        "v": 2,
+        "m": "harm",
+        "l": "HM",
+        "c": "g"
       },
       {
         "k": "pad",
         "x": 4,
-        "y": 1,
+        "y": 3,
         "w": 1,
         "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 36,
-        "l": "STOMP",
-        "c": "d"
-      },
-      {
-        "k": "pad",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_stop",
-        "l": "STOP",
-        "c": "y"
+        "m": "perf_dub",
+        "l": "FX",
+        "c": "o"
       },
       {
         "k": "knob",
-        "x": 0,
-        "y": 2,
+        "x": 5,
+        "y": 3,
         "w": 1,
         "h": 1,
         "m": "bpm",
-        "l": "SPEED",
         "val": 0.58
-      },
-      {
-        "k": "toggle",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 2,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "DRUM",
-        "c": "y",
-        "val": 1
-      },
-      {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
-        "m": "tone",
-        "l": "TONE",
-        "val": 0.86
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "dungeon",
-        "cam": "pan_r",
-        "tr": "iris",
-        "fx": "noir",
-        "wx": "smoke",
-        "txt": "THE HEIST",
+        "gr": "noir",
+        "wx": "mist",
         "cast": [
           {
-            "s": "king",
+            "s": "spire",
             "p": [
-              0.2,
-              0.56
+              0.5,
+              0.5
             ],
-            "to": [
-              0.44,
-              0.56
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "c2": "c3",
-            "a": "stalk",
-            "say": "SHHH..."
-          },
-          {
-            "s": "knight",
-            "p": [
-              0.62,
-              0.58
-            ],
-            "fl": 1,
-            "c": "c3",
-            "say": "ZZZ..."
-          },
-          {
-            "s": "crown",
-            "p": [
-              0.76,
-              0.52
-            ],
-            "c": "#ffd700"
+            "z": 0.35,
+            "z2": 0.8,
+            "op": 0,
+            "op2": 0.85,
+            "bl": 14,
+            "bl2": 2,
+            "mat": "chalk",
+            "flt": "ink echo",
+            "a": "emerge"
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "palace",
         "cam": "zoom_in",
-        "tr": "wipe",
-        "fx": "noir",
-        "wx": "embers",
-        "txt": "THE SNATCH!",
-        "ts": "comic",
+        "gr": "noir",
+        "wx": "dust",
         "cast": [
           {
-            "s": "king",
+            "s": "arch",
             "p": [
-              0.45,
-              0.55
-            ],
-            "to": [
-              0.64,
-              0.53
-            ],
-            "z": 1.25,
-            "c": "c2",
-            "c2": "#ffd700",
-            "a": "stalk",
-            "say": "MINE!"
-          },
-          {
-            "s": "crown",
-            "p": [
-              0.72,
+              0.5,
               0.5
             ],
-            "to": [
-              0.66,
-              0.44
-            ],
-            "c": "#ffd700",
-            "a": "spin"
-          },
-          {
-            "s": "drone",
-            "p": [
-              0.24,
-              0.42
-            ],
-            "z": 0.85,
-            "c": "c3",
-            "c2": "#ff2222",
-            "a": "fly"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "boss_arena",
-        "cam": "tilt_beat",
-        "tr": "flash",
-        "fx": "cinema",
-        "wx": "sparks",
-        "txt": "ALARM!",
-        "ts": "hud",
-        "cast": [
-          {
-            "s": "drone",
-            "p": [
-              0.24,
-              0.42
-            ],
-            "to": [
-              0.5,
-              0.42
-            ],
-            "z": 1.2,
-            "c": "c2",
-            "c2": "#ff0000",
-            "a": "fly",
-            "say": "INTRUDER!"
-          },
-          {
-            "s": "bell",
-            "p": [
-              0.8,
-              0.4
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "a": "shake"
-          },
-          {
-            "s": "king",
-            "p": [
-              0.54,
-              0.58
-            ],
-            "z": 1.2,
-            "fl": 1,
-            "c": "c2",
-            "a": "shake",
-            "say": "UH OH!"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "dungeon",
-        "cam": "shake",
-        "tr": "glitch",
-        "fx": "vhs",
-        "wx": "speed",
-        "txt": "RUN FOR IT!",
-        "ts": "comic",
-        "cast": [
-          {
-            "s": "knight",
-            "p": [
-              0.18,
-              0.58
-            ],
-            "to": [
-              0.58,
-              0.58
-            ],
-            "z": 1.15,
-            "c": "c3",
-            "a": "run",
-            "say": "STOP!"
-          },
-          {
-            "s": "king",
-            "p": [
-              0.45,
-              0.58
-            ],
-            "to": [
-              0.82,
-              0.58
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "a": "run",
-            "say": "HA HA!"
-          },
-          {
-            "s": "crown",
-            "p": [
-              0.45,
-              0.43
-            ],
-            "to": [
-              0.82,
-              0.43
-            ],
             "z": 0.9,
-            "c": "#ffd700",
-            "a": "shake"
+            "z2": 1.35,
+            "v": 1,
+            "mat": "chalk",
+            "flt": "ink echo",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.55,
+        "cam": "shake",
+        "gr": "noir",
+        "wx": "embers",
+        "cast": [
+          {
+            "s": "spire",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z": 1.35,
+            "z2": 1.8,
+            "mat": "grain",
+            "flt": "chroma wake",
+            "a": "shake",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.8,
+        "tr": "smoke_wipe",
+        "gr": "noir",
+        "wx": "smoke",
+        "cast": [
+          {
+            "s": "spire",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z": 1.8,
+            "z2": 3.2,
+            "op2": 0,
+            "bl2": 16,
+            "flt": "wake",
+            "a": "leap"
           }
         ]
       }
@@ -711,9 +601,9 @@ export const PACK_REMIX: Cartridge[] = [
   },
   {
     "t": "Fur Elise Lo-Fi",
-    "skin": 0,
     "bpm": 114,
     "spb": 3,
+    "skin": 0,
     "i": [
       [
         0.86,
@@ -1027,57 +917,72 @@ export const PACK_REMIX: Cartridge[] = [
     "acts": [
       [
         0,
-        "#1b2238",
-        "#2e3b5c",
-        "#e6a85c"
+        "#211",
+        "#edc",
+        "#c84"
       ],
       [
-        0.5,
-        "#162a35",
-        "#2d5563",
-        "#f2b591"
+        0.35,
+        "#212",
+        "#fed",
+        "#b74"
+      ],
+      [
+        0.72,
+        "#112",
+        "#edd",
+        "#a85"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "c": "M28,-38A42,42 0 1,0 28,38A30,38 0 0,1 28,-38Z",
+      "p": "M2,-44C28,-20 26,18 -2,44C-26,18 -20,-18 2,-44Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;vec3 k=mix(u_c1,u_c2,u.y);float d=length(u-vec2(0.74,0.76));k+=u_c3*pow(max(0.0,1.0-d*1.8),3.0)*0.7;gl_FragColor=vec4(clamp(k,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=(vUv-.5)*vec2(u_res.x/u_res.y,1.)*rot(.1*sin(u_beat));float f=fbm(p*2.+u_time*.05+u_pat),w=pow(max(0.0,1.-length(p)*(1.3-.2*u_v0-.1*u_v2)),2.);gl_FragColor=vec4(clamp(mix(u_c1,u_c3,f+.2*u_v1)+u_c2*w*n2(p*4.)+h21(vUv*u_res+u_time)*.06*(1.+u_v3),0.,1.),1.);}",
     "deck": [
       {
-        "k": "pad",
+        "k": "strip",
         "x": 0,
         "y": 0,
-        "w": 2,
+        "w": 3,
         "h": 2,
-        "v": 0,
-        "m": "step",
-        "l": "ELISE",
-        "c": "o"
-      },
-      {
-        "k": "strip",
-        "x": 2,
-        "y": 0,
-        "w": 4,
-        "h": 1,
-        "v": 0,
         "m": "scale",
         "n": [
+          64,
+          68,
           69,
           71,
           72,
           76
-        ],
-        "l": "PIANO",
-        "c": "c"
+        ]
       },
       {
         "k": "oled",
-        "x": 2,
-        "y": 1,
+        "x": 3,
+        "y": 0,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "INK"
+        "m": "scope"
+      },
+      {
+        "k": "knob",
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "decay"
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 1,
+        "w": 1,
+        "h": 1,
+        "v": 2,
+        "m": "harm",
+        "l": "HM",
+        "c": "g"
       },
       {
         "k": "toggle",
@@ -1087,9 +992,8 @@ export const PACK_REMIX: Cartridge[] = [
         "h": 1,
         "v": 1,
         "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
+        "l": "BS",
+        "c": "b"
       },
       {
         "k": "toggle",
@@ -1099,29 +1003,40 @@ export const PACK_REMIX: Cartridge[] = [
         "h": 1,
         "v": 3,
         "m": "groove",
-        "l": "BEAT",
-        "c": "y",
-        "val": 1
+        "l": "DR",
+        "c": "y"
       },
       {
         "k": "pad",
         "x": 0,
         "y": 2,
         "w": 2,
-        "h": 1,
-        "m": "perf_dub",
-        "l": "ECHO",
-        "c": "g"
+        "h": 2,
+        "v": 1,
+        "m": "note",
+        "n": 45,
+        "l": "BS",
+        "c": "b"
       },
       {
-        "k": "knob",
-        "x": 0,
-        "y": 3,
+        "k": "pad",
+        "x": 2,
+        "y": 2,
+        "w": 2,
+        "h": 2,
+        "v": 0,
+        "m": "step",
+        "l": "EL",
+        "c": "o"
+      },
+      {
+        "k": "fader",
+        "x": 4,
+        "y": 2,
         "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.37
+        "h": 2,
+        "m": "tone",
+        "l": "TN"
       },
       {
         "k": "fader",
@@ -1129,189 +1044,97 @@ export const PACK_REMIX: Cartridge[] = [
         "y": 2,
         "w": 1,
         "h": 2,
-        "m": "tone",
-        "l": "WARM",
-        "val": 0.62
+        "m": "k0",
+        "l": "K0"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "rain_window",
-        "cam": "zoom_in",
         "tr": "fade",
-        "fx": "cinema",
-        "txt": "Fur Elise Lo-Fi",
-        "wx": "rain",
+        "gr": "warm",
+        "wx": "dust",
         "cast": [
           {
-            "s": "piano",
+            "s": "c",
             "p": [
-              0.38,
-              0.62
-            ],
-            "z": 1.3,
-            "c": "c2",
-            "c2": "c3",
-            "a": "play"
-          },
-          {
-            "s": "musician",
-            "p": [
-              0.26,
-              0.58
-            ],
-            "z": 1.1,
-            "c": "c3",
-            "v": 1,
-            "a": "play"
-          },
-          {
-            "s": "coffee",
-            "p": [
-              0.58,
-              0.66
-            ],
-            "z": 0.7,
-            "c": "c3"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "rooftop",
-        "cam": "pan_r",
-        "tr": "wipe",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "midnight notes",
-        "wx": "notes",
-        "cast": [
-          {
-            "s": "piano",
-            "p": [
-              0.22,
-              0.66
-            ],
-            "c": "c2",
-            "c2": "c3",
-            "a": "play"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.36,
-              0.46
-            ],
-            "to": [
-              0.78,
-              0.4
-            ],
-            "z": 0.75,
-            "c": "c3",
-            "a": "fly"
-          },
-          {
-            "s": "tower",
-            "p": [
-              0.72,
-              0.48
-            ],
-            "z": 1.1,
-            "c": "c2",
-            "c2": "c3"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "city",
-        "cam": "dolly",
-        "tr": "fade",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "across wet roofs",
-        "wx": "rain",
-        "cast": [
-          {
-            "s": "cat",
-            "p": [
-              0.72,
-              0.64
-            ],
-            "to": [
-              0.66,
-              0.6
-            ],
-            "z": 1.2,
-            "fl": 1,
-            "c": "c3",
-            "c2": "c2",
-            "v": 2,
-            "a": "stalk",
-            "say": "Listening"
-          },
-          {
-            "s": "heart",
-            "p": [
-              0.4,
-              0.46
-            ],
-            "to": [
-              0.6,
-              0.48
-            ],
-            "z": 0.7,
-            "c": "c3",
-            "a": "drift"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "rooftop",
-        "cam": "zoom_out",
-        "tr": "iris",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "moonlight melody",
-        "wx": "hearts",
-        "cast": [
-          {
-            "s": "cat",
-            "p": [
-              0.68,
-              0.62
-            ],
-            "z": 1.3,
-            "fl": 1,
-            "c": "c3",
-            "v": 2,
-            "say": "Purr"
-          },
-          {
-            "s": "piano",
-            "p": [
-              0.28,
-              0.64
-            ],
-            "z": 1.1,
-            "c": "c2",
-            "c2": "c3",
-            "a": "play"
-          },
-          {
-            "s": "heart",
-            "p": [
-              0.44,
+              0.5,
               0.5
             ],
-            "to": [
-              0.52,
-              0.39
+            "r": -9,
+            "r2": 20,
+            "mat": "paper",
+            "flt": "glass",
+            "a": "sway",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.28,
+        "cam": "zoom_in",
+        "gr": "grain",
+        "wx": "petals",
+        "cast": [
+          {
+            "s": "c",
+            "p": [
+              0.5,
+              0.5
             ],
-            "c": "#f2b591",
-            "a": "fly"
+            "z2": 1.4,
+            "r": 20,
+            "r2": 60,
+            "mat": "paper",
+            "flt": "echo",
+            "a": "sway",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.6,
+        "gr": "warm",
+        "wx": "dust",
+        "cast": [
+          {
+            "s": "p",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z": 1.3,
+            "z2": 1,
+            "r": 60,
+            "r2": 95,
+            "v": 2,
+            "mat": "chalk",
+            "flt": "glow",
+            "a": "breathe",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.84,
+        "tr": "fade",
+        "gr": "grain",
+        "wx": "dust",
+        "cast": [
+          {
+            "s": "c",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z2": 1.3,
+            "r": 95,
+            "r2": 130,
+            "op2": 0,
+            "bl2": 14,
+            "mat": "paper",
+            "flt": "glow",
+            "a": "dissolve"
           }
         ]
       }
@@ -1319,9 +1142,9 @@ export const PACK_REMIX: Cartridge[] = [
   },
   {
     "t": "Turkish March Trap",
-    "skin": 2,
     "bpm": 138,
     "spb": 4,
+    "skin": 2,
     "i": [
       [
         0.92,
@@ -1555,48 +1378,137 @@ export const PACK_REMIX: Cartridge[] = [
     "acts": [
       [
         0,
-        "#ffd700",
-        "#8b0029",
-        "#fff3c4"
+        "#101",
+        "#fb4",
+        "#fec"
       ],
       [
         0.5,
-        "#b829ff",
-        "#ffcf00",
-        "#ff2a85"
+        "#102",
+        "#fd3",
+        "#f27"
+      ],
+      [
+        0.84,
+        "#210",
+        "#fa2",
+        "#fe9"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "star": "M0-46Q6-6 46 0 6 6 0 46-6 6-46 0-6-6 0-46ZM-22-22V22H22V-22Z",
+      "arch": "M0-46Q36-20 34 44H20Q20-4 0-28-20-4-20 44H-34Q-36-20 0-46Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;float d=abs(sin(p.x*12.0)*cos(p.y*8.0));vec3 c=mix(vec3(0.14,0.02,0.18),vec3(0.45,0.15,0.05),p.y)+u_c1*d*d*0.25;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;p*=rot(u_beat*.2+u_pat);float g=pow(max(0.,1.-abs(length(p)-.3-.1*cos(atan(p.y,p.x)*4.)-u_v1*.1)*6.),2.);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,g+u_v0*.2+u_v2*.2)+u_c3*n2(p*9.+u_time)*u_v3,0.,1.),1.);}",
     "deck": [
+      {
+        "k": "knob",
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "bpm",
+        "val": 0.6
+      },
+      {
+        "k": "knob",
+        "x": 1,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "k0"
+      },
+      {
+        "k": "knob",
+        "x": 2,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "k1"
+      },
+      {
+        "k": "knob",
+        "x": 3,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "pitch"
+      },
+      {
+        "k": "knob",
+        "x": 4,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "decay"
+      },
+      {
+        "k": "toggle",
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "v": 3,
+        "m": "groove"
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 1,
+        "w": 4,
+        "h": 1,
+        "v": 0,
+        "m": "scale",
+        "n": [
+          69,
+          71,
+          72,
+          76
+        ]
+      },
+      {
+        "k": "oled",
+        "x": 4,
+        "y": 1,
+        "w": 2,
+        "h": 1,
+        "m": "scope"
+      },
       {
         "k": "pad",
         "x": 0,
-        "y": 0,
+        "y": 2,
         "w": 2,
         "h": 2,
         "v": 0,
         "m": "step",
-        "l": "MOZART",
+        "l": "V0",
         "c": "o"
       },
       {
         "k": "pad",
         "x": 2,
-        "y": 0,
+        "y": 2,
         "w": 2,
-        "h": 1,
-        "v": 1,
-        "m": "note",
-        "n": 45,
-        "l": "808",
-        "c": "d"
+        "h": 2,
+        "v": 2,
+        "m": "harm",
+        "l": "V2",
+        "c": "g"
+      },
+      {
+        "k": "fader",
+        "x": 4,
+        "y": 2,
+        "w": 1,
+        "h": 2,
+        "m": "tone"
       },
       {
         "k": "pad",
-        "x": 2,
-        "y": 1,
+        "x": 5,
+        "y": 2,
         "w": 1,
         "h": 1,
         "m": "perf_stutter",
@@ -1605,261 +1517,88 @@ export const PACK_REMIX: Cartridge[] = [
       },
       {
         "k": "pad",
-        "x": 3,
-        "y": 1,
+        "x": 5,
+        "y": 3,
         "w": 1,
         "h": 1,
         "m": "perf_drop",
         "l": "DROP",
         "c": "b"
-      },
-      {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "TRAP"
-      },
-      {
-        "k": "toggle",
-        "x": 4,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "808",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "TRAP",
-        "c": "y",
-        "val": 1
-      },
-      {
-        "k": "knob",
-        "x": 0,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.6
-      },
-      {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
-        "m": "tone",
-        "l": "TONE",
-        "val": 0.88
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "palace",
-        "cam": "dolly",
-        "tr": "fade",
-        "fx": "cinema",
-        "txt": "ROYAL RECITAL",
-        "wx": "notes",
+        "gr": "cinema",
         "cast": [
           {
-            "s": "piano",
-            "p": [
-              0.58,
-              0.62
-            ],
-            "z": 1.35,
-            "c": "c1",
-            "c2": "c2"
-          },
-          {
-            "s": "musician",
-            "p": [
-              0.44,
-              0.6
-            ],
-            "z": 1.1,
-            "c": "c3",
-            "c2": "c2",
-            "a": "play",
-            "say": "Allegro."
-          },
-          {
-            "s": "king",
-            "p": [
-              0.22,
-              0.6
-            ],
-            "c": "c1",
-            "c2": "c2",
-            "say": "Refined!"
-          }
-        ]
-      },
-      {
-        "t": 0.25,
-        "env": "palace",
-        "cam": "zoom_in",
-        "fx": "cinema",
-        "ts": "sub",
-        "txt": "WAIT... 808s?!",
-        "wx": "notes",
-        "cast": [
-          {
-            "s": "piano",
-            "p": [
-              0.55,
-              0.62
-            ],
-            "z": 1.4,
-            "c": "c1",
-            "c2": "c2",
-            "a": "shake"
-          },
-          {
-            "s": "king",
-            "p": [
-              0.22,
-              0.6
-            ],
-            "c": "c1",
-            "c2": "c2",
-            "a": "shake",
-            "say": "A bass?!"
-          },
-          {
-            "s": "dj",
-            "p": [
-              0.82,
-              0.58
-            ],
-            "to": [
-              0.7,
-              0.58
-            ],
-            "fl": 1,
-            "z": 1.2,
-            "c": "c2",
-            "c2": "c1",
-            "a": "stalk",
-            "say": "138 BPM!"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "stage",
-        "cam": "shake",
-        "tr": "glitch",
-        "fx": "vhs",
-        "ts": "comic",
-        "txt": "DROP MOZART!",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "speaker",
-            "p": [
-              0.2,
-              0.56
-            ],
-            "z": 1.7,
-            "c": "c1",
-            "c2": "c2",
-            "a": "bounce"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.8,
-              0.56
-            ],
-            "fl": 1,
-            "z": 1.7,
-            "c": "c1",
-            "c2": "c2",
-            "a": "bounce"
-          },
-          {
-            "s": "dj",
+            "s": "arch",
             "p": [
               0.5,
-              0.54
+              0.5
             ],
-            "z": 1.45,
-            "c": "c1",
-            "c2": "c2",
-            "v": 1,
-            "a": "dance",
-            "say": "808 TRAP!"
-          },
-          {
-            "s": "king",
-            "p": [
-              0.66,
-              0.64
-            ],
-            "fl": 1,
-            "c": "c2",
-            "a": "bounce",
-            "say": "HARDER!"
+            "mat": "chrome",
+            "flt": "ink",
+            "a": "pulse",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "palace",
-        "cam": "tilt_beat",
+        "t": 0.28,
+        "gr": "riso",
+        "cast": [
+          {
+            "s": "star",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "r2": 180,
+            "mat": "halftone",
+            "flt": "duotone",
+            "a": "spin",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.6,
         "tr": "flash",
-        "ts": "hud",
-        "txt": "ALLA TURCA RAVE",
-        "wx": "confetti",
+        "gr": "riso",
         "cast": [
           {
-            "s": "dj",
-            "p": [
-              0.44,
-              0.56
-            ],
-            "z": 1.35,
-            "c": "c1",
-            "c2": "c2",
-            "a": "bounce"
-          },
-          {
-            "s": "king",
-            "p": [
-              0.3,
-              0.62
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "a": "dance",
-            "say": "RAVE!"
-          },
-          {
-            "s": "crowd",
+            "s": "star",
             "p": [
               0.5,
-              0.7
+              0.5
             ],
-            "z": 1.4,
-            "c": "c3",
-            "a": "bounce"
+            "v": 1,
+            "mat": "halftone",
+            "flt": "ripple",
+            "a": "shake",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.84,
+        "tr": "iris",
+        "gr": "cinema",
+        "cast": [
+          {
+            "s": "star",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "r2": 720,
+            "op2": 0,
+            "bl2": 14,
+            "mat": "chrome",
+            "flt": "glow",
+            "a": "leap",
+            "mc": 1
           }
         ]
       }
@@ -1867,9 +1606,9 @@ export const PACK_REMIX: Cartridge[] = [
   },
   {
     "t": "Can-Can Chaos",
-    "skin": 2,
     "bpm": 160,
     "spb": 4,
+    "skin": 2,
     "i": [
       [
         0.92,
@@ -2103,310 +1842,239 @@ export const PACK_REMIX: Cartridge[] = [
     "acts": [
       [
         0,
-        "#fff3d6",
-        "#e11d48",
-        "#1e3a8a"
+        "#201",
+        "#f31",
+        "#fd3"
       ],
       [
-        0.5,
-        "#00f5d4",
-        "#ff2a85",
-        "#ffd60a"
+        0.4,
+        "#202",
+        "#f90",
+        "#ffa"
+      ],
+      [
+        0.7,
+        "#112",
+        "#f26",
+        "#fe0"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "f": "M0,26L-44,-8Q0,-46,44,-8Z",
+      "p": "M-40,-18Q0,-36,40,-8L20,2L40,20H-40Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;float s=0.5+0.5*sin(p.x*18.0+sin(p.y*12.0));gl_FragColor=vec4(mix(u_c1,u_c2,s*0.35+p.y*0.25),1.0);}",
+    "g": "void main(){vec2 q=(vUv-.5)*u_res/u_res.y*rot(u_time+u_pat);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,n2(q*4.)+u_v2)+u_c3*(step(length(fract(q*7.+u_v3)-.5),.3+u_v0*.2)+pow(max(0.,1.-length(q)),2.)*u_v1)*abs(sin(u_beat)),0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
         "x": 0,
         "y": 0,
-        "w": 2,
-        "h": 2,
+        "w": 1,
+        "h": 1,
         "v": 0,
         "m": "step",
-        "l": "CAN-CAN",
         "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 1,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "v": 3,
+        "m": "note",
+        "n": 36,
+        "c": "y"
       },
       {
         "k": "pad",
         "x": 2,
         "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "perf_stutter",
+        "c": "c"
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "perf_drop",
+        "c": "g"
+      },
+      {
+        "k": "pad",
+        "x": 4,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "perf_crush",
+        "c": "b"
+      },
+      {
+        "k": "pad",
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "perf_dub",
+        "c": "o"
+      },
+      {
+        "k": "strip",
+        "x": 0,
+        "y": 1,
+        "w": 6,
+        "h": 1,
+        "m": "scale",
+        "n": [
+          62,
+          64,
+          66,
+          67,
+          69,
+          74
+        ],
+        "c": "y"
+      },
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 2,
+        "w": 2,
+        "h": 2,
+        "m": "step",
+        "c": "o"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 2,
         "w": 2,
         "h": 2,
         "v": 2,
         "m": "harm",
-        "l": "BRASS",
-        "c": "y"
+        "c": "g"
       },
       {
         "k": "oled",
         "x": 4,
-        "y": 0,
+        "y": 2,
         "w": 2,
         "h": 1,
-        "m": "scope",
-        "l": "PARTY"
-      },
-      {
-        "k": "pad",
-        "x": 4,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_stop",
-        "l": "STOP",
-        "c": "d"
-      },
-      {
-        "k": "pad",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "m": "perf_stutter",
-        "l": "STTR",
-        "c": "o"
+        "m": "scope"
       },
       {
         "k": "knob",
-        "x": 0,
-        "y": 2,
+        "x": 4,
+        "y": 3,
         "w": 1,
         "h": 1,
         "m": "bpm",
-        "l": "SPEED",
         "val": 0.8
       },
       {
-        "k": "toggle",
-        "x": 1,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "BASS",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 2,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "DRUM",
-        "c": "y",
-        "val": 1
-      },
-      {
-        "k": "fader",
+        "k": "knob",
         "x": 5,
-        "y": 2,
+        "y": 3,
         "w": 1,
-        "h": 2,
+        "h": 1,
         "m": "tone",
-        "l": "TONE",
-        "val": 0.9
+        "val": 0.8
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "circus",
-        "tr": "iris",
-        "fx": "cinema",
-        "txt": "CAN-CAN CHAOS",
-        "wx": "notes",
+        "cam": "dolly",
+        "gr": "riso",
+        "wx": "sparks",
         "cast": [
           {
-            "s": "dancer",
+            "s": "f",
             "p": [
               0.5,
-              0.62
+              0.6
             ],
-            "z": 1.1,
-            "c": "c2",
-            "c2": "c1",
-            "say": "Begin!"
-          },
-          {
-            "s": "musician",
-            "p": [
-              0.22,
-              0.64
-            ],
-            "z": 0.9,
-            "c": "c3",
-            "a": "play"
-          },
-          {
-            "s": "piano",
-            "p": [
-              0.78,
-              0.65
-            ],
-            "z": 0.95,
-            "c": "c3",
-            "a": "bounce"
+            "z2": 2,
+            "r2": 18,
+            "mat": "paper",
+            "flt": "duotone",
+            "a": "pulse",
+            "mc": 1
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "stage",
-        "cam": "tilt_beat",
-        "tr": "wipe",
-        "ts": "sub",
-        "txt": "UP THE TEMPO!",
-        "wx": "notes",
-        "cast": [
-          {
-            "s": "dancer",
-            "p": [
-              0.5,
-              0.6
-            ],
-            "z": 1.15,
-            "c": "c2",
-            "v": 1,
-            "a": "dance",
-            "say": "Kick!"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.2,
-              0.58
-            ],
-            "to": [
-              0.3,
-              0.6
-            ],
-            "c": "c1",
-            "v": 2,
-            "a": "dance"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.8,
-              0.58
-            ],
-            "to": [
-              0.7,
-              0.6
-            ],
-            "fl": 1,
-            "c": "c3",
-            "v": 3,
-            "a": "dance"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "circus",
-        "cam": "zoom_in",
-        "tr": "flash",
-        "fx": "riso",
-        "ts": "comic",
-        "txt": "FASTER! FASTER!",
-        "wx": "sparks",
-        "cast": [
-          {
-            "s": "dancer",
-            "p": [
-              0.28,
-              0.6
-            ],
-            "z": 1.1,
-            "z2": 1.25,
-            "r": -10,
-            "c": "c1",
-            "v": 1,
-            "a": "dance"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.5,
-              0.58
-            ],
-            "z": 1.2,
-            "r": 10,
-            "c": "c2",
-            "v": 2,
-            "a": "dance",
-            "say": "CAN-CAN!"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.72,
-              0.6
-            ],
-            "z": 1.1,
-            "fl": 1,
-            "r": 10,
-            "c": "c3",
-            "v": 3,
-            "a": "dance"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "circus",
-        "cam": "shake",
-        "tr": "glitch",
-        "fx": "riso",
-        "ts": "comic",
-        "txt": "TOTAL CHAOS!",
+        "gr": "riso",
         "wx": "confetti",
         "cast": [
           {
-            "s": "dancer",
+            "s": "p",
             "p": [
-              0.32,
-              0.62
-            ],
-            "z": 1.2,
-            "r": -18,
-            "c": "c2",
-            "v": 1,
-            "a": "dance"
-          },
-          {
-            "s": "dancer",
-            "p": [
-              0.5,
-              0.58
-            ],
-            "z": 1.3,
-            "r": 16,
-            "c": "c1",
-            "v": 2,
-            "a": "spin",
-            "say": "CHAOS!"
-          },
-          {
-            "s": "bird",
-            "p": [
-              0.18,
-              0.4
+              0.3,
+              0.6
             ],
             "to": [
-              0.82,
-              0.42
+              0.7,
+              0.4
             ],
-            "z": 0.9,
-            "c": "c1",
-            "a": "fly"
+            "r2": 28,
+            "v": 3,
+            "mat": "halftone",
+            "flt": "echo",
+            "a": "sway",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.54,
+        "cam": "shake",
+        "gr": "riso",
+        "wx": "sparks",
+        "cast": [
+          {
+            "s": "ring",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "v": 2,
+            "flt": "ink",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.8,
+        "tr": "flash",
+        "gr": "riso",
+        "wx": "confetti",
+        "cast": [
+          {
+            "s": "f",
+            "p": [
+              0.5,
+              0.7
+            ],
+            "to": [
+              0.5,
+              0.1
+            ],
+            "z2": 0.4,
+            "op2": 0,
+            "bl2": 10,
+            "r2": 45,
+            "mat": "paper",
+            "flt": "wake duotone",
+            "a": "leap",
+            "mc": 1
           }
         ]
       }
@@ -2414,9 +2082,9 @@ export const PACK_REMIX: Cartridge[] = [
   },
   {
     "t": "Carol of the Bells",
-    "skin": 1,
     "bpm": 150,
     "spb": 2,
+    "skin": 1,
     "i": [
       [
         0.95,
@@ -2676,92 +2344,87 @@ export const PACK_REMIX: Cartridge[] = [
     "acts": [
       [
         0,
-        "#0b1d3a",
-        "#7dd3fc",
-        "#f0f9ff"
+        "#012",
+        "#38f",
+        "#def"
       ],
       [
-        0.5,
-        "#5c1224",
-        "#fbbf24",
-        "#fef3c7"
+        0.4,
+        "#124",
+        "#9cf",
+        "#fe8"
+      ],
+      [
+        0.8,
+        "#012",
+        "#6af",
+        "#fff"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "bell": "M0,-42C-14,-42,-22,-22,-24,0L-34,26H34L24,0C22,-22,14,-42,0,-42Z",
+      "star": "M0,-42L8,-8L42,0L8,8L0,42L-8,8L-42,0L-8,-8Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 u=vUv;float b=0.5+0.5*sin(u_beat*3.14);vec3 c=mix(u_c1,u_c2,1.0-u.y);float s=sin(u.x*90.0+u_time)*sin(u.y*70.0-u_time*0.7);c+=u_c3*(smoothstep(0.96,1.0,s)*0.6+b*0.15*u.y);gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;float w=pow(max(.001,sin(length(p)*24.-u_beat*3.+u_pat)),3.);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,fbm(rot(u_time*.1)*p*4.))+u_c3*(w*(.5+u_v0)+u_v1*.2+u_v2*.2+u_v3*h21(p)*.1),0.,1.),1.);}",
     "deck": [
       {
         "k": "pad",
         "x": 0,
         "y": 0,
-        "w": 2,
-        "h": 2,
+        "w": 1,
+        "h": 3,
         "v": 0,
         "m": "step",
         "l": "BELL",
-        "c": "o"
+        "c": "b"
       },
       {
-        "k": "strip",
+        "k": "pad",
+        "x": 1,
+        "y": 0,
+        "w": 1,
+        "h": 3,
+        "v": 2,
+        "n": 74,
+        "l": "D5",
+        "c": "c",
+        "m": "note"
+      },
+      {
+        "k": "pad",
         "x": 2,
         "y": 0,
-        "w": 4,
-        "h": 1,
-        "v": 0,
-        "m": "scale",
-        "n": [
-          67,
-          70,
-          71,
-          76
-        ],
+        "w": 2,
+        "h": 2,
+        "v": 2,
+        "m": "harm",
         "l": "CHIME",
         "c": "c"
       },
       {
-        "k": "oled",
-        "x": 2,
-        "y": 1,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "JULIA"
-      },
-      {
-        "k": "toggle",
+        "k": "pad",
         "x": 4,
-        "y": 1,
+        "y": 0,
         "w": 1,
-        "h": 1,
+        "h": 3,
         "v": 1,
-        "m": "groove",
-        "l": "ORGAN",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "SLEIGH",
-        "c": "y",
-        "val": 1
+        "n": 43,
+        "l": "BASS",
+        "c": "d",
+        "m": "note"
       },
       {
         "k": "pad",
-        "x": 0,
-        "y": 2,
-        "w": 2,
-        "h": 1,
-        "v": 2,
-        "m": "harm",
-        "l": "HARMONY",
-        "c": "g"
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 3,
+        "v": 3,
+        "n": 36,
+        "l": "TOLL",
+        "c": "y",
+        "m": "note"
       },
       {
         "k": "knob",
@@ -2769,9 +2432,7 @@ export const PACK_REMIX: Cartridge[] = [
         "y": 3,
         "w": 1,
         "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.71
+        "m": "bpm"
       },
       {
         "k": "knob",
@@ -2779,185 +2440,119 @@ export const PACK_REMIX: Cartridge[] = [
         "y": 3,
         "w": 1,
         "h": 1,
-        "m": "k0",
-        "l": "ICE",
-        "val": 0.6
+        "m": "k0"
+      },
+      {
+        "k": "toggle",
+        "x": 2,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 1,
+        "m": "groove",
+        "l": "BASS"
+      },
+      {
+        "k": "toggle",
+        "x": 3,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 3,
+        "m": "groove",
+        "l": "DRUM"
       },
       {
         "k": "fader",
-        "x": 5,
-        "y": 2,
-        "w": 1,
-        "h": 2,
+        "x": 4,
+        "y": 3,
+        "w": 2,
+        "h": 1,
         "m": "tone",
-        "l": "TONE",
-        "val": 0.9
+        "l": "TONE"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "snow_village",
-        "cam": "dolly",
+        "cam": "zoom_in",
         "tr": "fade",
-        "fx": "cinema",
-        "wx": "snow",
-        "txt": "CAROL OF BELLS",
+        "gr": "cold",
+        "wx": "stars",
         "cast": [
           {
             "s": "bell",
             "p": [
               0.5,
-              0.44
+              0.48
             ],
-            "z2": 1.25,
-            "r": -8,
-            "c": "#fbbf24",
-            "a": "shake",
-            "say": "Ding!"
-          },
-          {
-            "s": "cat",
-            "p": [
-              0.74,
-              0.68
-            ],
-            "z": 0.75,
-            "fl": 1,
-            "c": "c3"
+            "mat": "water",
+            "flt": "glass ripple",
+            "a": "sway",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.25,
-        "env": "snow_village",
-        "cam": "pan_r",
-        "tr": "wipe",
-        "fx": "cinema",
-        "ts": "sub",
-        "wx": "notes",
-        "txt": "Hark the bells",
+        "t": 0.24,
+        "cam": "orbit",
+        "gr": "cold",
+        "wx": "snow",
         "cast": [
           {
             "s": "bell",
             "p": [
-              0.34,
-              0.44
+              0.45,
+              0.48
             ],
-            "z": 1.1,
-            "r": 12,
-            "c": "#fbbf24",
-            "a": "shake"
-          },
+            "mat": "water",
+            "flt": "glass echo",
+            "a": "sway",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.52,
+        "cam": "dolly",
+        "tr": "flash",
+        "gr": "grain",
+        "wx": "snow",
+        "cast": [
           {
-            "s": "bell",
+            "s": "star",
             "p": [
               0.5,
-              0.4
+              0.48
             ],
             "z": 1.3,
-            "r": -12,
             "c": "c3",
-            "a": "bounce",
-            "say": "Ring!"
-          },
-          {
-            "s": "bell",
-            "p": [
-              0.66,
-              0.44
-            ],
-            "z": 1.1,
-            "r": 10,
-            "c": "#fbbf24",
-            "a": "shake"
+            "mat": "water",
+            "flt": "glow ripple",
+            "a": "spin",
+            "mc": 1
           }
         ]
       },
       {
-        "t": 0.5,
-        "env": "snow_village",
-        "cam": "tilt_beat",
-        "tr": "flash",
-        "fx": "cinema",
-        "ts": "comic",
-        "wx": "stars",
-        "txt": "Merry bells!",
-        "cast": [
-          {
-            "s": "bell",
-            "p": [
-              0.28,
-              0.44
-            ],
-            "z": 1.2,
-            "r": -16,
-            "c": "c2",
-            "a": "shake"
-          },
-          {
-            "s": "bell",
-            "p": [
-              0.5,
-              0.4
-            ],
-            "z": 1.5,
-            "r": 16,
-            "c": "c3",
-            "a": "bounce"
-          },
-          {
-            "s": "bell",
-            "p": [
-              0.72,
-              0.44
-            ],
-            "z": 1.2,
-            "r": 16,
-            "c": "c2",
-            "a": "shake"
-          }
-        ]
-      },
-      {
-        "t": 0.75,
-        "env": "snow_village",
+        "t": 0.8,
         "cam": "zoom_out",
-        "tr": "iris",
-        "fx": "cinema",
-        "wx": "sparks",
-        "txt": "Winter Miracle",
+        "tr": "fade",
+        "gr": "cold",
+        "wx": "snow",
         "cast": [
           {
             "s": "bell",
             "p": [
               0.5,
-              0.4
+              0.48
             ],
-            "z": 1.65,
-            "r": 16,
-            "c": "c3",
-            "a": "bounce"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.4,
-              0.68
-            ],
-            "c": "c1",
-            "c2": "c2",
-            "a": "dance"
-          },
-          {
-            "s": "crowd",
-            "p": [
-              0.68,
-              0.69
-            ],
-            "fl": 1,
-            "c": "c3",
-            "a": "bounce"
+            "op2": 0,
+            "bl2": 16,
+            "mat": "chalk",
+            "flt": "glass glow",
+            "a": "dissolve",
+            "mc": 1
           }
         ]
       }
@@ -2965,9 +2560,9 @@ export const PACK_REMIX: Cartridge[] = [
   },
   {
     "t": "Toccata Villain",
-    "skin": 1,
     "bpm": 132,
     "spb": 4,
+    "skin": 1,
     "i": [
       [
         0.95,
@@ -3201,26 +2796,72 @@ export const PACK_REMIX: Cartridge[] = [
     "acts": [
       [
         0,
-        "#240b36",
-        "#f2c14e",
-        "#9ad1ff"
+        "#000",
+        "#a11",
+        "#dcb"
       ],
       [
         0.5,
-        "#ff1f8f",
-        "#ffd447",
-        "#00f0ff"
+        "#100",
+        "#e22",
+        "#fec"
+      ],
+      [
+        0.8,
+        "#000",
+        "#711",
+        "#987"
       ]
     ],
-    "shapes": {},
+    "shapes": {
+      "p": "M-12,46V-8L-6,-26V46H-3V-32L0,-48L3,-32V46H6V-26L12,-8V46Z",
+      "l": "M0,-48L16,-8V46H9V-6L0,-30L-9,-6V46H-16V-8ZM-18,6H18V9H-18Z"
+    },
     "rigs": [],
-    "g": "void main(){vec2 p=vUv;float r=0.5+0.5*sin(p.x*18.0+p.y*5.0);vec3 c=mix(vec3(0.12,0.03,0.24),u_c1,p.y)+u_c2*r*r*p.y*0.3;gl_FragColor=vec4(clamp(c,0.0,1.0),1.0);}",
+    "g": "void main(){vec2 p=vUv-.5;p.x*=u_res.x/u_res.y;float m=fbm(rot(.1)*p*3.-u_time*.2),k=pow(max(0.0,1.-abs(sin(p.x*16.+u_pat+m))),4.);gl_FragColor=vec4(clamp(mix(u_c1,u_c2,m*.4+u_v1+u_v3*.3+fract(u_beat)*.1)+u_c3*(k*(.2+u_v2)+u_v0*.2),0.,1.),1.);}",
     "deck": [
+      {
+        "k": "pad",
+        "x": 0,
+        "y": 0,
+        "w": 3,
+        "h": 2,
+        "v": 2,
+        "m": "harm",
+        "l": "ORG",
+        "c": "d"
+      },
+      {
+        "k": "oled",
+        "x": 3,
+        "y": 0,
+        "w": 2,
+        "h": 1,
+        "m": "scope"
+      },
+      {
+        "k": "knob",
+        "x": 5,
+        "y": 0,
+        "w": 1,
+        "h": 1,
+        "m": "decay"
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 1,
+        "w": 3,
+        "h": 1,
+        "v": 0,
+        "m": "step",
+        "l": "LD"
+      },
       {
         "k": "strip",
         "x": 0,
-        "y": 0,
-        "w": 4,
+        "y": 2,
+        "w": 6,
         "h": 1,
         "v": 0,
         "m": "scale",
@@ -3228,316 +2869,152 @@ export const PACK_REMIX: Cartridge[] = [
           74,
           76,
           77,
-          81
-        ],
-        "l": "ORGAN",
-        "c": "d"
-      },
-      {
-        "k": "oled",
-        "x": 4,
-        "y": 0,
-        "w": 2,
-        "h": 1,
-        "m": "scope",
-        "l": "PIPE"
-      },
-      {
-        "k": "pad",
-        "x": 0,
-        "y": 1,
-        "w": 2,
-        "h": 1,
-        "v": 2,
-        "m": "harm",
-        "l": "CHORD",
-        "c": "g"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 1,
-        "w": 2,
-        "h": 1,
-        "v": 3,
-        "m": "note",
-        "n": 36,
-        "l": "THUNDER",
-        "c": "d"
-      },
-      {
-        "k": "toggle",
-        "x": 4,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 1,
-        "m": "groove",
-        "l": "PEDAL",
-        "c": "b",
-        "val": 1
-      },
-      {
-        "k": "toggle",
-        "x": 5,
-        "y": 1,
-        "w": 1,
-        "h": 1,
-        "v": 3,
-        "m": "groove",
-        "l": "TIMP",
-        "c": "y",
-        "val": 1
-      },
-      {
-        "k": "pad",
-        "x": 0,
-        "y": 2,
-        "w": 2,
-        "h": 1,
-        "v": 0,
-        "m": "step",
-        "l": "BACH",
-        "c": "o"
-      },
-      {
-        "k": "pad",
-        "x": 2,
-        "y": 2,
-        "w": 1,
-        "h": 1,
-        "m": "perf_stop",
-        "l": "STOP",
-        "c": "y"
+          79,
+          81,
+          85
+        ]
       },
       {
         "k": "knob",
-        "x": 3,
-        "y": 2,
+        "x": 0,
+        "y": 3,
         "w": 1,
         "h": 1,
-        "m": "bpm",
-        "l": "SPEED",
-        "val": 0.54
+        "m": "k0"
       },
       {
-        "k": "fader",
-        "x": 5,
-        "y": 2,
+        "k": "knob",
+        "x": 1,
+        "y": 3,
         "w": 1,
-        "h": 2,
-        "v": 0,
-        "m": "decay",
-        "l": "REVERB",
-        "val": 0.55
+        "h": 1,
+        "m": "pitch"
+      },
+      {
+        "k": "pad",
+        "x": 2,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 1,
+        "m": "note",
+        "n": 38,
+        "l": "BAS"
+      },
+      {
+        "k": "pad",
+        "x": 3,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "m": "perf_stop",
+        "l": "STP"
+      },
+      {
+        "k": "pad",
+        "x": 4,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "m": "perf_drop",
+        "l": "DRP"
+      },
+      {
+        "k": "toggle",
+        "x": 5,
+        "y": 3,
+        "w": 1,
+        "h": 1,
+        "v": 3,
+        "m": "groove",
+        "l": "DRM"
       }
     ],
     "mv": [
       {
         "t": 0,
-        "env": "cathedral",
-        "cam": "zoom_in",
-        "tr": "flash",
-        "fx": "noir",
-        "wx": "sparks",
-        "txt": "TOCCATA VILLAIN",
+        "gr": "noir",
+        "wx": "smoke",
         "cast": [
           {
-            "s": "organ",
+            "s": "p",
             "p": [
               0.5,
-              0.58
+              0.5
             ],
-            "z": 1.65,
-            "c": "c2",
-            "c2": "c1",
-            "a": "play"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.38,
-              0.62
-            ],
-            "z": 1.15,
-            "c": "c1",
-            "c2": "c2",
+            "z": 2,
+            "op": 0,
+            "op2": 1,
+            "bl": 14,
+            "bl2": 0,
             "v": 1,
-            "a": "play",
-            "say": "FEAR ME!"
-          },
-          {
-            "s": "bolt",
-            "p": [
-              0.78,
-              0.42
-            ],
-            "r": 15,
-            "c": "c3",
-            "a": "shake"
+            "mat": "chalk",
+            "flt": "ink",
+            "a": "emerge",
+            "mc": 1
           }
         ]
       },
       {
         "t": 0.25,
-        "env": "cathedral",
+        "gr": "cinema",
+        "wx": "embers",
+        "cast": [
+          {
+            "s": "l",
+            "p": [
+              0.5,
+              0.5
+            ],
+            "z": 2,
+            "v": 1,
+            "mat": "grain",
+            "flt": "glow chroma",
+            "a": "pulse",
+            "mc": 1
+          }
+        ]
+      },
+      {
+        "t": 0.56,
         "cam": "shake",
-        "tr": "glitch",
-        "fx": "cinema",
-        "ts": "comic",
-        "wx": "smoke",
-        "txt": "WRONG CHORD!",
-        "cast": [
-          {
-            "s": "organ",
-            "p": [
-              0.32,
-              0.6
-            ],
-            "z": 1.45,
-            "c": "c2",
-            "a": "shake"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.22,
-              0.64
-            ],
-            "c": "c1",
-            "v": 1,
-            "a": "bounce",
-            "say": "WAIT WHAT?"
-          },
-          {
-            "s": "portal",
-            "p": [
-              0.62,
-              0.54
-            ],
-            "z": 0.8,
-            "z2": 1.5,
-            "c": "c3",
-            "a": "spin"
-          },
-          {
-            "s": "skull",
-            "p": [
-              0.62,
-              0.56
-            ],
-            "to": [
-              0.54,
-              0.58
-            ],
-            "c": "#ffffff",
-            "a": "bounce",
-            "say": "YOO BACH!"
-          }
-        ]
-      },
-      {
-        "t": 0.5,
-        "env": "stage",
-        "cam": "tilt_beat",
         "tr": "flash",
-        "ts": "comic",
-        "wx": "confetti",
-        "txt": "GOTHIC RAVE!",
+        "gr": "noir",
+        "wx": "embers",
         "cast": [
           {
-            "s": "skull",
+            "s": "beam",
             "p": [
               0.5,
-              0.56
+              0.5
             ],
-            "z": 1.2,
-            "c": "c2",
-            "a": "dance"
-          },
-          {
-            "s": "speaker",
-            "p": [
-              0.2,
-              0.64
-            ],
-            "z": 1.2,
-            "c": "c3",
-            "a": "bounce"
-          },
-          {
-            "s": "ghost",
-            "p": [
-              0.72,
-              0.46
-            ],
-            "c": "c3",
-            "a": "dance",
-            "say": "BOO-GIE!"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.34,
-              0.64
-            ],
-            "c": "c1",
+            "z": 2,
             "v": 1,
-            "a": "dance"
+            "mat": "grain",
+            "flt": "glow chroma",
+            "a": "shake"
           }
         ]
       },
       {
-        "t": 0.75,
-        "env": "cathedral",
-        "cam": "dolly",
-        "tr": "iris",
-        "fx": "vhs",
-        "ts": "hud",
-        "wx": "confetti",
-        "txt": "D MINOR DISCO",
+        "t": 0.8,
+        "tr": "smoke_wipe",
+        "gr": "cinema",
+        "wx": "smoke",
         "cast": [
           {
-            "s": "organ",
+            "s": "p",
             "p": [
               0.5,
-              0.56
+              0.5
             ],
-            "z": 1.5,
-            "c": "c2",
-            "a": "play"
-          },
-          {
-            "s": "hero",
-            "p": [
-              0.36,
-              0.62
-            ],
-            "z": 1.2,
-            "c": "c2",
+            "z": 2,
+            "op2": 0,
+            "bl2": 16,
             "v": 1,
-            "a": "dance",
-            "say": "MY FUNK!"
-          },
-          {
-            "s": "ghost",
-            "p": [
-              0.72,
-              0.46
-            ],
-            "fl": 1,
-            "c": "c3",
-            "a": "dance"
-          },
-          {
-            "s": "crowd",
-            "p": [
-              0.5,
-              0.7
-            ],
-            "z": 1.3,
-            "c": "c1",
-            "a": "bounce"
+            "mat": "chalk",
+            "flt": "wake ink",
+            "a": "leap"
           }
         ]
       }

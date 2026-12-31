@@ -528,6 +528,10 @@ export class ViewerFeed {
 
       const actColors = getInterpolatedActColors(tr.cart, t, tr.extracted.duration);
       const ve = tr.rigInst.voiceEnergy;
+      const maxE = Math.max(ve[0], ve[1], ve[2], ve[3]);
+      const seqLen = Math.max(1, tr.cart.s.length);
+      const patIdx = tr.cart.s[Math.min(seqLen - 1, Math.floor(prog * seqLen))] ?? 0;
+      const noteNorm = ((tr.rigInst.voicePitchMaps[0]?.[Math.floor(prog * 16) % Math.max(1, tr.rigInst.voicePitchMaps[0]?.length || 1)] ?? 60) - 36) / 48;
 
       tr.ctx.save();
       tr.ctx.scale(dpr, dpr);
@@ -536,7 +540,7 @@ export class ViewerFeed {
         beat: t * (tr.cart.bpm / 60),
         prog,
         act: actColors.actIndex,
-        energy: Math.max(ve[0], ve[1], ve[2], ve[3]),
+        energy: maxE,
         v0: ve[0],
         v1: ve[1],
         v2: ve[2],
@@ -545,6 +549,9 @@ export class ViewerFeed {
         k1: 0.5,
         k2: 0.5,
         k3: 0.5,
+        pat: patIdx,
+        vel: maxE,
+        note: Math.max(0, Math.min(1, noteNorm)),
         mirror: 0,
         c1: actColors.c1,
         c2: actColors.c2,
@@ -564,7 +571,8 @@ export class ViewerFeed {
           actColors,
           ve,
           tr.cinemaState,
-          false
+          false,
+          { patIdx, vel: maxE, noteNorm: Math.max(0, Math.min(1, noteNorm)) }
         );
       }
 

@@ -77,18 +77,28 @@ export interface DeckModule {
 }
 
 export interface CinemaActor {
-  /** Built-in animated sprite key OR custom SVG path key in cart.shapes */
+  /** Custom SVG path key in cart.shapes OR math primitive: 'ring'|'orb'|'line'|'arc'|'beam'|'wave' */
   s: string;
   /** Start [x, y] normalized 0..1 */
   p: [number, number];
   /** Optional end [x, y] over the scene duration */
   to?: [number, number];
-  /** Scale multiplier (default 1) */
+  /** Start scale multiplier (default 1) */
   z?: number;
   /** Optional end scale multiplier */
   z2?: number;
-  /** Optional rotation in degrees */
+  /** Start opacity 0..1 (default 1) */
+  op?: number;
+  /** Optional end opacity 0..1 */
+  op2?: number;
+  /** Start rack-focus blur in px (default 0) */
+  bl?: number;
+  /** Optional end rack-focus blur in px */
+  bl2?: number;
+  /** Start rotation in degrees */
   r?: number;
+  /** Optional end rotation in degrees */
+  r2?: number;
   /** Optional horizontal flip (1 = flipped) */
   fl?: number;
   /** Primary color: 'c1' | 'c2' | 'c3' | '#hex' */
@@ -97,32 +107,40 @@ export interface CinemaActor {
   c2?: string;
   /** Voice reactivity 0..3 (default 0) */
   v?: number;
-  /** Behavior: 'idle'|'walk'|'run'|'bounce'|'drift'|'dance'|'fly'|'shake'|'spin'|'stalk'|'play' */
+  /** Procedural surface texture: 'grain'|'halftone'|'paper'|'chrome'|'water'|'chalk'|'crt' */
+  mat?: string;
+  /** Multi-pass SVG-style filter(s): 'glow'|'chroma'|'echo'|'duotone'|'ink'|'glass'|'neon'|'ripple'|'wake' */
+  flt?: string;
+  /** Motion curve / behavior: 'drift'|'emerge'|'leap'|'pulse'|'breathe'|'orbit'|'sway'|'shake'|'spin'|'ripple'|'dissolve' */
   a?: string;
-  /** Optional short speech bubble / comic SFX callout (<= 22 chars) */
+  /** Motif color-shift flag (1 = smoothly shifts hue on every pattern change) */
+  mc?: number;
+  /** Legacy optional short callout (kept for backwards compatibility with older URLs) */
   say?: string;
 }
 
 export interface CinemaScene {
   /** Scene start progress 0..1 */
   t: number;
-  /** Set/world backdrop */
+  /** Optional legacy env key */
   env?: string;
-  /** Camera move: 'static'|'pan_r'|'pan_l'|'zoom_in'|'zoom_out'|'dolly'|'handheld'|'tilt_beat'|'shake' */
+  /** Camera move: 'static'|'pan_r'|'pan_l'|'pan_u'|'pan_d'|'zoom_in'|'zoom_out'|'orbit'|'dolly'|'handheld'|'tilt_beat'|'shake' */
   cam?: string;
-  /** Transition into scene: 'cut'|'flash'|'wipe'|'iris'|'glitch'|'fade' */
+  /** Transition into scene: 'cut'|'fade'|'flash'|'wipe'|'iris'|'glitch'|'smoke_wipe' */
   tr?: string;
-  /** Film look: 'clean'|'vhs'|'noir'|'cinema'|'8bit'|'riso'|'crt' */
+  /** Film grade / grain: 'clean'|'grain'|'vhs'|'noir'|'cinema'|'8bit'|'riso'|'crt'|'bleach'|'warm'|'cold' */
+  gr?: string;
+  /** Legacy alias for gr */
   fx?: string;
-  /** Kinetic story caption / title (<= 28 chars) */
+  /** Minimal poetic caption / title (<= 28 chars) */
   txt?: string;
-  /** Subtitle / punchline (<= 34 chars) */
+  /** Subtle subtitle (<= 34 chars) */
   sub?: string;
-  /** Text style: 'title'|'sub'|'comic'|'hud' */
+  /** Text style: 'title'|'sub'|'poster'|'hud' */
   ts?: string;
-  /** Ambient weather: 'rain'|'snow'|'sparks'|'hearts'|'notes'|'confetti'|'speed'|'petals'|'embers'|'stars'|'smoke' */
+  /** Ambient atmosphere: 'smoke'|'mist'|'rain'|'snow'|'embers'|'sparks'|'dust'|'petals'|'stars'|'ripples'|'speed'|'notes'|'hearts'|'confetti' */
   wx?: string;
-  /** Cast of animated actors & props (up to 10 per scene) */
+  /** Cast of URL-native shapes & math primitives (up to 10 per scene) */
   cast: CinemaActor[];
 }
 

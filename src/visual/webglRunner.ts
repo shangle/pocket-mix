@@ -21,6 +21,9 @@ export interface ShaderUniforms {
   k1: number;
   k2: number;
   k3: number;
+  pat?: number;
+  vel?: number;
+  note?: number;
   mirror?: number;
   c1: [number, number, number];
   c2: [number, number, number];
@@ -42,6 +45,9 @@ const UNIFORM_NAMES = [
   'u_k1',
   'u_k2',
   'u_k3',
+  'u_pat',
+  'u_vel',
+  'u_note',
   'u_mirror',
   'u_c1',
   'u_c2',
@@ -128,10 +134,17 @@ export class SharedWebGLRenderer {
       uniform float u_k1;
       uniform float u_k2;
       uniform float u_k3;
+      uniform float u_pat;
+      uniform float u_vel;
+      uniform float u_note;
       uniform float u_mirror;
       uniform vec3  u_c1;
       uniform vec3  u_c2;
       uniform vec3  u_c3;
+      float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+      float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h21(i),h21(i+vec2(1.0,0.0)),f.x),mix(h21(i+vec2(0.0,1.0)),h21(i+vec2(1.0,1.0)),f.x),f.y);}
+      float fbm(vec2 p){float v=0.0,a=0.5;for(int i=0;i<4;i++){v+=a*n2(p);p=p*2.03+vec2(1.7,9.2);a*=0.5;}return v;}
+      mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
       ${fragBody}
     `;
 
@@ -278,6 +291,9 @@ export class SharedWebGLRenderer {
     if (l.u_k1) gl.uniform1f(l.u_k1, u.k1);
     if (l.u_k2) gl.uniform1f(l.u_k2, u.k2);
     if (l.u_k3) gl.uniform1f(l.u_k3, u.k3);
+    if (l.u_pat) gl.uniform1f(l.u_pat, u.pat ?? 0);
+    if (l.u_vel) gl.uniform1f(l.u_vel, u.vel ?? 0);
+    if (l.u_note) gl.uniform1f(l.u_note, u.note ?? 0.5);
     if (l.u_mirror) gl.uniform1f(l.u_mirror, u.mirror ?? 0);
     if (l.u_c1) gl.uniform3fv(l.u_c1, u.c1);
     if (l.u_c2) gl.uniform3fv(l.u_c2, u.c2);
