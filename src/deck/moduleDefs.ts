@@ -160,6 +160,46 @@ export function findFirstFreeSlot(modules: DeckModule[], w: number, h: number): 
   return null;
 }
 
+/**
+ * Rotates a rectangular module (e.g. 1×2 V-Fader <-> 2×1 H-Fader, 2×1 <-> 1×2 Pad)
+ * or cycles physical cap size on square pads (1×1 -> 2×1 -> 2×2 -> 1×1), nudging
+ * inside grid bounds if needed so the user feels physical snap-on modularity.
+ */
+export function rotateOrCycleModule(
+  modules: DeckModule[],
+  mod: DeckModule
+): { x: number; y: number; w: number; h: number } | null {
+  const candidates: [number, number][] = [];
+  if (mod.w !== mod.h) {
+    candidates.push([mod.h, mod.w]);
+  } else if (mod.k === 'pad') {
+    if (mod.w === 1 && mod.h === 1) candidates.push([2, 1], [1, 2], [2, 2]);
+    else if (mod.w === 2 && mod.h === 2) candidates.push([1, 1]);
+    else candidates.push([1, 1]);
+  } else if (mod.k === 'strip') {
+    candidates.push(mod.w >= 4 ? [3, 1] : [4, 1]);
+  } else {
+    return null;
+  }
+
+  for (const [nw, nh] of candidates) {
+    if (nw > GRID_COLS || nh > GRID_ROWS) continue;
+    const baseX = Math.max(0, Math.min(GRID_COLS - nw, mod.x));
+    const baseY = Math.max(0, Math.min(GRID_ROWS - nh, mod.y));
+    if (canPlaceModule(modules, baseX, baseY, nw, nh, mod.id)) {
+      return { x: baseX, y: baseY, w: nw, h: nh };
+    }
+    for (let y = 0; y <= GRID_ROWS - nh; y++) {
+      for (let x = 0; x <= GRID_COLS - nw; x++) {
+        if (canPlaceModule(modules, x, y, nw, nh, mod.id)) {
+          return { x, y, w: nw, h: nh };
+        }
+      }
+    }
+  }
+  return null;
+}
+
 export interface TrayItemDef {
   id: string;
   label: string;
@@ -173,29 +213,15 @@ export const STUDIO_PARTS_TRAY: TrayItemDef[] = [
     id: 'big-melody',
     label: 'BIG MELODY',
     sizeTag: '2×2',
-    desc: 'Next note on hold',
+    desc: 'Next note on tap',
     template: { k: 'pad', w: 2, h: 2, v: 0, m: 'step', l: 'MELODY', c: 'o' }
   },
   {
     id: 'big-harm',
     label: 'SMART HARM',
     sizeTag: '2×2',
-    desc: 'Auto harmony pad',
+    desc: 'Auto chord pad',
     template: { k: 'pad', w: 2, h: 2, v: 2, m: 'harm', l: 'HARM', c: 'g' }
-  },
-  {
-    id: 'fx-stutter',
-    label: 'STUTTER FX',
-    sizeTag: '1×1',
-    desc: '1/16 beat repeat',
-    template: { k: 'pad', w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' }
-  },
-  {
-    id: 'fx-stop',
-    label: 'TAPE STOP',
-    sizeTag: '1×1',
-    desc: 'Doppler brake FX',
-    template: { k: 'pad', w: 1, h: 1, m: 'perf_stop', l: 'STOP', c: 'y' }
   },
   {
     id: 'kick-808',
@@ -212,24 +238,52 @@ export const STUDIO_PARTS_TRAY: TrayItemDef[] = [
     template: { k: 'pad', w: 1, h: 1, v: 0, m: 'note', n: 60, l: 'PAD', c: 'c' }
   },
   {
+    id: 'fx-stutter',
+    label: 'STUTTER',
+    sizeTag: '1×1',
+    desc: '1/16 beat repeat',
+    template: { k: 'pad', w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' }
+  },
+  {
+    id: 'fx-stop',
+    label: 'TAPE STOP',
+    sizeTag: '1×1',
+    desc: 'Brake slowdown',
+    template: { k: 'pad', w: 1, h: 1, m: 'perf_stop', l: 'STOP', c: 'y' }
+  },
+  {
+    id: 'fx-crush',
+    label: 'BITCRUSH',
+    sizeTag: '1×1',
+    desc: 'Gritty lo-fi FX',
+    template: { k: 'pad', w: 1, h: 1, m: 'perf_crush', l: 'CRUSH', c: 'd' }
+  },
+  {
+    id: 'fx-dub',
+    label: 'DUB ECHO',
+    sizeTag: '1×1',
+    desc: 'Tape delay FX',
+    template: { k: 'pad', w: 1, h: 1, m: 'perf_dub', l: 'ECHO', c: 'b' }
+  },
+  {
     id: 'scale-strip-3',
-    label: '3-KEY STRIP',
+    label: '3-KEYS',
     sizeTag: '3×1',
-    desc: '3-note riff keys',
+    desc: '3-note riff strip',
     template: { k: 'strip', w: 3, h: 1, v: 0, m: 'scale', n: [60, 64, 67], l: 'KEYS', c: 'c' }
   },
   {
     id: 'scale-strip-4',
-    label: '4-KEY STRIP',
+    label: '4-KEYS',
     sizeTag: '4×1',
     desc: '4-note melody bar',
     template: { k: 'strip', w: 4, h: 1, v: 0, m: 'scale', n: [60, 64, 67, 72], l: 'KEYS', c: 'c' }
   },
   {
     id: 'rotary-knob',
-    label: 'DIAL KNOB',
+    label: 'KNOB',
     sizeTag: '1×1',
-    desc: 'Speed / Glow / Tail',
+    desc: 'Speed/Glow/Tail',
     template: { k: 'knob', w: 1, h: 1, m: 'k0', l: 'GLOW', val: 0.5 }
   },
   {
@@ -248,16 +302,16 @@ export const STUDIO_PARTS_TRAY: TrayItemDef[] = [
   },
   {
     id: 'toggle-sw',
-    label: 'TOGGLE SW',
+    label: 'SWITCH',
     sizeTag: '1×1',
-    desc: 'Groove / FX switch',
+    desc: 'Groove / FX bat',
     template: { k: 'toggle', w: 1, h: 1, v: 3, m: 'groove', l: 'DRUM', c: 'y', val: 1 }
   },
   {
     id: 'oled-scope',
-    label: 'OLED SCOPE',
+    label: 'OLED',
     sizeTag: '2×1',
-    desc: 'Live waveform CRT',
+    desc: 'Live CRT scope',
     template: { k: 'oled', w: 2, h: 1, m: 'scope', l: 'SCOPE' }
   }
 ];

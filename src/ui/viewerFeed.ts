@@ -25,18 +25,24 @@ export interface ViewerTrack {
   progFill: HTMLElement;
   titleEl: HTMLElement;
   subEl: HTMLElement;
+  cntEl: HTMLElement;
 }
 
 export interface ViewerCallbacks {
   onPlayThisRig: (trackId: number) => void;
   onInspectQr: (trackId: number) => void;
+  onOpenGuide: () => void;
 }
 
+const DECK_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="4" rx="1.2"/><rect x="14" y="10" width="7" height="4" rx="1.2"/><rect x="3" y="13" width="4" height="7" rx="1.2"/><rect x="9" y="13" width="3" height="7" rx="1.2"/><rect x="14" y="16" width="7" height="4" rx="1.2"/></svg>`;
+const QR_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4V4zm2 2v2h2V6H6zm8-2h6v6h-6V4zm2 2v2h2V6h-2zM4 14h6v6H4v-6zm2 2v2h2v-2H6zm8-1h2v2h-2v-2zm2 2h2v3h-2v-3zm2-2h2v2h-2v-2zm0 3h2v2h-2v-2zm-4 1h2v1h-2v-1z"/></svg>`;
+const SHUFFLE_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>`;
+const GUIDE_ICON_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.6-2.5 2-2.5 3.5"/><circle cx="12" cy="16.5" r="0.8" fill="currentColor" stroke="none"/></svg>`;
+
 /**
- * Zero-server TikTok-style vertical 9:16 Mixtape Viewer Feed.
- * - Supports 24+ unique cartridges with curated Mixtape Channels (ALL, VIRAL, ARCADE, CHILL, REMIX) + Shuffle
- * - Windowed nav rail (01/24 counter + up to 7 dots) so large libraries stay sleek on phones
- * - Single shared offscreen WebGL context blitted onto each visible slide
+ * Full-screen mobile-first vertical signal feed (zero-server, icon-only floating HUD).
+ * - On phones (<= 680px): 100% edge-to-edge full-bleed visuals with floating translucent icons!
+ * - On desktop (> 680px): centered 9:16 monolith floating on a dark cutting-mat desk.
  */
 export class ViewerFeed {
   private root: HTMLElement;
@@ -50,7 +56,7 @@ export class ViewerFeed {
   public tracks: ViewerTrack[] = [];
   private visibleTracks: ViewerTrack[] = [];
   public activeChannel: MixChannelId = 'all';
-  public activeIndex = 0; // Index inside `visibleTracks`
+  public activeIndex = 0;
 
   private nextTrackId = 0;
   private audioUnlocked = false;
@@ -74,18 +80,17 @@ export class ViewerFeed {
       <div class="desk-brand">
         <span class="desk-brand-led"></span>
         <span class="desk-brand-txt">PM-06</span>
-        <span class="desk-brand-sub">POCKET MIX</span>
+        <span class="desk-brand-sub">FREE SIGNAL</span>
       </div>
-      <nav class="channel-bar" data-role="channel-bar" aria-label="Mixtape Channels">
+      <nav class="channel-bar" data-role="channel-bar" aria-label="Signal Channels">
         ${channelBtns}
-        <button type="button" class="ch-pill ch-shuffle" data-role="shuffle" title="Shuffle active mix">🎲 MIX</button>
       </nav>
-      <div class="mixtape-scroller" data-role="scroller" aria-label="Pocket Mix Vertical Mixtape Feed"></div>
+      <div class="mixtape-scroller" data-role="scroller" aria-label="Pocket Mix Vertical Signal Feed"></div>
       <aside class="nav-rail" aria-label="Track Navigation">
-        <button data-role="prev" class="nav-arrow" type="button" title="Previous Track">&#9650;</button>
+        <button data-role="prev" class="nav-arrow" type="button" title="Previous Broadcast">&#9650;</button>
         <div data-role="counter" class="nav-counter">01/01</div>
         <div data-role="dots" class="nav-dots"></div>
-        <button data-role="next" class="nav-arrow" type="button" title="Next Track">&#9660;</button>
+        <button data-role="next" class="nav-arrow" type="button" title="Next Broadcast">&#9660;</button>
       </aside>
     `;
 
@@ -125,34 +130,58 @@ export class ViewerFeed {
     slide.innerHTML = `
       <div class="phone-column">
         <div class="stage-bezel">
-          <span class="torx torx-tl"></span><span class="torx torx-tr"></span>
-          <span class="torx torx-bl"></span><span class="torx torx-br"></span>
           <div class="stage-frame">
             <canvas class="stage-canvas single-layer"></canvas>
+            <div class="stage-scrim" aria-hidden="true"></div>
+
             <div class="play-overlay ${this.audioUnlocked ? 'hidden' : ''}">
-              <div class="attract-chip">PM-06 • ${channel.toUpperCase()}</div>
+              <div class="attract-chip">FREE SIGNAL • ${channel.toUpperCase()}</div>
               <div class="play-circle" aria-hidden="true">
                 <svg class="play-triangle" viewBox="0 0 24 24">
                   <path d="M6 4.75a1.25 1.25 0 0 1 1.9-.1l12.2 7.25a1.25 1.25 0 0 1 0 2.15L7.9 21.3A1.25 1.25 0 0 1 6 20.25V4.75z"/>
                 </svg>
               </div>
               <div class="play-label">${escapeHtml(cart.t)}</div>
-              <div class="attract-cta">TAP TO DROP BEAT</div>
-              <div class="swipe-cue">SWIPE ▲▼ TO EXPLORE</div>
+              <div class="attract-cta">TAP TO TUNE IN</div>
             </div>
+
             <div class="tap-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div>
-            <button class="mute-btn" type="button" aria-label="Toggle mute"><svg viewBox="0 0 24 24"></svg></button>
+
+            <!-- Floating Right-Edge Icon-Only Action Rail -->
+            <div class="slide-icon-rail">
+              <button class="rail-icon-btn is-primary" data-act="play" type="button" aria-label="Open 6x4 instrument deck" title="Play & Remix on PM-06 Deck">
+                ${DECK_ICON_SVG}
+                <span>DECK</span>
+              </button>
+              <button class="rail-icon-btn" data-act="qr" type="button" aria-label="Flip for QR share" title="Share QR / Link">
+                ${QR_ICON_SVG}
+                <span>QR</span>
+              </button>
+              <button class="rail-icon-btn" data-act="shuffle" type="button" aria-label="Shuffle mix" title="Shuffle broadcasts">
+                ${SHUFFLE_ICON_SVG}
+                <span>MIX</span>
+              </button>
+              <button class="rail-icon-btn" data-act="mute" type="button" aria-label="Toggle mute" title="Mute / Unmute">
+                <svg class="mute-svg" viewBox="0 0 24 24"></svg>
+                <span>SND</span>
+              </button>
+              <button class="rail-icon-btn" data-act="guide" type="button" aria-label="Open tutorial guide" title="Field Boot Guide">
+                ${GUIDE_ICON_SVG}
+                <span>HELP</span>
+              </button>
+            </div>
+
+            <!-- Minimal Floating Bottom-Left Broadcast HUD -->
+            <div class="slide-hud-bottom">
+              <div class="hud-title">${escapeHtml(cart.t)}</div>
+              <div class="hud-meta">
+                <span class="hud-chip">${channel.toUpperCase()}</span>
+                <span class="hud-sub ${stats.totalChars > POCKET_CAP_CHARS ? 'over' : ''}">${Math.round(cart.bpm)} BPM • ${stats.totalChars.toLocaleString()} ch</span>
+                <span class="hud-cnt">01/01</span>
+              </div>
+            </div>
+
             <div class="progress-track"><div class="progress-fill"></div></div>
-          </div>
-        </div>
-        <div class="meta-pill">
-          <div class="meta-info">
-            <span class="meta-title">${escapeHtml(cart.t)}</span>
-            <span class="meta-sub ${stats.totalChars > POCKET_CAP_CHARS ? 'over' : ''}">${Math.round(cart.bpm)} BPM • ${stats.totalChars.toLocaleString()} ch</span>
-          </div>
-          <div class="meta-actions">
-            <button class="pill-btn pill-btn-play" data-act="play" type="button">JAM / REMIX</button>
-            <button class="pill-btn pill-btn-qr" data-act="qr" type="button">FLIP / SHARE</button>
           </div>
         </div>
       </div>
@@ -177,15 +206,16 @@ export class ViewerFeed {
       playLabelEl: slide.querySelector('.play-label')!,
       flash: slide.querySelector('.tap-flash')!,
       flashIcon: slide.querySelector('.tap-flash svg')!,
-      muteIcon: slide.querySelector('.mute-btn svg')!,
+      muteIcon: slide.querySelector('.mute-svg')!,
       progFill: slide.querySelector('.progress-fill')!,
-      titleEl: slide.querySelector('.meta-title')!,
-      subEl: slide.querySelector('.meta-sub')!
+      titleEl: slide.querySelector('.hud-title')!,
+      subEl: slide.querySelector('.hud-sub')!,
+      cntEl: slide.querySelector('.hud-cnt')!
     };
     this.tracks.push(track);
 
     stage.addEventListener('click', (e) => {
-      if ((e.target as HTMLElement).closest('.mute-btn')) return;
+      if ((e.target as HTMLElement).closest('.slide-icon-rail')) return;
       this.engine.unlock().catch(() => {});
       const vIdx = this.visibleTracks.indexOf(track);
       if (vIdx >= 0) {
@@ -209,14 +239,28 @@ export class ViewerFeed {
       }
     });
 
-    slide.querySelector('.mute-btn')!.addEventListener('click', (e) => {
+    slide.querySelector('[data-act="mute"]')!.addEventListener('click', (e) => {
       e.stopPropagation();
       this.engine.unlock().catch(() => {});
       this.engine.setMuted(!this.engine.isMuted);
       this.updateMuteIcons();
     });
 
-    slide.querySelector('[data-act="play"]')!.addEventListener('click', () => {
+    slide.querySelector('[data-act="shuffle"]')!.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.engine.unlock().catch(() => {});
+      this.engine.foley.playSnapLock();
+      this.shuffleActiveMix();
+    });
+
+    slide.querySelector('[data-act="guide"]')!.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.engine.foley.playKeyClick(false);
+      this.callbacks.onOpenGuide();
+    });
+
+    slide.querySelector('[data-act="play"]')!.addEventListener('click', (e) => {
+      e.stopPropagation();
       this.engine.unlock().catch(() => {});
       const vIdx = this.visibleTracks.indexOf(track);
       if (vIdx >= 0) this.activeIndex = vIdx;
@@ -224,7 +268,8 @@ export class ViewerFeed {
       this.callbacks.onPlayThisRig(track.id);
     });
 
-    slide.querySelector('[data-act="qr"]')!.addEventListener('click', () => {
+    slide.querySelector('[data-act="qr"]')!.addEventListener('click', (e) => {
+      e.stopPropagation();
       this.engine.unlock().catch(() => {});
       const vIdx = this.visibleTracks.indexOf(track);
       if (vIdx >= 0) this.activeIndex = vIdx;
@@ -254,7 +299,6 @@ export class ViewerFeed {
 
   public shuffleActiveMix(): void {
     if (this.visibleTracks.length < 2) return;
-    // Fisher-Yates shuffle
     for (let i = this.visibleTracks.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       const tmp = this.visibleTracks[i];
@@ -352,8 +396,8 @@ export class ViewerFeed {
 
   public updateMuteIcons(): void {
     const svg = this.engine.isMuted
-      ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff" stroke="none"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`
-      : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#fff" stroke="none"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+      ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><line x1="22" y1="9" x2="16" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line><line x1="16" y1="9" x2="22" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"></line>`
+      : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path><path d="M19 5a10 10 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>`;
     this.tracks.forEach((tr) => (tr.muteIcon.innerHTML = svg));
   }
 
@@ -361,8 +405,10 @@ export class ViewerFeed {
     const total = this.visibleTracks.length;
     const pad = (n: number) => String(n).padStart(2, '0');
     this.navCounter.textContent = total > 0 ? `${pad(this.activeIndex + 1)}/${pad(total)}` : '00/00';
+    this.visibleTracks.forEach((tr, i) => {
+      tr.cntEl.textContent = `${pad(i + 1)}/${pad(total)}`;
+    });
 
-    // Windowed dot rail (max 7 dots so 24+ tracks look crisp & sleek!)
     const maxDots = 7;
     let start = Math.max(0, this.activeIndex - Math.floor(maxDots / 2));
     let end = Math.min(total, start + maxDots);
@@ -389,12 +435,6 @@ export class ViewerFeed {
         this.engine.foley.playToggleClack(true);
         this.setChannel(btn.dataset.ch as MixChannelId, true);
       });
-    });
-
-    this.channelBar.querySelector('[data-role="shuffle"]')!.addEventListener('click', () => {
-      this.engine.unlock().catch(() => {});
-      this.engine.foley.playSnapLock();
-      this.shuffleActiveMix();
     });
 
     let scrollTimer: number | null = null;

@@ -1,10 +1,10 @@
 import type { Cartridge } from '../types/cartridge';
 
 /**
- * PACK 3: CHILL — Cozy Toybox, Lo-Fi, Music Box, Island & Ambient Space (6 unique cartridges)
+ * PACK 3: CHILL — Bright Paper Posters, Clockwork, Ocean Caustics, Vinyl & Chrome Metaballs
  */
 export const PACK_CHILL: Cartridge[] = [
-  /* 13. POCKET POP (2-BTN JUNIOR TOY) — C Major, 124 BPM (~23.2s) */
+  /* 13. POCKET POP (2-BTN) — Bright 1-Bit Swiss / Playdate Bayer-Dithered Paper Poster! */
   {
     t: 'Pocket Pop (2-Btn)',
     skin: 0,
@@ -24,37 +24,30 @@ export const PACK_CHILL: Cartridge[] = [
     ],
     s: [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3],
     acts: [
-      [0.0, '#18242e', '#ff6422', '#fff4e0'],
-      [0.33, '#102e28', '#14d49a', '#ffe8a3'],
-      [0.66, '#261e2e', '#ffaa22', '#d6f8ef']
+      [0.0, '#f3f0e6', '#ff5000', '#16181a'],
+      [0.5, '#eae6d7', '#14b885', '#16181a']
     ],
     shapes: {
-      cap: 'M-11,-11 Q0,-14 11,-11 Q14,0 11,11 Q0,14 -11,11 Q-14,0 -11,-11 Z',
-      dot: 'M0,-12 A12,12 0 1,0 0,12 A12,12 0 1,0 0,-12 Z',
-      star: 'M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3 Z'
+      cap: 'M0,-12 A12,12 0 1,0 0,12 A12,12 0 1,0 0,-12 Z'
     },
     rigs: [
-      { v: 0, n: 8, shape: 'cap', col: 'c2', size: 1.05, layout: ['arc', 0.5, 0.48, 0.36, 0.14, 3.3, 6.1], phys: ['bounce', 26, 0.35, 7.5], fx: ['comet', 'ribbon', 'ring', 'sparks'] },
-      { v: 1, n: 5, shape: 'dot', col: 'c3', size: 1.2, layout: ['row', 0.18, 0.82, 0.84], phys: ['pulse', 0.55, 6.0], fx: ['ring', 'zoom'] },
-      { v: 2, n: 6, shape: 'star', col: 'c2', size: 0.95, layout: ['arc', 0.5, 0.22, 0.34, 0.08, 3.3, 6.1], phys: ['spin', 11, 3.5, 0.4], fx: ['beam', 'sparks'] },
-      { v: 3, n: 1, shape: 'dot', col: 'c3', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+      { v: 0, n: 6, shape: 'cap', col: 'c2', size: 1.15, layout: ['wave', 0.14, 0.86, 0.52, 0.11, 1.0], phys: ['bounce', 22, 0.35, 7.5], fx: ['solid'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float g=0.45+u_k0*0.85;vec3 col=mix(u_c1*0.6,u_c1*1.25,smoothstep(-0.85,0.85,p.y));float r=sin(length(p)*14.0-u_time*2.2)*0.5+0.5;col+=u_c2*pow(r,4.0)*exp(-length(p)*1.5)*g*(0.3+0.55*u_v0);col+=u_c3*smoothstep(0.45+u_v1*0.12,0.08,length(p-vec2(0.0,-0.08)))*0.26*g;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec2 px=floor(gl_FragCoord.xy/4.0);float bay=fract(sin(dot(px,vec2(12.9,78.2)))*4.0);float w=sin(p.x*5.0+u_time*2.2)*0.22+sin(length(p)*8.0-u_time*3.2)*0.12;float band=smoothstep(-0.2,0.65,p.y+w);float dither=step(bay,band*0.65);vec3 col=mix(u_c1,u_c3,dither*0.22);float sun=step(length(p-vec2(0.0,0.2)),0.26+u_v0*0.09);col=mix(col,u_c2,sun);float bar=step(abs(p.y+0.26),0.04+u_v1*0.03)*step(abs(p.x),0.45);col=mix(col,u_c3,bar);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'MELODY', c: 'o' },
       { k: 'pad', x: 2, y: 0, w: 2, h: 2, v: 2, m: 'harm', l: 'HARM', c: 'g' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'POP!' },
       { k: 'toggle', x: 4, y: 1, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
       { k: 'toggle', x: 5, y: 1, w: 1, h: 1, v: 3, m: 'groove', l: 'DRUM', c: 'y', val: 1 },
       { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.47 },
-      { k: 'knob', x: 1, y: 2, w: 1, h: 1, m: 'k0', l: 'GLOW', val: 0.52 },
-      { k: 'knob', x: 2, y: 2, w: 1, h: 1, v: 0, m: 'decay', l: 'TAIL', val: 0.35 },
-      { k: 'pad', x: 3, y: 2, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
+      { k: 'knob', x: 1, y: 2, w: 1, h: 1, m: 'k0', l: 'PAPER', val: 0.52 },
+      { k: 'pad', x: 2, y: 2, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
       { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'TONE', val: 0.85 }
     ]
   },
 
-  /* 14. LO-FI RAINY CAT — F Maj9 / D Min7, 84 BPM (~22.9s) */
+  /* 14. LO-FI RAINY CAT — Bokeh Rainy Glass Windowpane + Amber Streetlights + Tape Osc Wave */
   {
     t: 'Lo-Fi Rainy Cat',
     skin: 0,
@@ -72,23 +65,19 @@ export const PACK_CHILL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#1e1b2e', '#ffbe76', '#a8dadc'],
-      [0.5, '#1b263b', '#f4a261', '#e9c46a']
+      [0.0, '#181426', '#ffbe76', '#a8dadc'],
+      [0.5, '#132033', '#f4a261', '#e9c46a']
     ],
     shapes: {
-      drop: 'M0,-12 Q9,0 7,9 A7,7 0 1,1 -7,9 Q-9,0 0,-12 Z',
-      orb: 'M0,-11 A11,11 0 1,0 0,11 A11,11 0 1,0 0,-11 Z'
+      dot: 'M0,-2 A2,2 0 1,0 0,2 Z'
     },
     rigs: [
-      { v: 0, n: 6, shape: 'orb', col: 'c2', size: 1.0, layout: ['arc', 0.5, 0.45, 0.34, 0.14, 3.3, 6.1], phys: ['bounce', 16, 0.28, 4.5], fx: ['ribbon', 'ring'] },
-      { v: 1, n: 4, shape: 'orb', col: 'c3', size: 1.3, layout: ['row', 0.2, 0.8, 0.82], phys: ['pulse', 0.4, 3.5], fx: ['ring'] },
-      { v: 2, n: 5, shape: 'drop', col: 'c2', size: 0.9, layout: ['row', 0.16, 0.84, 0.22], phys: ['rise', 50, 1.0], fx: ['beam'] },
-      { v: 3, n: 1, shape: 'drop', col: 'c3', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+      { v: 0, n: 1, shape: 'dot', col: 'c2', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['osc'] }
     ],
-    g: `float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float g=0.4+u_k0*0.8;vec3 col=mix(u_c1*0.5,u_c1*1.15,smoothstep(-0.8,0.8,p.y));vec2 r=vec2(p.x*10.0,p.y*4.0+u_time*3.2);float rn=smoothstep(0.06,0.01,abs(fract(r.x)-0.5))*smoothstep(0.85,0.2,fract(r.y))*step(0.55,h(floor(r)));col+=u_c3*rn*0.42*g;col+=u_c2*exp(-length(p-vec2(0.0,0.05))*2.2)*0.45*g*(0.4+0.6*u_v0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `float h(vec2 p){return fract(sin(dot(p,vec2(12.9,78.2)))*43758.5);}void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec3 col=mix(u_c1*0.45,u_c1*1.15,smoothstep(-0.8,0.8,p.y));for(int i=0;i<8;i++){float fi=float(i);vec2 bp=vec2(sin(fi*2.3+u_time*0.18)*0.48,cos(fi*1.9)*0.32);float d=length(p-bp);float rad=0.1+h(vec2(fi,1.0))*0.09;col+=mix(u_c2,u_c3,mod(fi,2.0))*smoothstep(rad,rad*0.2,d)*(0.2+0.25*u_v0);}vec2 r=vec2(p.x*14.0,p.y*4.5+u_time*3.2);float rn=smoothstep(0.08,0.01,abs(fract(r.x)-0.5))*smoothstep(0.9,0.25,fract(r.y))*step(0.6,h(floor(r)));col+=u_c3*rn*0.45;col+=(h(p*80.0+fract(u_time))-0.5)*0.05;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'strip', x: 0, y: 0, w: 4, h: 1, v: 0, m: 'scale', n: [65, 69, 72, 74], l: 'RHODES', c: 'c' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'LO-FI' },
       { k: 'pad', x: 0, y: 1, w: 2, h: 1, v: 2, m: 'harm', l: 'COZY', c: 'g' },
       { k: 'pad', x: 2, y: 1, w: 2, h: 1, m: 'perf_dub', l: 'ECHO', c: 'o' },
       { k: 'toggle', x: 4, y: 1, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
@@ -99,7 +88,7 @@ export const PACK_CHILL: Cartridge[] = [
     ]
   },
 
-  /* 15. MUSIC BOX LULLABY — Delicate G Major Waltz, 96 BPM (~22.5s) */
+  /* 15. MUSIC BOX LULLABY — Procedural Interlocking Brass Clockwork Gears + Wire Pendulums */
   {
     t: 'Music Box Lullaby',
     skin: 0,
@@ -117,19 +106,16 @@ export const PACK_CHILL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1, 0],
     acts: [
-      [0.0, '#101836', '#c8b6ff', '#fff8d6'],
+      [0.0, '#101836', '#e9c46a', '#fff8d6'],
       [0.5, '#191038', '#90e0ef', '#ffd6ff']
     ],
     shapes: {
-      moon: 'M4,-12 A12,12 0 1,0 4,12 A9,10 0 1,1 4,-12 Z',
-      orb: 'M0,-8 A8,8 0 1,0 0,8 A8,8 0 1,0 0,-8 Z'
+      moon: 'M4,-11 A11,11 0 1,0 4,11 A8,9 0 1,1 4,-11 Z'
     },
     rigs: [
-      { v: 0, n: 7, shape: 'orb', col: 'c3', size: 1.0, layout: ['arc', 0.5, 0.44, 0.36, 0.14, 3.3, 6.1], phys: ['pendulum', 38, 4.5, 6.0], fx: ['comet', 'ribbon', 'ring', 'sparks'] },
-      { v: 2, n: 3, shape: 'moon', col: 'c2', size: 1.25, layout: ['row', 0.25, 0.75, 0.24], phys: ['pendulum', 24, 3.5, 4.0], fx: ['beam'] },
-      { v: 3, n: 1, shape: 'orb', col: 'c3', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+      { v: 0, n: 5, shape: 'moon', col: 'c3', size: 1.0, layout: ['arc', 0.5, 0.45, 0.36, 0.14, 3.3, 6.1], phys: ['pendulum', 38, 4.5, 5.5], fx: ['wire', 'comet'] }
     ],
-    g: `float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec3 col=mix(u_c1*0.4,u_c1*1.2,smoothstep(-0.9,0.9,p.y));vec2 s=p*9.0+vec2(u_time*0.18,0.0);float tw=sin(u_time*3.0+h(floor(s))*20.0)*0.5+0.5;col+=u_c3*smoothstep(0.11,0.01,length(fract(s)-0.5))*step(0.62,h(floor(s)))*(0.4+0.6*tw);col+=u_c2*exp(-length(p-vec2(0.0,0.2))*2.0)*0.45*(0.4+0.6*u_v0+0.3*u_k0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `float gear(vec2 p,float rad,float nt,float spd){float r=length(p);float a=atan(p.y,p.x)+spd*u_time;float teeth=rad+0.035*clamp(sin(a*nt)*3.0,-1.0,1.0);return smoothstep(0.012,0.0,abs(r-teeth))+smoothstep(0.015,0.0,abs(r-rad*0.42));}void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec3 col=mix(u_c1*0.45,u_c1*1.25,smoothstep(-0.8,0.8,p.y));float g1=gear(p-vec2(-0.18,0.1),0.3,12.0,0.45);float g2=gear(p-vec2(0.24,-0.12),0.22,9.0,-0.6);col+=u_c2*(g1+g2)*(0.55+0.45*u_v0+0.25*u_k0);col+=u_c3*exp(-length(p)*3.2)*0.3;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'WIND-UP', c: 'c' },
       { k: 'pad', x: 2, y: 0, w: 2, h: 2, v: 2, m: 'harm', l: 'CHIME', c: 'g' },
@@ -138,12 +124,12 @@ export const PACK_CHILL: Cartridge[] = [
       { k: 'toggle', x: 5, y: 1, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
       { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.2 },
       { k: 'knob', x: 1, y: 2, w: 1, h: 1, v: 0, m: 'decay', l: 'TAIL', val: 0.72 },
-      { k: 'knob', x: 2, y: 2, w: 1, h: 1, m: 'k0', l: 'STARS', val: 0.6 },
+      { k: 'knob', x: 2, y: 2, w: 1, h: 1, m: 'k0', l: 'BRASS', val: 0.6 },
       { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'SOFT', val: 0.72 }
     ]
   },
 
-  /* 16. TROPICAL STEELPAN — Sunlit F Major Calypso, 114 BPM (~25.3s) */
+  /* 16. TROPICAL STEELPAN — Bright Daylight Turquoise Ocean Caustics + Coral Sunbeams */
   {
     t: 'Tropical Steelpan',
     skin: 2,
@@ -161,19 +147,16 @@ export const PACK_CHILL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#073b4c', '#ffd166', '#06d6a0'],
-      [0.5, '#0b4f6c', '#ff9f1c', '#cbf3f0']
+      [0.0, '#008c9e', '#ffd166', '#cbf3f0'],
+      [0.5, '#0077b6', '#ff9f1c', '#d8f3dc']
     ],
     shapes: {
-      disc: 'M0,-12 A12,12 0 1,0 0,12 A12,12 0 1,0 0,-12 Z',
-      diam: 'M0,-11 L11,0 L0,11 L-11,0 Z'
+      disc: 'M0,-11 A11,11 0 1,0 0,11 A11,11 0 1,0 0,-11 Z'
     },
     rigs: [
-      { v: 0, n: 6, shape: 'disc', col: 'c2', size: 1.05, layout: ['arc', 0.5, 0.42, 0.36, 0.14, 3.3, 6.1], phys: ['bounce', 26, 0.38, 7.2], fx: ['comet', 'ribbon', 'ring', 'sparks'] },
-      { v: 1, n: 5, shape: 'diam', col: 'c3', size: 1.05, layout: ['row', 0.18, 0.82, 0.84], phys: ['pulse', 0.5, 6.0], fx: ['ring'] },
-      { v: 3, n: 1, shape: 'diam', col: 'c2', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+      { v: 0, n: 6, shape: 'disc', col: 'c2', size: 1.0, layout: ['wave', 0.14, 0.86, 0.54, 0.1, 1.2], phys: ['bounce', 22, 0.35, 7.2], fx: ['solid'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float w=sin(p.x*6.0+u_time*2.6)*0.08+cos(p.x*10.0-u_time*1.8)*0.04;vec3 col=mix(u_c1*0.6,u_c3*0.7,smoothstep(-0.7,0.7,p.y));col+=u_c2*smoothstep(0.32,0.1,length(p-vec2(0.0,0.22)))*0.75;col+=u_c3*smoothstep(0.06,0.0,abs(p.y+0.15-w))*(0.45+0.5*u_v0+0.3*u_k0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec2 q=p*4.5;float c=abs(sin(q.x+sin(q.y+u_time))*cos(q.y+cos(q.x-u_time*0.8)));float net=pow(1.0-c,6.0);vec3 col=mix(u_c1*0.65,u_c1*1.35,smoothstep(-0.7,0.7,p.y));col+=u_c3*net*(0.55+0.45*u_v0+0.25*u_k0);col+=u_c2*smoothstep(0.32,0.08,length(p-vec2(0.0,0.32)))*0.5;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'strip', x: 0, y: 0, w: 4, h: 1, v: 0, m: 'scale', n: [77, 79, 81, 84], l: 'PAN', c: 'y' },
       { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SUN' },
@@ -187,7 +170,7 @@ export const PACK_CHILL: Cartridge[] = [
     ]
   },
 
-  /* 17. BOSSA CAFÉ — Smooth Cmaj7 Lounge, 116 BPM (~24.8s) */
+  /* 17. BOSSA CAFÉ — Mid-Century Warm Risograph Spinning Vinyl Record Grooves */
   {
     t: 'Bossa Café',
     skin: 0,
@@ -205,21 +188,19 @@ export const PACK_CHILL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#2b1e1a', '#e07a5f', '#f4f1de'],
-      [0.5, '#1f2d2a', '#81b29a', '#f2cc8f']
+      [0.0, '#f2e8d5', '#c85a3b', '#261c17'],
+      [0.5, '#eae2d0', '#3d7a68', '#261c17']
     ],
     shapes: {
-      key: 'M-11,-7 L11,-7 L11,7 L-11,7 Z',
-      cup: 'M-10,-8 L10,-8 L8,10 Q0,13 -8,10 Z'
+      arc: 'M-11,-5 L11,-5 L11,5 L-11,5 Z'
     },
     rigs: [
-      { v: 0, n: 6, shape: 'key', col: 'c2', size: 1.05, layout: ['stairs', 0.16, 0.84, 0.62, 0.34], phys: ['bounce', 20, 0.32, 6.5], fx: ['ribbon', 'ring'] },
-      { v: 1, n: 4, shape: 'cup', col: 'c3', size: 1.15, layout: ['row', 0.2, 0.8, 0.84], phys: ['pulse', 0.42, 4.5], fx: ['ring'] }
+      { v: 0, n: 5, shape: 'arc', col: 'c2', size: 0.9, layout: ['stairs', 0.16, 0.84, 0.72, 0.3], phys: ['bounce', 16, 0.3, 6.5], fx: ['solid'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float a=smoothstep(0.45,0.43,length(p-vec2(0.0,-0.1)))*step(-0.1,p.y);float a2=smoothstep(0.28,0.26,length(p-vec2(0.0,-0.1)))*step(-0.1,p.y);vec3 col=mix(u_c1*0.55,u_c1*1.15,smoothstep(-0.8,0.8,p.y));col=mix(col,u_c2,a*(0.65+0.3*u_v0));col=mix(col,u_c3,a2*(0.6+0.3*u_k0));gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float r=length(p);float a=atan(p.y,p.x)+u_time*0.75;float rec=step(r,0.5);float grv=0.88+0.12*sin(r*120.0);float sheen=pow(abs(sin(a*2.0+0.6)),8.0)*0.18;float lbl=step(r,0.2);float hole=step(r,0.032);vec3 col=u_c1*(0.94+0.06*sin(p.y*90.0));col=mix(col,u_c3*grv+vec3(sheen),rec);col=mix(col,u_c2,lbl);col=mix(col,u_c1,hole);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'strip', x: 0, y: 0, w: 4, h: 1, v: 0, m: 'scale', n: [64, 67, 71, 74], l: 'KEYS', c: 'c' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'CAFÉ' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'VINYL' },
       { k: 'pad', x: 0, y: 1, w: 2, h: 1, v: 2, m: 'harm', l: 'VAMP', c: 'g' },
       { k: 'pad', x: 2, y: 1, w: 2, h: 1, v: 0, m: 'step', l: 'MELODY', c: 'o' },
       { k: 'toggle', x: 4, y: 1, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
@@ -229,7 +210,7 @@ export const PACK_CHILL: Cartridge[] = [
     ]
   },
 
-  /* 18. SPACE AMBIENT LAB — D Dorian Floating Nebula, 76 BPM (~25.3s) */
+  /* 18. SPACE AMBIENT LAB — Pure 3D Raymarched Chrome Liquid Metaballs (Analog Modular Lab Deck!) */
   {
     t: 'Space Ambient Lab',
     skin: 1,
@@ -247,28 +228,24 @@ export const PACK_CHILL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#070b21', '#48bfe3', '#c77dff'],
-      [0.5, '#0c1f2e', '#64dfdf', '#ffb703']
+      [0.0, '#050817', '#48bfe3', '#c77dff'],
+      [0.5, '#0b1c26', '#64dfdf', '#ffb703']
     ],
-    shapes: {
-      pl: 'M0,-10 A10,10 0 1,0 0,10 A10,10 0 1,0 0,-10 Z',
-      rng: 'M-15,0 A15,5 0 1,0 15,0 A15,5 0 1,0 -15,0 Z'
-    },
-    rigs: [
-      { v: 0, n: 6, shape: 'pl', sub: 'rng', col: 'c2', size: 1.0, layout: ['ring', 0.5, 0.46, 0.34, 0.2, 0.22], phys: ['pulse', 0.42, 3.0], fx: ['ribbon', 'ring', 'sparks'] },
-      { v: 1, n: 3, shape: 'pl', col: 'c3', size: 1.4, layout: ['row', 0.25, 0.75, 0.84], phys: ['pulse', 0.38, 2.2], fx: ['ring'] }
-    ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float n=sin(p.x*3.0+u_time*0.4)*cos(p.y*3.2-u_time*0.3)+sin(length(p)*4.0-u_time*0.6)*0.5;vec3 col=u_c1*0.6+u_c2*smoothstep(-0.3,1.1,n)*0.55*(0.6+0.4*u_k0)+u_c3*exp(-length(p)*2.2)*0.45*(0.4+0.5*u_v0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    shapes: {},
+    rigs: [],
+    g: `float smin(float a,float b,float k){float h=clamp(0.5+0.5*(b-a)/k,0.0,1.0);return mix(b,a,h)-k*h*(1.0-h);}float map(vec3 p){float s1=length(p-vec3(sin(u_time*0.8)*0.6,cos(u_time*0.6)*0.3,0.0))-0.52-u_v0*0.12;float s2=length(p-vec3(-sin(u_time*0.6)*0.65,sin(u_time*0.9)*0.35,0.2))-0.46-u_v1*0.1;float s3=length(p-vec3(cos(u_time*0.7)*0.35,-cos(u_time*0.5)*0.45,-0.2))-0.42;return smin(smin(s1,s2,0.45),s3,0.45);}void main(){vec2 uv=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec3 ro=vec3(0.0,0.0,-2.8),rd=normalize(vec3(uv,1.35));float t=0.0;for(int i=0;i<24;i++){float d=map(ro+rd*t);if(d<0.01||t>8.0)break;t+=d;}vec3 col=u_c1*0.65+u_c2*exp(-length(uv)*2.5)*0.22;if(t<8.0){vec3 p=ro+rd*t;vec2 e=vec2(0.01,0.0);vec3 n=normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));float fr=pow(max(0.0,1.0-max(0.0,dot(n,-rd))),3.0);float sp=pow(max(0.0,dot(reflect(rd,n),normalize(vec3(0.5,0.8,-0.6)))),18.0);col=mix(u_c1,u_c2,n.y*0.5+0.5)+u_c3*fr*(0.9+0.5*u_k0)+vec3(sp);}gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
-      { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'ORBIT', c: 'b' },
-      { k: 'pad', x: 2, y: 0, w: 2, h: 2, v: 2, m: 'harm', l: 'COSMOS', c: 'g' },
+      { k: 'knob', x: 0, y: 0, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.05 },
+      { k: 'knob', x: 1, y: 0, w: 1, h: 1, m: 'k0', l: 'CHROME', val: 0.7 },
+      { k: 'knob', x: 2, y: 0, w: 1, h: 1, v: 0, m: 'decay', l: 'TAIL', val: 0.85 },
+      { k: 'knob', x: 3, y: 0, w: 1, h: 1, m: 'pitch', l: 'PITCH', val: 0.5 },
       { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'LAB' },
-      { k: 'pad', x: 4, y: 1, w: 1, h: 1, m: 'perf_dub', l: 'ECHO', c: 'b' },
-      { k: 'pad', x: 5, y: 1, w: 1, h: 1, m: 'perf_sweep', l: 'DRIFT', c: 'o' },
-      { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'pitch', l: 'PITCH', val: 0.5 },
-      { k: 'knob', x: 1, y: 2, w: 1, h: 1, v: 0, m: 'decay', l: 'TAIL', val: 0.8 },
-      { k: 'knob', x: 2, y: 2, w: 1, h: 1, m: 'k0', l: 'NEBULA', val: 0.65 },
-      { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'DARK', val: 0.62 }
+      { k: 'pad', x: 0, y: 1, w: 2, h: 2, v: 2, m: 'harm', l: 'COSMOS', c: 'g' },
+      { k: 'pad', x: 2, y: 1, w: 2, h: 1, v: 0, m: 'step', l: 'ORBIT', c: 'b' },
+      { k: 'pad', x: 2, y: 2, w: 1, h: 1, m: 'perf_dub', l: 'ECHO', c: 'b' },
+      { k: 'pad', x: 3, y: 2, w: 1, h: 1, m: 'perf_sweep', l: 'DRIFT', c: 'o' },
+      { k: 'fader', x: 4, y: 1, w: 1, h: 2, m: 'tone', l: 'DARK', val: 0.6 },
+      { k: 'fader', x: 5, y: 1, w: 1, h: 2, m: 'k0', l: 'GLOW', val: 0.7 }
     ]
   }
 ];

@@ -1,10 +1,11 @@
 import type { Cartridge } from '../types/cartridge';
 
 /**
- * PACK 1: VIRAL — High-energy TikTok, Club & Electronic Bangers (6 unique cartridges, ~22–32s)
+ * PACK 1: VIRAL — High-energy Pirate Club, Phonk & Electronic Broadcasts
+ * Every track pushes a completely different WebGL1 demoscene visual & instrument layout.
  */
 export const PACK_VIRAL: Cartridge[] = [
-  /* 1. DRIFT PHONK 808 — F# Phrygian, 130 BPM, 16 bars (~29.5s) */
+  /* 1. DRIFT PHONK 808 — 3D Raymarched Infinite Cyber Tunnel + Rotating SDF Octahedron (pure shader!) */
   {
     t: 'Drift Phonk 808',
     skin: 1,
@@ -23,22 +24,13 @@ export const PACK_VIRAL: Cartridge[] = [
     ],
     s: [0, 1, 0, 2, 0, 1, 2, 1, 0, 2, 0, 1, 2, 2, 0, 1],
     acts: [
-      [0.0, '#18050d', '#ff1f4b', '#ffd166'],
-      [0.33, '#120826', '#b5179e', '#00f5d4'],
-      [0.66, '#1f0b05', '#ff5000', '#ffe600']
+      [0.0, '#120309', '#ff1f4b', '#ffd166'],
+      [0.33, '#0d0420', '#ff2a85', '#00f5d4'],
+      [0.66, '#1a0902', '#ff5500', '#ffe600']
     ],
-    shapes: {
-      hex: 'M0,-13 L11,-6.5 L11,6.5 L0,13 L-11,6.5 L-11,-6.5 Z',
-      bar: 'M-8,-14 L8,-14 L8,14 L-8,14 Z',
-      tri: 'M0,-13 L12,10 L-12,10 Z'
-    },
-    rigs: [
-      { v: 0, n: 6, shape: 'hex', col: 'c2', size: 1.08, layout: ['arc', 0.5, 0.44, 0.36, 0.14, 3.25, 6.18], phys: ['bounce', 26, 0.4, 9.0], fx: ['comet', 'ribbon', 'ring', 'sparks'] },
-      { v: 1, n: 5, shape: 'bar', col: 'c3', size: 1.15, layout: ['row', 0.16, 0.84, 0.86], phys: ['rise', 78, 2.0], fx: ['beam', 'zoom'] },
-      { v: 2, n: 6, shape: 'tri', col: 'c2', size: 0.9, layout: ['ring', 0.5, 0.44, 0.32, 0.18, 0.55], phys: ['spin', 14, 3.5, 0.8], fx: ['sparks'] },
-      { v: 3, n: 1, shape: 'tri', col: 'c3', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst', 'zoom'] }
-    ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float g=0.5+u_k0*0.9;float r=max(0.08,length(p));float a=atan(p.y,p.x);float t=sin(0.8/r+u_time*5.0)*sin(a*6.0+u_time)*0.5+0.5;vec3 col=mix(u_c1*0.35,u_c1*1.3,smoothstep(0.1,0.9,t));col+=u_c2*exp(-abs(p.y+0.1)*10.0)*g*(0.4+0.7*u_v1);col+=u_c3*smoothstep(0.38+u_v0*0.14,0.06,r)*0.32*g;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    shapes: {},
+    rigs: [],
+    g: `mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}float map(vec3 p){vec3 q=p;q.z=mod(q.z+u_time*7.0,4.0)-2.0;q.xy*=r2(u_time*0.7);float oct=(abs(q.x)+abs(q.y)+abs(q.z)-0.58-u_v0*0.22)*0.58;float tun=1.75+0.25*sin(p.z*0.8+u_time)-length(p.xy);return min(oct,tun);}void main(){vec2 uv=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec3 ro=vec3(0.0,0.0,-2.6),rd=normalize(vec3(uv,1.15));float t=0.0,gl=0.0;for(int i=0;i<24;i++){vec3 p=ro+rd*t;float d=map(p);gl+=0.018/(0.04+abs(d));if(d<0.01||t>16.0)break;t+=d*0.85;}vec3 p=ro+rd*t;float rib=smoothstep(0.08,0.0,abs(fract(p.z*0.6+u_time*2.1)-0.5));vec3 col=u_c1*0.3+u_c2*gl*(0.45+0.4*u_k0+0.45*u_v1)+u_c3*rib*exp(-t*0.18)*(0.5+u_v0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'COWBELL', c: 'o' },
       { k: 'pad', x: 2, y: 0, w: 2, h: 1, v: 1, m: 'note', n: 42, l: '808 SLAM', c: 'd' },
@@ -55,7 +47,7 @@ export const PACK_VIRAL: Cartridge[] = [
     ]
   },
 
-  /* 2. BAILE FUNK 135 — Brazilian Phonk Bounce, E Phrygian, 135 BPM (~28.4s) */
+  /* 2. BAILE FUNK 135 — Amiga Copper Bars + High-Speed Rotozoomer Checkerboard + Solid Bolts */
   {
     t: 'Baile Funk 135',
     skin: 2,
@@ -77,31 +69,29 @@ export const PACK_VIRAL: Cartridge[] = [
       [0.5, '#29071a', '#ff2a6d', '#00f5d4']
     ],
     shapes: {
-      bolt: 'M2,-14 L-8,2 L-1,2 L-4,14 L9,-3 L1,-3 Z',
-      ring: 'M0,-12 A12,12 0 1,0 0,12 A12,12 0 1,0 0,-12 Z'
+      bolt: 'M2,-14 L-8,2 L-1,2 L-4,14 L9,-3 L1,-3 Z'
     },
     rigs: [
-      { v: 0, n: 6, shape: 'bolt', col: 'c2', size: 1.1, layout: ['row', 0.14, 0.86, 0.45], phys: ['bounce', 28, 0.45, 9.0], fx: ['comet', 'sparks', 'ring'] },
-      { v: 1, n: 4, shape: 'ring', col: 'c3', size: 1.35, layout: ['row', 0.2, 0.8, 0.84], phys: ['pulse', 0.65, 8.0], fx: ['ring', 'zoom'] },
-      { v: 3, n: 1, shape: 'ring', col: 'c2', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+      { v: 0, n: 6, shape: 'bolt', col: 'c3', size: 1.15, layout: ['wave', 0.12, 0.88, 0.5, 0.12, 1.4], phys: ['bounce', 26, 0.42, 9.0], fx: ['solid', 'sparks'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float a=atan(p.y,p.x),r=length(p);float sw=smoothstep(0.4,1.0,cos(a*2.0-u_time*5.0))*exp(-r*1.6);vec3 col=mix(u_c1*0.4,u_c1*1.2,sin(r*12.0-u_time*4.0)*0.5+0.5);col+=u_c2*sw*(0.5+0.7*u_v0+0.4*u_k0);col+=u_c3*smoothstep(0.18,0.02,abs(r-0.36-u_v1*0.14))*0.7;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float a=u_time*0.65+sin(u_time*0.9)*0.5;float z=2.8+sin(u_time*1.3)*1.1-u_v1*0.6;vec2 q=mat2(cos(a),-sin(a),sin(a),cos(a))*p*z;float chk=mod(floor(q.x)+floor(q.y),2.0);vec3 col=mix(u_c1*0.5,u_c1*1.45,chk);float cop=pow(max(0.0,cos(p.y*9.0+u_time*5.0+sin(p.x*2.0)*1.6)),6.0);float cop2=pow(max(0.0,cos(p.y*11.0-u_time*4.2)),8.0);col=mix(col,u_c2,cop*(0.55+0.4*u_k0));col=mix(col,u_c3,cop2*(0.35+0.45*u_v0));gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
-      { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'BAILE', c: 'o' },
-      { k: 'pad', x: 2, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 36, l: 'KICK', c: 'd' },
-      { k: 'pad', x: 3, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 39, l: 'CLAP', c: 'y' },
-      { k: 'pad', x: 2, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 56, l: 'BELL', c: 'g' },
-      { k: 'pad', x: 3, y: 1, w: 1, h: 1, m: 'perf_drop', l: 'DROP', c: 'b' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
-      { k: 'pad', x: 4, y: 1, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
-      { k: 'toggle', x: 5, y: 1, w: 1, h: 1, v: 3, m: 'groove', l: 'BEAT', c: 'y', val: 1 },
+      { k: 'pad', x: 0, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 36, l: 'KICK', c: 'd' },
+      { k: 'pad', x: 1, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 39, l: 'CLAP', c: 'y' },
+      { k: 'pad', x: 0, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 56, l: 'BELL', c: 'g' },
+      { k: 'pad', x: 1, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 46, l: 'OPEN', c: 'c' },
+      { k: 'pad', x: 2, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'BAILE', c: 'o' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'AMIGA' },
+      { k: 'pad', x: 4, y: 1, w: 1, h: 1, m: 'perf_drop', l: 'DROP', c: 'b' },
+      { k: 'pad', x: 5, y: 1, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
       { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.57 },
-      { k: 'knob', x: 1, y: 2, w: 1, h: 1, m: 'k0', l: 'LASER', val: 0.6 },
+      { k: 'knob', x: 1, y: 2, w: 1, h: 1, m: 'k0', l: 'BARS', val: 0.65 },
+      { k: 'toggle', x: 2, y: 2, w: 1, h: 1, v: 3, m: 'groove', l: 'BEAT', c: 'y', val: 1 },
       { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'TONE', val: 0.88 }
     ]
   },
 
-  /* 3. HYPERPOP GLITCH — C# Major, 162 BPM (~23.7s) */
+  /* 3. HYPERPOP GLITCH — VHS Chromatic Aberration + Pixel-Sort Acid Plasma + Wireframe Ghost Shards */
   {
     t: 'Hyperpop Glitch',
     skin: 0,
@@ -123,30 +113,28 @@ export const PACK_VIRAL: Cartridge[] = [
       [0.5, '#07222b', '#48bfe3', '#ffe600']
     ],
     shapes: {
-      hrt: 'M0,-5 Q6,-13 12,-5 Q14,4 0,13 Q-14,4 -12,-5 Q-6,-13 0,-5 Z',
-      sp: 'M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3 Z'
+      shd: 'M0,-14 L6,-3 L14,0 L5,4 L0,14 L-6,3 L-14,0 L-5,-4 Z'
     },
     rigs: [
-      { v: 0, n: 8, shape: 'sp', col: 'c2', size: 1.05, layout: ['arc', 0.5, 0.44, 0.38, 0.16, 3.2, 6.2], phys: ['spin', 16, 3.5, 0.9], fx: ['comet', 'ribbon', 'sparks', 'ring'] },
-      { v: 2, n: 6, shape: 'hrt', col: 'c3', size: 0.95, layout: ['row', 0.16, 0.84, 0.78], phys: ['bounce', 26, 0.5, 7.5], fx: ['beam', 'zoom'] },
-      { v: 3, n: 1, shape: 'sp', col: 'c3', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+      { v: 0, n: 8, shape: 'shd', col: 'c3', size: 1.05, layout: ['spiral', 0.5, 0.5, 0.08, 0.4, 1.5, 0.7], phys: ['spin', 16, 3.5, 1.0], fx: ['wire', 'ghost', 'sparks'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float s=0.05+u_v0*0.1+u_k0*0.05;float d=length(p);vec3 col=u_c1*0.6;col.r+=u_c2.r*smoothstep(0.45,0.1,length(p-vec2(s,0.0)))*0.9;col.g+=u_c3.g*smoothstep(0.45,0.1,d)*0.85;col.b+=u_c2.b*smoothstep(0.45,0.1,length(p+vec2(s,0.0)))*0.9;col+=u_c3*pow(abs(sin(p.x*10.0+u_time*4.0)*cos(p.y*10.0-u_time*3.0)),6.0)*0.55;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `float h(float n){return fract(sin(n)*43758.5);}void main(){vec2 uv=gl_FragCoord.xy/u_res;float row=floor(uv.y*28.0);float jit=(h(row+floor(u_time*14.0))-0.5)*0.16*step(0.68,h(row*2.1+floor(u_time*9.0)));vec2 p=vec2(uv.x+jit,uv.y)*2.0-1.0;float ab=0.04+u_v0*0.08+u_k0*0.04;float plR=sin((p.x+ab)*6.0+u_time*4.0)+cos(p.y*5.0-u_time*3.0);float plG=sin(p.x*6.0+u_time*4.0)+cos((p.y+ab)*5.0-u_time*3.0);float plB=sin((p.x-ab)*6.0+u_time*4.0)+cos(p.y*5.0-u_time*3.0);vec3 col=mix(u_c1*0.45,u_c2,smoothstep(-1.0,1.2,vec3(plR,plG,plB)));col=mix(col,u_c3,0.22*step(0.7,fract(uv.y*90.0+u_time*2.0)));gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'CHOP', c: 'o' },
-      { k: 'pad', x: 2, y: 0, w: 2, h: 2, v: 2, m: 'harm', l: 'SPARK', c: 'g' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
-      { k: 'pad', x: 4, y: 1, w: 1, h: 1, m: 'perf_crush', l: 'CRUSH', c: 'd' },
-      { k: 'pad', x: 5, y: 1, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
+      { k: 'pad', x: 2, y: 0, w: 2, h: 1, v: 2, m: 'harm', l: 'SPARK', c: 'g' },
+      { k: 'pad', x: 2, y: 1, w: 1, h: 1, m: 'perf_crush', l: 'CRUSH', c: 'd' },
+      { k: 'pad', x: 3, y: 1, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'VHS' },
+      { k: 'pad', x: 4, y: 1, w: 1, h: 1, m: 'perf_sweep', l: 'SWEEP', c: 'b' },
+      { k: 'pad', x: 5, y: 1, w: 1, h: 1, m: 'perf_stop', l: 'STOP', c: 'y' },
       { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.82 },
-      { k: 'pad', x: 1, y: 2, w: 1, h: 1, m: 'perf_sweep', l: 'SWEEP', c: 'b' },
-      { k: 'toggle', x: 2, y: 2, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
-      { k: 'toggle', x: 3, y: 2, w: 1, h: 1, v: 3, m: 'groove', l: 'BEAT', c: 'y', val: 1 },
-      { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'k0', l: 'PRISM', val: 0.7 }
+      { k: 'toggle', x: 1, y: 2, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
+      { k: 'toggle', x: 2, y: 2, w: 1, h: 1, v: 3, m: 'groove', l: 'BEAT', c: 'y', val: 1 },
+      { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'k0', l: 'GLITCH', val: 0.7 }
     ]
   },
 
-  /* 4. NEON OUTRUN 1984 — A Minor Synthwave, 118 BPM (~32.5s) */
+  /* 4. NEON OUTRUN 1984 — Pure 3D Synthwave Sliced Sunset + Scrolling Mountains + Laser Grid */
   {
     t: 'Neon Outrun 1984',
     skin: 1,
@@ -164,33 +152,26 @@ export const PACK_VIRAL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#120826', '#ff2a85', '#ffbe0b'],
-      [0.5, '#0c1638', '#00f5ff', '#ff2a85']
+      [0.0, '#120524', '#ff2a85', '#ffbe0b'],
+      [0.5, '#091233', '#00f5ff', '#ff2a85']
     ],
-    shapes: {
-      sun: 'M-13,0 A13,13 0 1,1 13,0 Z',
-      chev: 'M-12,6 L0,-8 L12,6 L7,6 L0,-2 L-7,6 Z'
-    },
-    rigs: [
-      { v: 0, n: 6, shape: 'chev', col: 'c3', size: 1.0, layout: ['arc', 0.5, 0.36, 0.36, 0.14, 3.3, 6.1], phys: ['bounce', 22, 0.38, 6.0], fx: ['comet', 'ribbon', 'ring'] },
-      { v: 1, n: 6, shape: 'chev', col: 'c2', size: 1.05, layout: ['row', 0.14, 0.86, 0.86], phys: ['rise', 65, 2.2], fx: ['beam', 'zoom'] },
-      { v: 3, n: 1, shape: 'sun', col: 'c3', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
-    ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);vec3 col=mix(u_c1*0.35,u_c1*1.3,smoothstep(-0.7,0.8,p.y));float sun=smoothstep(0.32,0.3,length(p-vec2(0.0,0.18)));float cut=step(0.18,fract((p.y+0.1)*14.0-u_time*0.4));col=mix(col,mix(u_c2,u_c3,smoothstep(-0.1,0.45,p.y)),sun*(p.y>0.12?1.0:cut));float y=max(0.05,abs(p.y+0.1));vec2 gr=vec2(p.x/y,0.8/y+u_time*2.2);vec2 f=abs(fract(gr)-0.5);float ln=1.0-smoothstep(0.03,0.1,min(f.x,f.y));col+=u_c2*ln*smoothstep(0.0,-0.8,p.y)*(0.55+0.5*u_v1+0.4*u_k0);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    shapes: {},
+    rigs: [],
+    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float hz=p.y+0.08;vec3 col=mix(u_c1*0.35,u_c1*1.45,smoothstep(-0.5,0.6,hz));float sunD=length(p-vec2(0.0,0.16));float sun=smoothstep(0.32,0.3,sunD);float cut=step(0.22,fract(hz*14.0-u_time*0.4));col=mix(col,mix(u_c2,u_c3,smoothstep(-0.08,0.44,p.y)),sun*(p.y>0.12?1.0:cut));float mtn=abs(sin(p.x*5.2+0.6))*0.14+abs(sin(p.x*13.0-1.2))*0.06+0.02;float isM=step(hz,mtn)*step(0.0,hz);col=mix(col,vec3(0.05,0.02,0.12)+u_c2*0.25*smoothstep(0.025,0.0,abs(hz-mtn)),isM);if(hz<0.0){float y=max(0.04,-hz);vec2 gr=vec2(p.x/y,0.85/y+u_time*2.6);vec2 f=abs(fract(gr)-0.5);float ln=1.0-smoothstep(0.02,0.08,min(f.x,f.y));col=mix(vec3(0.04,0.01,0.1),u_c2,ln*(0.55+0.45*u_v1+0.3*u_k0));col+=u_c3*exp(-y*9.0)*(0.35+0.45*u_v0);}gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
-      { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'LASER', c: 'o' },
-      { k: 'pad', x: 2, y: 0, w: 2, h: 2, v: 2, m: 'harm', l: 'ARP', c: 'g' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
+      { k: 'strip', x: 0, y: 0, w: 4, h: 1, v: 0, m: 'scale', n: [69, 71, 72, 76], l: 'LEAD', c: 'o' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: '1984' },
+      { k: 'pad', x: 0, y: 1, w: 2, h: 1, v: 2, m: 'harm', l: 'ARP', c: 'g' },
+      { k: 'pad', x: 2, y: 1, w: 2, h: 1, m: 'perf_sweep', l: 'SWEEP', c: 'b' },
       { k: 'toggle', x: 4, y: 1, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
       { k: 'toggle', x: 5, y: 1, w: 1, h: 1, v: 3, m: 'groove', l: '80S', c: 'y', val: 1 },
       { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.41 },
-      { k: 'pad', x: 1, y: 2, w: 1, h: 1, m: 'perf_sweep', l: 'SWEEP', c: 'b' },
-      { k: 'knob', x: 2, y: 2, w: 1, h: 1, m: 'k0', l: 'GRID', val: 0.6 },
+      { k: 'knob', x: 1, y: 2, w: 1, h: 1, m: 'k0', l: 'GRID', val: 0.6 },
       { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'FILT', val: 0.8 }
     ]
   },
 
-  /* 5. POCKET BEATBOX MPC — Finger-Drumming Toy, C Minor, 112 BPM (~25.7s) */
+  /* 5. POCKET BEATBOX MPC — Pro Analog Spectrum Analyzer + Oscilloscope + HUD (8-pad Finger Drum MPC) */
   {
     t: 'Pocket Beatbox MPC',
     skin: 1,
@@ -208,19 +189,16 @@ export const PACK_VIRAL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#14171c', '#ff5000', '#f4f2ec'],
-      [0.5, '#0b1c24', '#00e5ff', '#ffbe0b']
+      [0.0, '#0f1215', '#ff5000', '#f4f2ec'],
+      [0.5, '#07171f', '#00e5ff', '#ffbe0b']
     ],
     shapes: {
-      cone: 'M0,-14 A14,14 0 1,0 0,14 A14,14 0 1,0 0,-14 Z',
-      sq: 'M-10,-10 L10,-10 L10,10 L-10,10 Z'
+      dot: 'M0,-2 A2,2 0 1,0 0,2 Z'
     },
     rigs: [
-      { v: 3, n: 1, shape: 'cone', col: 'c2', size: 3.4, layout: ['row', 0.5, 0.5, 0.52], phys: ['pulse', 0.45, 9.0], fx: ['ring', 'zoom', 'burst'] },
-      { v: 1, n: 4, shape: 'cone', col: 'c3', size: 1.0, layout: ['row', 0.18, 0.82, 0.85], phys: ['pulse', 0.55, 7.0], fx: ['ring'] },
-      { v: 0, n: 6, shape: 'sq', col: 'c2', size: 0.9, layout: ['arc', 0.5, 0.22, 0.36, 0.08, 3.25, 6.18], phys: ['spin', 12, 4.0, 0.5], fx: ['sparks'] }
+      { v: 3, n: 1, shape: 'dot', col: 'c2', size: 0.01, layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['osc', 'hud'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float r=length(p);float wave=sin(r*24.0-u_time*8.0)*exp(-r*2.4);vec3 col=mix(u_c1*0.5,u_c1*1.3,smoothstep(0.6,0.0,r));col+=u_c2*max(0.0,wave)*(0.35+0.9*u_v3+0.3*u_k0);col+=u_c3*smoothstep(0.32+u_v1*0.14,0.28,r)*0.3;gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `void main(){vec2 uv=gl_FragCoord.xy/u_res;float bars=16.0;float id=floor(uv.x*bars);float fx=fract(uv.x*bars);float fy=fract(uv.y*22.0);float en=0.22+0.5*abs(sin(id*0.9+u_time*3.2))*max(0.35,u_v3+u_v1*0.8)+u_v0*0.28*abs(cos(id*1.4-u_time*5.0));float mask=step(0.18,fx)*step(fx,0.82)*step(0.24,fy)*step(uv.y,en);vec3 grid=u_c1*1.4+vec3(0.05)*step(0.92,fract(uv.x*8.0));vec3 barCol=mix(u_c2,u_c3,smoothstep(0.25,0.85,uv.y));vec3 col=mix(grid,barCol*(0.75+0.4*u_k0),mask);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
       { k: 'pad', x: 0, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 36, l: 'KICK', c: 'd' },
       { k: 'pad', x: 1, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 38, l: 'SNARE', c: 'o' },
@@ -228,17 +206,17 @@ export const PACK_VIRAL: Cartridge[] = [
       { k: 'pad', x: 3, y: 0, w: 1, h: 1, v: 3, m: 'note', n: 42, l: 'HAT', c: 'c' },
       { k: 'pad', x: 0, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 46, l: 'OPEN', c: 'g' },
       { k: 'pad', x: 1, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 56, l: 'BELL', c: 'b' },
-      { k: 'pad', x: 2, y: 1, w: 2, h: 1, v: 0, m: 'step', l: 'ZAP', c: 'o' },
-      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
-      { k: 'pad', x: 4, y: 1, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
-      { k: 'pad', x: 5, y: 1, w: 1, h: 1, m: 'perf_stop', l: 'STOP', c: 'y' },
+      { k: 'pad', x: 2, y: 1, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
+      { k: 'pad', x: 3, y: 1, w: 1, h: 1, m: 'perf_dub', l: 'ECHO', c: 'b' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'MPC' },
+      { k: 'pad', x: 4, y: 1, w: 2, h: 1, v: 0, m: 'step', l: 'ZAP', c: 'o' },
       { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.35 },
       { k: 'toggle', x: 1, y: 2, w: 1, h: 1, v: 3, m: 'groove', l: 'BEAT', c: 'y', val: 1 },
       { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'TONE', val: 0.9 }
     ]
   },
 
-  /* 6. JUNGLE DNB BREAK — Liquid Amen Break, F Minor, 170 BPM (~22.6s) */
+  /* 6. JUNGLE DNB BREAK — Acid Lissajous Scope + Waterfall Spectrogram (Breakbeat FX Wall) */
   {
     t: 'Jungle DnB Break',
     skin: 2,
@@ -256,28 +234,29 @@ export const PACK_VIRAL: Cartridge[] = [
     ],
     s: [0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1],
     acts: [
-      [0.0, '#091f2c', '#00f5d4', '#ffd166'],
-      [0.5, '#190b2e', '#9b5de5', '#00bbf9']
+      [0.0, '#051c19', '#00f5d4', '#ffd166'],
+      [0.5, '#19062e', '#ff2a85', '#00bbf9']
     ],
     shapes: {
-      dash: 'M-14,-3 L14,-3 L14,3 L-14,3 Z',
-      ring: 'M0,-12 A12,12 0 1,0 0,12 A12,12 0 1,0 0,-12 Z'
+      dash: 'M-14,-2 L14,-2 L14,2 L-14,2 Z'
     },
     rigs: [
-      { v: 3, n: 6, shape: 'dash', col: 'c3', size: 1.0, layout: ['ring', 0.5, 0.48, 0.36, 0.24, 1.4], phys: ['spin', 22, 5.0, 1.2], fx: ['sparks'] },
-      { v: 0, n: 6, shape: 'ring', col: 'c2', size: 1.0, layout: ['arc', 0.5, 0.42, 0.34, 0.14, 3.25, 6.18], phys: ['bounce', 22, 0.35, 7.0], fx: ['comet', 'ribbon', 'ring'] },
-      { v: 1, n: 4, shape: 'ring', col: 'c3', size: 1.25, layout: ['row', 0.2, 0.8, 0.86], phys: ['pulse', 0.55, 6.5], fx: ['zoom'] }
+      { v: 3, n: 6, shape: 'dash', col: 'c3', size: 1.0, layout: ['ring', 0.5, 0.5, 0.36, 0.24, 1.5], phys: ['spin', 22, 5.0, 1.2], fx: ['wire', 'osc'] }
     ],
-    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float a=atan(p.y,p.x),r=max(0.05,length(p));float streak=pow(abs(sin(a*18.0+u_time*0.5)),8.0)*sin(1.2/r+u_time*9.0);vec3 col=mix(u_c1*0.4,u_c1*1.2,smoothstep(0.0,0.8,r));col+=u_c2*max(0.0,streak)*(0.5+0.6*u_v3+0.4*u_k0);col+=u_c3*exp(-r*3.0)*(0.4+0.6*u_v1);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
+    g: `void main(){vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);float wf=sin(p.x*18.0+u_time*2.0)*sin(p.y*22.0-u_time*8.0)*0.5+0.5;vec3 col=u_c1*0.4+u_c2*pow(wf,4.0)*0.35;float d=9.0;for(int i=0;i<16;i++){float f=float(i)*0.39+u_time*2.2;vec2 lp=vec2(sin(f*3.0+u_v0),sin(f*2.0+u_time*0.7+u_v1))*0.42;d=min(d,length(p-lp));}col+=u_c3*0.02/(d+0.015)*(0.6+0.6*u_k0+0.5*u_v3);gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);}`,
     deck: [
-      { k: 'pad', x: 0, y: 0, w: 2, h: 2, v: 0, m: 'step', l: 'BREAK', c: 'o' },
-      { k: 'strip', x: 2, y: 0, w: 4, h: 1, v: 2, m: 'scale', n: [65, 68, 70, 72], l: 'LIQUID', c: 'g' },
-      { k: 'oled', x: 2, y: 1, w: 2, h: 1, m: 'scope', l: 'SCOPE' },
+      { k: 'pad', x: 0, y: 0, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
+      { k: 'pad', x: 1, y: 0, w: 1, h: 1, m: 'perf_stop', l: 'STOP', c: 'y' },
+      { k: 'pad', x: 2, y: 0, w: 1, h: 1, m: 'perf_crush', l: 'CRUSH', c: 'd' },
+      { k: 'pad', x: 3, y: 0, w: 1, h: 1, m: 'perf_drop', l: 'DROP', c: 'b' },
+      { k: 'pad', x: 0, y: 1, w: 1, h: 1, m: 'perf_sweep', l: 'SWEEP', c: 'g' },
+      { k: 'pad', x: 1, y: 1, w: 1, h: 1, m: 'perf_dub', l: 'ECHO', c: 'c' },
+      { k: 'pad', x: 2, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 36, l: 'KICK', c: 'd' },
+      { k: 'pad', x: 3, y: 1, w: 1, h: 1, v: 3, m: 'note', n: 38, l: 'SNARE', c: 'o' },
+      { k: 'oled', x: 4, y: 0, w: 2, h: 1, m: 'scope', l: 'AMEN' },
       { k: 'toggle', x: 4, y: 1, w: 1, h: 1, v: 1, m: 'groove', l: 'BASS', c: 'b', val: 1 },
       { k: 'toggle', x: 5, y: 1, w: 1, h: 1, v: 3, m: 'groove', l: 'DRUM', c: 'y', val: 1 },
-      { k: 'pad', x: 0, y: 2, w: 1, h: 1, m: 'perf_stutter', l: 'STTR', c: 'o' },
-      { k: 'pad', x: 1, y: 2, w: 1, h: 1, m: 'perf_drop', l: 'DROP', c: 'b' },
-      { k: 'knob', x: 2, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.9 },
+      { k: 'knob', x: 0, y: 2, w: 1, h: 1, m: 'bpm', l: 'SPEED', val: 0.9 },
       { k: 'fader', x: 5, y: 2, w: 1, h: 2, m: 'tone', l: 'FILT', val: 0.85 }
     ]
   }

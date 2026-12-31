@@ -7,6 +7,7 @@ import {
   findFirstFreeSlot,
   getCartMusicAnalysis,
   invalidateCartAnalysis,
+  rotateOrCycleModule,
   STUDIO_PARTS_TRAY
 } from './moduleDefs';
 import { renderOledScope } from './oledScope';
@@ -47,6 +48,15 @@ export class DeckController {
   private ghostEl!: HTMLDivElement;
   private trayEl!: HTMLDivElement;
   private inspectorEl!: HTMLDivElement;
+  private dockHost: HTMLElement | null = null;
+  private dockTab: 'parts' | 'wire' = 'parts';
+  private dockTabBtns: HTMLButtonElement[] = [];
+  private dockPanels: Record<'parts' | 'wire', HTMLElement | null> = { parts: null, wire: null };
+  private dockCueEl: HTMLElement | null = null;
+  private targetPeg: { x: number; y: number } | null = null;
+  private pegCells: HTMLDivElement[] = [];
+  private animSnapId: string | null = null;
+  private animRotateId: string | null = null;
 
   private cart: Cartridge | null = null;
   private modules: DeckModule[] = [];
@@ -98,32 +108,123 @@ export class DeckController {
           <div class="snap-ghost" data-role="ghost"></div>
         </div>
       </div>
-      <div class="studio-drawer" data-role="studio-drawer">
-        <div class="inspector-strip" data-role="inspector"></div>
-        <div class="parts-tray-wrap">
-          <div class="tray-hdr">SNAP-IN PARTS TRAY <span class="tray-sub">— TAP OR DRAG ONTO PEGS</span></div>
-          <div class="parts-tray" data-role="tray"></div>
-        </div>
-      </div>
     `;
     this.gridEl = this.container.querySelector('[data-role="grid"]')!;
     this.traceSvg = this.container.querySelector('[data-role="traces"]')!;
     this.modulesLayer = this.container.querySelector('[data-role="modules"]')!;
     this.ghostEl = this.container.querySelector('[data-role="ghost"]')!;
-    this.inspectorEl = this.container.querySelector('[data-role="inspector"]')!;
-    this.trayEl = this.container.querySelector('[data-role="tray"]')!;
 
     const holes = this.container.querySelector('.peg-holes')!;
+    this.pegCells = [];
     for (let y = 0; y < GRID_ROWS; y++) {
       for (let x = 0; x < GRID_COLS; x++) {
         const cell = document.createElement('div');
         cell.className = 'peg-cell';
-        cell.innerHTML = `<span class="peg-stud"></span>`;
+        cell.dataset.x = String(x);
+        cell.dataset.y = String(y);
+        cell.innerHTML = `<span class="peg-stud"></span><span class="peg-plus" aria-hidden="true">+</span>`;
+        cell.addEventListener('click', () => {
+          if (!this.studioMode || !cell.classList.contains('is-open')) return;
+          this.targetPeg = { x, y };
+          this.selectedId = null;
+          this.engine.foley.playKeyClick(false);
+          this.setDockTab('parts');
+          this.updatePegOpenStates();
+          this.renderTraces();
+          this.renderInspector();
+          this.modulesLayer.querySelectorAll('.mod-slot').forEach((n) => n.classList.remove('selected'));
+        });
         holes.appendChild(cell);
+        this.pegCells.push(cell);
       }
     }
+  }
+
+  /**
+   * Mounts the fixed-height BUILD Workbench Dock into an external container (over the monitor stage)
+   * so toggling BUILD or selecting widgets NEVER rescales or shifts the physical 6x4 chassis!
+   */
+  public mountDock(hostEl: HTMLElement): void {
+    this.dockHost = hostEl;
+    hostEl.innerHTML = `
+      <div class="wb-head">
+        <div class="wb-tabs">
+          <button type="button" class="wb-tab active" data-wbtab="parts">+ ADD PARTS</button>
+          <button type="button" class="wb-tab" data-wbtab="wire">⚙ EDIT BLOCK</button>
+        </div>
+        <span class="wb-cue" data-role="wb-cue">TAP + PEG OR PART</span>
+      </div>
+      <div class="wb-body">
+        <div class="wb-panel active" data-wbpanel="parts">
+          <div class="parts-tray" data-role="tray"></div>
+        </div>
+        <div class="wb-panel" data-wbpanel="wire">
+          <div class="inspector-strip" data-role="inspector"></div>
+        </div>
+      </div>
+    `;
+    this.dockTabBtns = Array.from(hostEl.querySelectorAll<HTMLButtonElement>('[data-wbtab]'));
+    this.dockPanels = {
+      parts: hostEl.querySelector('[data-wbpanel="parts"]'),
+      wire: hostEl.querySelector('[data-wbpanel="wire"]')
+    };
+    this.dockCueEl = hostEl.querySelector('[data-role="wb-cue"]');
+    this.trayEl = hostEl.querySelector('[data-role="tray"]')!;
+    this.inspectorEl = hostEl.querySelector('[data-role="inspector"]')!;
+
+    this.dockTabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        this.engine.foley.playKeyClick(false);
+        this.setDockTab(btn.dataset.wbtab as 'parts' | 'wire');
+      });
+    });
 
     this.renderPartsTray();
+    this.renderInspector();
+    this.setDockTab(this.dockTab);
+  }
+
+  public setDockTab(tab: 'parts' | 'wire'): void {
+    this.dockTab = tab;
+    this.dockTabBtns.forEach((b) => b.classList.toggle('active', b.dataset.wbtab === tab));
+    this.dockPanels.parts?.classList.toggle('active', tab === 'parts');
+    this.dockPanels.wire?.classList.toggle('active', tab === 'wire');
+    this.updateDockCue();
+  }
+
+  private updateDockCue(): void {
+    if (!this.dockCueEl) return;
+    if (this.dockTab === 'parts') {
+      this.dockCueEl.textContent = this.targetPeg
+        ? `TARGET ${String.fromCharCode(65 + this.targetPeg.x)}${this.targetPeg.y + 1} • TAP PART`
+        : 'TAP OR DRAG ONTO PEGS';
+    } else {
+      const mod = this.modules.find((m) => m.id === this.selectedId);
+      this.dockCueEl.textContent = mod ? `${(mod.l || mod.k).toUpperCase()} • ${mod.w}×${mod.h}` : 'SELECT A BLOCK';
+    }
+  }
+
+  private updatePegOpenStates(): void {
+    const occupied = new Set<string>();
+    for (const m of this.modules) {
+      for (let dy = 0; dy < m.h; dy++) {
+        for (let dx = 0; dx < m.w; dx++) {
+          occupied.add(`${m.x + dx},${m.y + dy}`);
+        }
+      }
+    }
+    if (this.targetPeg && occupied.has(`${this.targetPeg.x},${this.targetPeg.y}`)) {
+      this.targetPeg = null;
+    }
+    for (const cell of this.pegCells) {
+      const key = `${cell.dataset.x},${cell.dataset.y}`;
+      const isOpen = !occupied.has(key);
+      cell.classList.toggle('is-open', isOpen);
+      cell.classList.toggle(
+        'is-target',
+        Boolean(this.studioMode && isOpen && this.targetPeg && key === `${this.targetPeg.x},${this.targetPeg.y}`)
+      );
+    }
   }
 
   public setCartridge(cart: Cartridge, modules: DeckModule[]): void {
@@ -165,11 +266,13 @@ export class DeckController {
     this.container.classList.toggle('is-studio', on);
     if (!on) {
       this.selectedId = null;
+      this.targetPeg = null;
       this.ghostEl.classList.remove('show', 'bad');
     } else {
       this.engine.releaseAllGates();
       this.engine.setPerfFx(null);
       this.activeKeyGates.clear();
+      this.setDockTab('parts');
     }
     this.renderTraces();
     this.renderInspector();
@@ -297,7 +400,9 @@ export class DeckController {
     for (const mod of this.modules) {
       const el = document.createElement('div');
       const capClass = CAP_CLASS[mod.c || 'c'] || 'cap-c';
-      el.className = `mod-slot mod-${mod.k} ${capClass}` + (this.selectedId === mod.id ? ' selected' : '');
+      const snapCls = this.animSnapId === mod.id ? ' is-snapping' : '';
+      const rotCls = this.animRotateId === mod.id ? ' is-rotating' : '';
+      el.className = `mod-slot mod-${mod.k} ${capClass}` + (this.selectedId === mod.id ? ' selected' : '') + snapCls + rotCls;
       el.dataset.id = mod.id || '';
       el.style.gridColumn = `${mod.x + 1} / span ${mod.w}`;
       el.style.gridRow = `${mod.y + 1} / span ${mod.h}`;
@@ -434,6 +539,11 @@ export class DeckController {
       this.modulesLayer.appendChild(el);
     }
 
+    if (this.animSnapId || this.animRotateId) {
+      this.animSnapId = null;
+      this.animRotateId = null;
+    }
+    this.updatePegOpenStates();
     this.renderTraces();
   }
 
@@ -743,6 +853,9 @@ export class DeckController {
       targetX = mod.x;
       targetY = mod.y;
       this.selectedId = mod.id || null;
+      this.targetPeg = null;
+      this.setDockTab('wire');
+      this.updatePegOpenStates();
       this.renderTraces();
       this.renderInspector();
       this.modulesLayer.querySelectorAll('.mod-slot').forEach((n) => {
@@ -778,6 +891,7 @@ export class DeckController {
         if (canPlaceModule(this.modules, targetX, targetY, mod.w, mod.h, mod.id)) {
           mod.x = targetX;
           mod.y = targetY;
+          this.animSnapId = mod.id || null;
           this.engine.foley.playSnapLock();
           this.callbacks.onDeckChanged();
           this.renderModules();
@@ -861,7 +975,17 @@ export class DeckController {
           justDragged = false;
           return;
         }
-        const slot = findFirstFreeSlot(this.modules, item.template.w, item.template.h);
+        let slot: { x: number; y: number } | null = null;
+        if (this.targetPeg) {
+          const tx = Math.max(0, Math.min(GRID_COLS - item.template.w, this.targetPeg.x));
+          const ty = Math.max(0, Math.min(GRID_ROWS - item.template.h, this.targetPeg.y));
+          if (canPlaceModule(this.modules, tx, ty, item.template.w, item.template.h)) {
+            slot = { x: tx, y: ty };
+          }
+        }
+        if (!slot) {
+          slot = findFirstFreeSlot(this.modules, item.template.w, item.template.h);
+        }
         if (!slot) {
           this.callbacks.onShowToast(`No open ${item.sizeTag} pegs!`);
           return;
@@ -882,23 +1006,30 @@ export class DeckController {
     };
     this.modules.push(added);
     this.selectedId = added.id || null;
+    this.targetPeg = null;
+    this.animSnapId = added.id || null;
     this.engine.foley.playSnapLock();
     this.callbacks.onDeckChanged();
     this.renderModules();
+    this.setDockTab('wire');
     this.renderInspector();
     this.callbacks.onShowToast(`Snapped ${label} at ${String.fromCharCode(65 + x)}${y + 1}`);
   }
 
   private renderInspector(): void {
+    if (!this.dockHost) return;
     if (!this.studioMode) {
       this.inspectorEl.innerHTML = '';
       return;
     }
+    this.updateDockCue();
     const mod = this.modules.find((m) => m.id === this.selectedId);
     if (!mod) {
-      this.inspectorEl.innerHTML = `<div class="insp-empty">TAP ANY BLOCK TO MOVE, COLOR, OR REWIRE • OR ADD FROM TRAY BELOW</div>`;
+      this.inspectorEl.innerHTML = `<div class="insp-empty">TAP ANY BLOCK ON THE 6×4 BOARD TO MOVE, ROTATE, COLOR, OR REWIRE</div>`;
       return;
     }
+
+    const canRotate = mod.w !== mod.h || mod.k === 'pad' || mod.k === 'strip';
 
     const modeOptions: { id: string; lbl: string }[] =
       mod.k === 'pad'
@@ -954,7 +1085,8 @@ export class DeckController {
       <div class="insp-row insp-row-top">
         <input type="text" maxlength="8" value="${escapeHtml(mod.l || '')}" data-field="l" class="insp-input" placeholder="LABEL" aria-label="Module label" />
         <div class="insp-group insp-modes">${modeChips}</div>
-        <button type="button" class="insp-del" data-del="1" title="Remove module">REMOVE ×</button>
+        ${canRotate ? `<button type="button" class="insp-rot" data-rot="1" title="Rotate or cycle block size">↻ ${mod.w !== mod.h ? 'ROT' : 'SIZE'}</button>` : ''}
+        <button type="button" class="insp-del" data-del="1" title="Remove module">×</button>
       </div>
       <div class="insp-row">
         <div class="insp-group">${voiceBtns}</div>
@@ -966,6 +1098,7 @@ export class DeckController {
       mod.l = (e.target as HTMLInputElement).value.toUpperCase().slice(0, 8);
       this.callbacks.onDeckChanged();
       this.renderModules();
+      this.updateDockCue();
     });
     this.inspectorEl.querySelectorAll<HTMLButtonElement>('[data-mode]').forEach((b) => {
       b.addEventListener('click', () => {
@@ -1000,6 +1133,23 @@ export class DeckController {
         this.renderInspector();
       });
     });
+    this.inspectorEl.querySelector<HTMLButtonElement>('[data-rot]')?.addEventListener('click', () => {
+      const next = rotateOrCycleModule(this.modules, mod);
+      if (!next) {
+        this.callbacks.onShowToast('No room to rotate/resize');
+        return;
+      }
+      mod.x = next.x;
+      mod.y = next.y;
+      mod.w = next.w;
+      mod.h = next.h;
+      this.animRotateId = mod.id || null;
+      this.engine.foley.playSnapLock();
+      this.callbacks.onDeckChanged();
+      this.renderModules();
+      this.renderInspector();
+      this.callbacks.onShowToast(`Snapped to ${mod.w}×${mod.h}`);
+    });
     this.inspectorEl.querySelector<HTMLButtonElement>('[data-del]')?.addEventListener('click', () => {
       this.modules = this.modules.filter((m) => m.id !== mod.id);
       if (this.cart) this.cart.deck = this.modules;
@@ -1007,6 +1157,7 @@ export class DeckController {
       this.engine.foley.playSnapLock();
       this.callbacks.onDeckChanged();
       this.renderModules();
+      this.setDockTab('parts');
       this.renderInspector();
     });
   }

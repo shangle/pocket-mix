@@ -3,7 +3,9 @@ export type LayoutTuple =
   | ['row', number, number, number]
   | ['ring', number, number, number, number, number]
   | ['stairs', number, number, number, number]
-  | ['grid', number, number, number, number, number];
+  | ['grid', number, number, number, number, number]
+  | ['spiral', number, number, number, number, number, number]
+  | ['wave', number, number, number, number, number];
 
 export type PhysicsTuple =
   | ['pendulum', number, number, number]

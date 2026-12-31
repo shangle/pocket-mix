@@ -20,6 +20,7 @@ import {
 } from './visual/rigRenderer';
 import { ViewerFeed } from './ui/viewerFeed';
 import { ChassisShell } from './ui/chassisShell';
+import { TutorialOverlay } from './ui/tutorialOverlay';
 
 const appEl = document.getElementById('app')!;
 appEl.innerHTML = `
@@ -52,6 +53,7 @@ function showToast(msg: string): void {
 const engine = new ZzfxmEngine();
 
 let playMode = false;
+let transitionUntil = 0;
 let activePlayTrackId = -1;
 let playRigInst: RigInstance | null = null;
 let playSparkFx = false;
@@ -59,9 +61,12 @@ let playDips: DipState = { hyper: false, slow: false, crush: false, mirror: fals
 let encodeDebounce: number | null = null;
 let encodeSeq = 0;
 
+let tutorial!: TutorialOverlay;
+
 const viewer = new ViewerFeed(document.getElementById('viewerRoot')!, engine, {
   onPlayThisRig: (trackId) => enterPlayMode(trackId, false),
-  onInspectQr: (trackId) => enterPlayMode(trackId, true)
+  onInspectQr: (trackId) => enterPlayMode(trackId, true),
+  onOpenGuide: () => tutorial.open(0)
 });
 
 const chassis = new ChassisShell(document.getElementById('studioRoot')!, engine, {
@@ -88,7 +93,23 @@ const chassis = new ChassisShell(document.getElementById('studioRoot')!, engine,
     tr.cart = next;
     mountPlayCartridge(next);
     scheduleEncodeSync();
-  }
+  },
+  onOpenGuide: () => tutorial.open(0)
+});
+
+tutorial = new TutorialOverlay({
+  openFeed: () => {
+    if (playMode) exitPlayMode();
+  },
+  openPlayDeck: () => {
+    if (!playMode) {
+      const tr = viewer.getActiveTrack() || viewer.tracks[0];
+      if (tr) enterPlayMode(tr.id, false);
+    }
+  },
+  setBuildMode: (on) => chassis.setBuildMode(on, true),
+  setFlipped: (flipped) => chassis.setFlipped(flipped, false),
+  setExpanded: (on) => chassis.setExpanded(on)
 });
 
 engine.setCallbacks({
@@ -129,6 +150,7 @@ function enterPlayMode(trackId: number, openQrFlip: boolean): void {
   engine.unlock().catch(() => {});
   activePlayTrackId = trackId;
   playMode = true;
+  transitionUntil = performance.now() + 450;
   document.body.classList.add('mode-play');
   mountPlayCartridge(tr.cart);
   chassis.updateUrlTelemetry(tr.hash, tr.stats);
@@ -150,7 +172,9 @@ function exitPlayMode(): void {
     }
   }
   playMode = false;
+  transitionUntil = performance.now() + 450;
   engine.pause();
+  chassis.setExpanded(false);
   chassis.setFlipped(false);
   document.body.classList.remove('mode-play');
   if (activePlayTrackId >= 0) {
@@ -324,8 +348,10 @@ function frame(nowMs: number): void {
     engine.voiceEnergy[v] = Math.max(0, engine.voiceEnergy[v] - dt * 2.6);
   }
 
-  if (!playMode) {
+  if (!playMode || nowMs < transitionUntil) {
     viewer.renderFrame(nowMs, dt);
+  }
+  if (!playMode && nowMs >= transitionUntil) {
     return;
   }
 
@@ -409,6 +435,8 @@ async function boot(): Promise<void> {
   const urlHash = window.location.hash;
   if (urlHash && (urlHash.startsWith('#v1.') || urlHash.startsWith('#e1.'))) {
     await loadHashIntoApp(urlHash);
+  } else if (tutorial.shouldAutoOpen()) {
+    window.setTimeout(() => tutorial.open(0), 260);
   }
 
   requestAnimationFrame(frame);

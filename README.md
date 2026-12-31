@@ -1,6 +1,6 @@
-# PM-06 Pocket Mix
+# PM-06 Pocket Mix // FREE SIGNAL
 
-**A zero-server, Teenage Engineering × Snap Circuits–inspired 6×4 modular synth toy and vertical 9:16 mixtape player that fits an entire track, visual world, hardware skin, and playable instrument rig into a single shareable URL.**
+**No platform. No server. No EULA. A pirate-signal, Teenage Engineering × Snap Circuits–inspired 6×4 modular synth deck and full-screen vertical broadcast feed where every song, demoscene visual world, hardware skin, and playable instrument rig compresses into a single shareable URL.**
 
 **Live app:** https://shangle.me/pocket-mix/
 
@@ -8,16 +8,17 @@
 
 ## What It Does
 
-Every **Pocket Mix cartridge** is self-contained inside the URL fragment (`#v1.` or `#e1.`)—no backend, no database, no accounts, and no audio/image asset downloads.
+Every **Pocket Mix cartridge** is completely self-contained inside the URL fragment (`#v1.` or `#e1.`)—no backend, no database, no accounts, and no asset downloads. Music, knowledge, and life should be free.
 
+- **Full-Screen Mobile-First Broadcast Feed**: Edge-to-edge vertical 9:16 visuals on phones with a clean floating icon-only rail (`DECK`, `QR`, `MIX`, `SND`, `HELP`) and a smooth GPU-accelerated transition directly into the playable PM-06 hardware deck.
+- **Demoscene WebGL1 + 2D Engine**: A single shared offscreen WebGL1 renderer powers 24 radically different visual worlds—3D raymarched cyber tunnels, torchlit stone corridors, megacity flythroughs, chrome liquid metaballs, Mode-7 highways, 1-bit Swiss Bayer-dithered paper posters, Voronoi stained glass, Julia fractals, sumi-e ink marbles, spinning vinyl grooves, daylight ocean caustics, and audio-reactive vector oscilloscopes.
 - **Real-time Web Audio Synthesizer (`ZzFXM+`)**: Four voice sub-buses with stereo panning, phone-audible saturated bass, kick-to-bass micro-sidechain ducking, low-pass pluck envelopes, stereo chorus, multi-kit percussion, and momentary **Punch-In FX** (`stutter`, `stop`, `sweep`, `drop`, `crush`, `dub`).
-- **Reactive WebGL1 + 2D Visual Stage**: A single shared offscreen WebGL1 renderer (with program caching, context-loss recovery, and graceful 2D fallback) layered with a 2D rig renderer for combo counters, floating timing callouts, and kick micro-shake.
 - **3 Physical Hardware Editions**:
   - `0` — **TE Stone** (warm light industrial chassis)
   - `1` — **Pocket GT Charcoal** (dark anodized shell with satin aluminum QR inlay)
   - `2` — **Playdate Signal Yellow** (bold yellow pocket edition)
-- **Tactile Zero-Asset Foley & Haptics**: Synthesized mechanical clicks, snap-lock thuds, toggle switches, dial ticks, battery pop, DIP switch clicks, and safe `navigator.vibrate` haptics.
-- **Mobile-First Layouts**: Tuned for portrait phone (`390×844`), zero-scroll 2-column landscape handheld (`844×390`), and desktop (`1280×800`).
+- **Tactile Zero-Asset Foley & Haptics**: Synthesized mechanical clicks, snap-lock thuds, toggle switches, dial ticks, and safe `navigator.vibrate` haptics.
+- **Interactive Field Boot Tutorial**: First-run 5-step guided tour (replayable anytime via `?`) that drives the live app across Feed, Play, Expand, Build, and Dead-Drop QR Share.
 
 ---
 
@@ -54,25 +55,26 @@ Browse the interleaved `ALL` feed, jump into a dedicated channel (`🔥 VIRAL`, 
 
 ---
 
-## 6×4 Locking Pegboard & Studio Mode
+## 6×4 Locking Pegboard, Zero-Rescale Build Mode & Expand
 
-The playable instrument sits directly on a **6×4 modular pegboard**. Open Studio Edit Mode to rearrange, customize, or build your own deck with drag-from-tray or 1-tap snap placement:
+The playable instrument sits directly on a **6×4 modular pegboard**:
 
+- **Zero-Rescale `BUILD` Workbench**: Toggle `PLAY / BUILD` to light up open **`+` pegs** directly on the board. A fixed-footprint Workbench Dock (`+ ADD PARTS` / `⚙ EDIT BLOCK`) slides cleanly over the monitor so the physical 6×4 chassis never shifts or rescales.
+- **Snap, Rotate & Resize**: Tap any `+` peg to target it, then tap or drag any part from the tray to snap it in. Select any placed module to rename, recolor, rewire its voice (`V1–V4`), or tap **`↻ ROT / SIZE`** to rotate rectangular faders/pads and cycle pad cap sizes physically.
+- **Full-Screen Chrome-Free Expand (`⤢`)**: Strip away all top/bottom bezels and monitor chrome so the 6×4 instrument grid takes up the entire screen.
 - **Junior Mode & Smart Harmony**: Bar-locked melody stepping and bass-root chord-aware harmony voices so every tap sounds musical right away.
-- **Snap-In Controls**: Tactile pads, drum pads, step controls, knurled rotary knobs, dual-pass phosphor OLED scope, and momentary Punch-In FX.
 - **Safe Editing**: Copy-on-write pattern isolation, `{p, s}` undo support, pattern deduplication, audible-playhead quantization, and bar-synced count-in.
 - **Golf Meter**: 10-LED payload meter tracking how compact your `#v1.` cartridge URL is against the 2,000-character target.
 
 ---
 
-## 3D Flip Rear Bay & Secret Toy Compartment
+## Rear Plate Dead-Drop Share & Service Hatch
 
-Flip the PM-06 over to inspect the hardware backplate:
+Flip the PM-06 over to reveal the hardware backplate (`PM-06 UNLICENSED SIGNAL DECK • MUSIC SHOULD BE FREE • SHANGLE.ME/LOVE`):
 
-- **Laser-Engraved QR Matrix**: Generated as a single-`<path>` 2-layer SVG etched into the sliding battery door—tap to open a full-screen high-contrast scan modal for sharing directly from phone to phone.
-- **Sliding Battery Door**: Pop out an AA battery for a **LOW BATT** pitch-drop effect, or drop in the **9V TURBO** cell for Nightcore overdrive.
-- **4 PCB DIP Cheat Switches**: Toggle `HYPER`, `SLOW`, `CRUSH`, and `MIRROR` directly on the board.
-- **FR-4 PCB Code Flip Editor**: Live-edit **GLSL**, **6×4 DECK**, **CART JSON**, or import **MIXTAPE** hash lists right on the circuit board, complete with `REV 6.4 • R1 10K • C4 100nF • SHANGLE.ME/LOVE` silkscreen.
+- **Laser-Engraved QR Matrix**: Single-`<path>` 2-layer SVG etched into the rear plate—tap to open a full-screen high-contrast scan modal for phone-to-phone sharing.
+- **Direct Signal Links**: Copy your `#v1.` signal URL, lock it with a passcode (`#e1.` AES-256-GCM), or paste incoming signal URLs directly into your feed.
+- **Optional Service Hatch**: Slide open the rear hatch for the live FR-4 PCB Code Flip editor (`GLSL`, `6×4 DECK`, `CART JSON`, `MIXTAPE`) plus experimental AA/9V power and DIP switch mods.
 
 ---
 
@@ -111,7 +113,7 @@ src/
 ├── deck/        # 6×4 pegboard controller, Smart Harmony / module defs, and OLED phosphor scope
 ├── styles/      # Teenage Engineering skeuomorphic hardware CSS across all 3 skins & mobile layouts
 ├── types/       # Shared Cartridge, DeckModule, FX, DIP, and GolfStats types
-├── ui/          # 3D-flip chassis shell / battery bay / PCB editor & vertical Mixtape viewer feed
+├── ui/          # 3D-flip chassis shell, full-screen broadcast feed & interactive Field Boot tutorial
 ├── visual/      # Shared offscreen WebGL1 shader runner & 2D SVG/physics rig renderer
 └── main.ts      # App bootstrap, URL fragment loading, and state orchestration
 ```

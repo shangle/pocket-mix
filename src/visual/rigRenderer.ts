@@ -224,6 +224,17 @@ function computeLayoutPos(
     const uy = rows > 1 ? row / (rows - 1) : 0.5;
     return { x: W * (x0 + ux * (x1 - x0)), y: H * (y0 + uy * (y1 - y0)), u };
   }
+  if (type === 'spiral') {
+    const [, cx, cy, r0, r1, turns, rotSpeed] = layout;
+    const r = r0 + u * (r1 - r0);
+    const a = u * Math.PI * 2 * (turns || 1.5) + t * (rotSpeed || 0);
+    return { x: W * (cx + Math.cos(a) * r), y: H * (cy + Math.sin(a) * r), u };
+  }
+  if (type === 'wave') {
+    const [, x0, x1, y, amp, freq] = layout;
+    const wy = y + Math.sin(u * Math.PI * 2 * (freq || 1.2) + t * 3.1) * (amp || 0.08);
+    return { x: W * (x0 + u * (x1 - x0)), y: H * wy, u };
+  }
   return { x: W * 0.5, y: H * 0.5, u };
 }
 
@@ -529,13 +540,21 @@ export function renderGenericRig2D(
     ctx.restore();
   }
 
-  // 6. Declarative Rig Layers
+  // 6. Declarative Rig Layers (supports pure raymarcher tracks with rigs: []!)
+  let wantOsc = false;
+  let wantHud = false;
   for (let li = 0; li < rigInst.layers.length; li++) {
     const layer = rigInst.layers[li];
     const def = layer.def;
+    if (layer.fxSet.has('osc')) wantOsc = true;
+    if (layer.fxSet.has('hud')) wantHud = true;
     const path = rigInst.paths[def.shape];
     const subPath = def.sub ? rigInst.paths[def.sub] : null;
-    if (!path) continue;
+    if (!path || (def.size !== undefined && def.size <= 0.02)) continue;
+
+    const isWire = layer.fxSet.has('wire');
+    const isSolid = layer.fxSet.has('solid');
+    const hasGhost = layer.fxSet.has('ghost');
 
     const baseCol: RGB = def.col === 'c1' ? actColors.c1 : def.col === 'c2' ? actColors.c2 : actColors.c3;
     const scaleNorm = Math.min(1.15, Math.max(0.55, Math.min(W, H) / 300));
@@ -565,41 +584,155 @@ export function renderGenericRig2D(
         ctx.restore();
       }
 
-      ctx.save();
-      ctx.translate(pos.x, pos.y - it.jump * scaleNorm - riseH * 0.5);
-      ctx.rotate(it.angle + it.spin - it.anticipation * 0.12);
+      const drawX = pos.x;
+      const drawY = pos.y - it.jump * scaleNorm - riseH * 0.5;
+      const rot = it.angle + it.spin - it.anticipation * 0.12;
+      const scX = sz * it.scale;
       const scY = def.phys && def.phys[0] === 'rise' ? sz * (1 + it.rise * 1.6) : sz * it.scale;
-      ctx.scale(sz * it.scale, scY);
+
+      // Optional trailing motion-echo silhouettes for high-speed demoscene feel
+      if (hasGhost && (it.glow > 0.08 || Math.abs(it.spinVel) > 0.6 || it.jump > 2)) {
+        for (let g = 2; g >= 1; g--) {
+          ctx.save();
+          ctx.translate(drawX - g * 4, drawY + g * 3);
+          ctx.rotate(rot - g * 0.18);
+          ctx.scale(scX * (1 + g * 0.05), scY * (1 + g * 0.05));
+          ctx.strokeStyle = rgb01ToCss(actColors.c3, (0.28 / g) * Math.max(0.35, it.glow));
+          ctx.lineWidth = 1.4 / Math.max(0.5, sz);
+          ctx.stroke(path);
+          ctx.restore();
+        }
+      }
+
+      ctx.save();
+      ctx.translate(drawX, drawY);
+      ctx.rotate(rot);
+      ctx.scale(scX, scY);
 
       if (subPath) {
         ctx.save();
         ctx.rotate(-it.angle * 0.55);
-        ctx.fillStyle = it.glow > 0.25 ? '#ffffff' : rgb01ToCss(baseCol, 0.85);
-        ctx.fill(subPath);
+        if (isWire) {
+          ctx.strokeStyle = it.glow > 0.25 ? '#ffffff' : rgb01ToCss(baseCol, 0.85);
+          ctx.lineWidth = 1.3 / Math.max(0.5, sz);
+          ctx.stroke(subPath);
+        } else {
+          ctx.fillStyle = it.glow > 0.25 ? '#ffffff' : rgb01ToCss(baseCol, 0.9);
+          ctx.fill(subPath);
+        }
         ctx.restore();
       }
 
-      ctx.fillStyle =
-        it.glow > 0.1
-          ? rgb01ToCss(
-              [
-                Math.min(1, baseCol[0] + it.glow * (0.35 + glowKnob * 0.3)),
-                Math.min(1, baseCol[1] + it.glow * (0.35 + glowKnob * 0.3)),
-                Math.min(1, baseCol[2] + it.glow * (0.35 + glowKnob * 0.3))
-              ],
-              0.94
-            )
-          : rgb01ToCss(baseCol, 0.54 + (opts.isIdle ? 0.16 : 0));
-      ctx.fill(path);
+      if (isWire) {
+        ctx.save();
+        ctx.strokeStyle =
+          it.glow > 0.12
+            ? rgb01ToCss(
+                [
+                  Math.min(1, baseCol[0] + it.glow * 0.55),
+                  Math.min(1, baseCol[1] + it.glow * 0.55),
+                  Math.min(1, baseCol[2] + it.glow * 0.55)
+                ],
+                0.96
+              )
+            : rgb01ToCss(baseCol, 0.68);
+        ctx.lineWidth = (1.5 + it.glow * 1.4) / Math.max(0.5, sz);
+        ctx.stroke(path);
+        ctx.restore();
+      } else if (isSolid) {
+        // High-contrast Swiss/Playdate poster graphic: crisp hard offset shadow + opaque matte fill
+        ctx.save();
+        ctx.translate(3 / Math.max(0.5, sz), 3.5 / Math.max(0.5, sz));
+        ctx.fillStyle = 'rgba(12,14,18,0.88)';
+        ctx.fill(path);
+        ctx.restore();
+        ctx.fillStyle = it.glow > 0.22 ? rgb01ToCss(actColors.c3, 1.0) : rgb01ToCss(baseCol, 1.0);
+        ctx.fill(path);
+        ctx.strokeStyle = '#111317';
+        ctx.lineWidth = 1.8 / Math.max(0.5, sz);
+        ctx.stroke(path);
+      } else {
+        ctx.fillStyle =
+          it.glow > 0.1
+            ? rgb01ToCss(
+                [
+                  Math.min(1, baseCol[0] + it.glow * (0.35 + glowKnob * 0.3)),
+                  Math.min(1, baseCol[1] + it.glow * (0.35 + glowKnob * 0.3)),
+                  Math.min(1, baseCol[2] + it.glow * (0.35 + glowKnob * 0.3))
+                ],
+                0.94
+              )
+            : rgb01ToCss(baseCol, 0.54 + (opts.isIdle ? 0.16 : 0));
+        ctx.fill(path);
 
-      ctx.strokeStyle =
-        it.glow > 0.1
-          ? `rgba(255,255,255,${Math.min(1, 0.55 + it.glow * 0.45)})`
-          : rgb01ToCss(actColors.c3, 0.38 + it.anticipation * 0.52);
-      ctx.lineWidth = (1.2 + it.glow * 1.2) / Math.max(0.5, sz);
-      ctx.stroke(path);
+        ctx.strokeStyle =
+          it.glow > 0.1
+            ? `rgba(255,255,255,${Math.min(1, 0.55 + it.glow * 0.45)})`
+            : rgb01ToCss(actColors.c3, 0.38 + it.anticipation * 0.52);
+        ctx.lineWidth = (1.2 + it.glow * 1.2) / Math.max(0.5, sz);
+        ctx.stroke(path);
+      }
       ctx.restore();
     }
+  }
+
+  // 6b. Audio-reactive Vector Oscilloscope beam ('osc' fx)
+  if (wantOsc && H >= 64) {
+    const midY = H * 0.5;
+    const amp = Math.min(H * 0.19, 14 + (rigInst.voiceEnergy[0] * 38 + rigInst.voiceEnergy[1] * 30 + rigInst.voiceEnergy[3] * 18) * (0.7 + glowKnob * 0.5));
+    const segs = 48;
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.beginPath();
+    for (let s = 0; s <= segs; s++) {
+      const u = s / segs;
+      const x = W * u;
+      const env = Math.sin(u * Math.PI);
+      const y =
+        midY +
+        (Math.sin(u * 16 + t * 14) * 0.55 +
+          Math.sin(u * 38 - t * 22) * (0.25 + rigInst.voiceEnergy[3] * 0.35) +
+          Math.cos(u * 7 + t * 5) * 0.2) *
+          amp *
+          env;
+      if (s === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.strokeStyle = rgb01ToCss(actColors.c2, 0.42);
+    ctx.lineWidth = 5;
+    ctx.stroke();
+    ctx.strokeStyle = rgb01ToCss(actColors.c3, 0.94);
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 6c. Minimal Pirate-Broadcast Frequency Lock Reticle ('hud' fx)
+  if (wantHud && W >= 140 && H >= 100) {
+    const pad = Math.min(W, H) * (0.14 - rigInst.voiceEnergy[1] * 0.025);
+    const arm = Math.min(24, Math.min(W, H) * 0.08);
+    ctx.save();
+    ctx.strokeStyle = rgb01ToCss(actColors.c3, 0.35 + rigInst.voiceEnergy[3] * 0.4);
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    // TL
+    ctx.moveTo(pad, pad + arm); ctx.lineTo(pad, pad); ctx.lineTo(pad + arm, pad);
+    // TR
+    ctx.moveTo(W - pad - arm, pad); ctx.lineTo(W - pad, pad); ctx.lineTo(W - pad, pad + arm);
+    // BL
+    ctx.moveTo(pad, H - pad - arm); ctx.lineTo(pad, H - pad); ctx.lineTo(pad + arm, H - pad);
+    // BR
+    ctx.moveTo(W - pad - arm, H - pad); ctx.lineTo(W - pad, H - pad); ctx.lineTo(W - pad, H - pad - arm);
+    // Subtle center lock cross
+    const cx = W * 0.5;
+    const cy = H * 0.5;
+    const cr = 10 + rigInst.voiceEnergy[0] * 14;
+    ctx.moveTo(cx - cr, cy); ctx.lineTo(cx - 4, cy);
+    ctx.moveTo(cx + 4, cy); ctx.lineTo(cx + cr, cy);
+    ctx.moveTo(cx, cy - cr); ctx.lineTo(cx, cy - 4);
+    ctx.moveTo(cx, cy + 4); ctx.lineTo(cx, cy + cr);
+    ctx.stroke();
+    ctx.restore();
   }
 
   // 7. Additive Shockwaves & Sparks

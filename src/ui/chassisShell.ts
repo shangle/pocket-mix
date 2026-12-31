@@ -15,6 +15,7 @@ export interface ChassisCallbacks {
   onShowToast: (msg: string) => void;
   onHotReloadShader: (glsl: string) => { ok: boolean; error?: string };
   onHotReloadCartridge: (cart: Cartridge) => void;
+  onOpenGuide: () => void;
 }
 
 type PcbTab = 'glsl' | 'deck' | 'json' | 'paste';
@@ -75,9 +76,12 @@ export class ChassisShell {
   private flipCard!: HTMLElement;
   private batteryDoor!: HTMLElement;
   private btnPlay!: HTMLButtonElement;
+  private btnExpandPlay!: HTMLButtonElement;
+  private btnExpand!: HTMLButtonElement;
   private btnRec!: HTMLButtonElement;
   private btnUndo!: HTMLButtonElement;
   private btnLock!: HTMLButtonElement;
+  private workbenchDock!: HTMLElement;
   private golfLedsEl!: HTMLElement;
   private golfTxtEl!: HTMLElement;
   private voiceBtns: HTMLButtonElement[] = [];
@@ -94,6 +98,7 @@ export class ChassisShell {
   private currentHash = '';
   private activeVoice = 0;
   public isFlipped = false;
+  public isExpanded = false;
   private doorOpen = false;
   private activePcbTab: PcbTab = 'glsl';
 
@@ -127,6 +132,11 @@ export class ChassisShell {
     const golfLedsHtml = Array.from({ length: 10 }, () => `<span class="golf-led"></span>`).join('');
 
     this.root.innerHTML = `
+      <div class="expand-exit-pill" data-role="expand-exit">
+        <button type="button" class="exp-mini-btn" data-role="expand-play" title="Play / Stop">▶</button>
+        <button type="button" class="exp-mini-btn exp-mini-close" data-role="expand-close" title="Exit full-screen grid">⤡ EXIT</button>
+      </div>
+
       <div class="play-stage-col">
         <div class="play-stage-bezel">
           <span class="torx torx-tl"></span><span class="torx torx-tr"></span>
@@ -135,8 +145,10 @@ export class ChassisShell {
             <canvas class="stage-canvas single-layer" data-role="stage-canvas"></canvas>
             <div class="progress-track"><div class="progress-fill" data-role="stage-prog"></div></div>
           </div>
+          <!-- Fixed-footprint BUILD Workbench Dock slides over the monitor so the 6x4 chassis NEVER rescales! -->
+          <div class="workbench-dock" data-role="workbench-dock"></div>
         </div>
-        <div class="play-stage-tag" data-role="stage-tag">PM-06 MONITOR • LIVE OUTPUT</div>
+        <div class="play-stage-tag" data-role="stage-tag">PM-06 MONITOR • FREE SIGNAL</div>
       </div>
 
       <div class="chassis-scene">
@@ -148,16 +160,22 @@ export class ChassisShell {
 
             <div class="chassis-top">
               <div class="bezel-left">
-                <button type="button" class="hw-btn-back" data-role="exit">← MIX</button>
+                <button type="button" class="hw-btn-back" data-role="exit" title="Back to Signal Feed">← FEED</button>
                 <div class="model-stamp">
                   <span class="model-code">PM-06</span>
-                  <span class="model-name">POCKET MIX</span>
+                  <span class="model-name">FREE SIGNAL</span>
                 </div>
               </div>
               <div class="voice-cluster">${voiceButtonsHtml}</div>
-              <div class="golf-meter" title="Cartridge URL Memory Meter (Target <= 2,000 ch)">
-                <div class="golf-leds" data-role="golf-leds">${golfLedsHtml}</div>
-                <div class="golf-txt" data-role="golf-txt">0 / 2,000</div>
+              <div class="bezel-right">
+                <div class="golf-meter" title="Cartridge URL Memory Meter (Target <= 2,000 ch)">
+                  <div class="golf-leds" data-role="golf-leds">${golfLedsHtml}</div>
+                  <div class="golf-txt" data-role="golf-txt">0 / 2,000</div>
+                </div>
+                <button type="button" class="hw-icon-btn" data-role="expand" title="Expand 6×4 grid full-screen" aria-label="Expand instrument full-screen">
+                  <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+                </button>
+                <button type="button" class="hw-icon-btn" data-role="guide" title="Open Field Boot Guide" aria-label="Open tutorial guide">?</button>
               </div>
             </div>
 
@@ -172,29 +190,29 @@ export class ChassisShell {
               </div>
               <div class="speaker-grille" aria-hidden="true"></div>
               <div class="mode-right">
-                <button type="button" class="lock-switch" data-role="lock" title="Switch between Play and Studio Edit">
+                <button type="button" class="lock-switch" data-role="lock" title="Switch between Play and Build">
                   <span class="lock-opt lock-play">PLAY</span>
-                  <span class="lock-opt lock-edit">EDIT</span>
+                  <span class="lock-opt lock-edit">BUILD</span>
                 </button>
-                <button type="button" class="tr-btn tr-flip" data-role="flip" title="Flip over for QR Battery Door & Secret PCB">↻ FLIP</button>
+                <button type="button" class="tr-btn tr-flip" data-role="flip" title="Flip to Rear QR Plate & Share">↻ SHARE</button>
               </div>
             </div>
           </div>
 
-          <!-- ================= BACK FACE: BATTERY DOOR + SECRET PCB ================= -->
+          <!-- ================= BACK FACE: QR PLATE + SERVICE HATCH ================= -->
           <div class="chassis-face chassis-back">
             <span class="torx torx-tl"></span><span class="torx torx-tr"></span>
             <span class="torx torx-bl"></span><span class="torx torx-br"></span>
 
             <div class="back-header">
-              <span class="back-title">REAR BAY • SHARE</span>
+              <span class="back-title">REAR PLATE • DEAD-DROP SHARE</span>
               <div class="back-hdr-actions">
                 <div class="skin-dots" title="Shell Finish Edition">
                   <button type="button" class="skin-dot" data-skin-pick="0" style="background:#e5e2d9" title="TE Stone"></button>
                   <button type="button" class="skin-dot" data-skin-pick="1" style="background:#26292e" title="Pocket GT Charcoal"></button>
                   <button type="button" class="skin-dot" data-skin-pick="2" style="background:#f7c918" title="Signal Yellow"></button>
                 </div>
-                <button type="button" class="hw-btn-back" data-role="door-btn">OPEN BAY</button>
+                <button type="button" class="hw-btn-back" data-role="door-btn">OPEN HATCH</button>
                 <button type="button" class="hw-btn-back" data-role="flip-back">↻ FRONT</button>
               </div>
             </div>
@@ -203,12 +221,11 @@ export class ChassisShell {
               <div class="bay-rail bay-rail-top" aria-hidden="true"></div>
               <div class="bay-rail bay-rail-bot" aria-hidden="true"></div>
 
-              <!-- SECRET TOY COMPARTMENT: AA BATTERIES + DIP CHEAT SWITCHES + EMERALD PCB -->
+              <!-- SERVICE BAY: PCB EDITOR + MODDED POWER/DIP TOYS (tucked behind closed hatch!) -->
               <div class="pcb-cavity">
                 ${PCB_ARTWORK_SVG}
 
                 <div class="secret-hw-strip">
-                  <!-- Removable AA Battery Cells + 9V Turbo Swap -->
                   <div class="batt-bay">
                     <button type="button" class="aa-cell" data-role="aa-pop" title="Pop battery out for LOW-BATT pitch drop!">
                       <span class="aa-nub"></span>
@@ -219,8 +236,7 @@ export class ChassisShell {
                     </button>
                   </div>
 
-                  <!-- 4 Miniature Red/White PCB DIP Cheat Switches -->
-                  <div class="dip-bank" aria-label="Secret DIP Switches">
+                  <div class="dip-bank" aria-label="Service DIP Switches">
                     <button type="button" class="dip-sw" data-dip="hyper"><span class="dip-slot"><i class="dip-nub"></i></span><b>HYPR</b></button>
                     <button type="button" class="dip-sw" data-dip="slow"><span class="dip-slot"><i class="dip-nub"></i></span><b>SLOW</b></button>
                     <button type="button" class="dip-sw" data-dip="crush"><span class="dip-slot"><i class="dip-nub"></i></span><b>8BIT</b></button>
@@ -248,41 +264,41 @@ export class ChassisShell {
                 </div>
               </div>
 
-              <!-- SLIDING BATTERY-DOOR WITH LASER-ENGRAVED QR CODE -->
+              <!-- SLIDING COVER WITH LASER-ENGRAVED QR CODE -->
               <div class="battery-door" data-role="battery-door">
-                <div class="door-grip" data-role="door-grip" title="Click or drag to slide battery cover open">
+                <div class="door-grip" data-role="door-grip" title="Click or drag to open service hatch">
                   <span class="grip-ridges">
                     <span class="grip-rib"></span><span class="grip-rib"></span><span class="grip-rib"></span>
                     <span class="grip-rib"></span><span class="grip-rib"></span><span class="grip-rib"></span>
                   </span>
-                  <span class="grip-arrow">▸ OPEN</span>
+                  <span class="grip-arrow">▸ HATCH</span>
                 </div>
                 <div class="door-content">
-                  <button type="button" class="qr-engraved-well" data-role="qr-box" title="Tap to enlarge QR for instant scanning">
-                    <div class="qr-caption">LASER MATRIX</div>
+                  <button type="button" class="qr-engraved-well" data-role="qr-box" title="Tap to enlarge QR for instant phone-to-phone scanning">
+                    <div class="qr-caption">LASER MATRIX • TAP TO SCAN</div>
                   </button>
                   <div class="spec-col">
                     <div class="spec-heading" data-role="spec-heading">Pocket Mix</div>
                     <div class="spec-bars" data-role="spec-bars"></div>
                     <div class="spec-legend" data-role="spec-legend"></div>
                     <div class="spec-btns">
-                      <button type="button" class="spec-btn spec-btn-primary" data-role="copy-v1">COPY SHARE URL</button>
+                      <button type="button" class="spec-btn spec-btn-primary" data-role="copy-v1">COPY SIGNAL URL</button>
                       <div class="encrypt-row">
-                        <input type="password" class="encrypt-input" data-role="enc-pass" placeholder="Secret code..." />
+                        <input type="password" class="encrypt-input" data-role="enc-pass" placeholder="Passcode lock..." />
                         <button type="button" class="spec-btn" data-role="copy-e1">LOCK</button>
                       </div>
-                      <button type="button" class="spec-btn" data-role="open-pcb-paste">PASTE MIXTAPE →</button>
+                      <button type="button" class="spec-btn" data-role="open-pcb-paste">PASTE SIGNAL →</button>
                     </div>
-                    <div class="batt-polarity" aria-hidden="true"><span>⊕ [ 1.5V AA ] ⊖</span><span>⊖ [ 1.5V AA ] ⊕</span></div>
+                    <div class="batt-polarity" aria-hidden="true"><span>NO PLATFORM • NO EULA</span><span>ZERO-SERVER CART</span></div>
                   </div>
                 </div>
               </div>
             </div>
 
             <div class="rear-engraving" aria-label="Hardware specification engraving">
-              <span>PM-06 SYNTH • 3V ⎓ 2×AA</span>
-              <span class="engraved-mark">DESIGNED AT SHANGLE.ME/LOVE</span>
-              <span>NO-SERVER CART</span>
+              <span>PM-06 UNLICENSED SIGNAL DECK</span>
+              <span class="engraved-mark">MUSIC SHOULD BE FREE • SHANGLE.ME/LOVE</span>
+              <span>ZERO-SERVER CART</span>
             </div>
           </div>
         </div>
@@ -302,9 +318,12 @@ export class ChassisShell {
     this.stageCanvas = this.root.querySelector('[data-role="stage-canvas"]')!;
     this.stageProgFill = this.root.querySelector('[data-role="stage-prog"]')!;
     this.stageTag = this.root.querySelector('[data-role="stage-tag"]')!;
+    this.workbenchDock = this.root.querySelector('[data-role="workbench-dock"]')!;
     this.flipCard = this.root.querySelector('[data-role="flip-card"]')!;
     this.batteryDoor = this.root.querySelector('[data-role="battery-door"]')!;
     this.btnPlay = this.root.querySelector('[data-role="play"]')!;
+    this.btnExpandPlay = this.root.querySelector('[data-role="expand-play"]')!;
+    this.btnExpand = this.root.querySelector('[data-role="expand"]')!;
     this.btnRec = this.root.querySelector('[data-role="rec"]')!;
     this.btnUndo = this.root.querySelector('[data-role="undo"]')!;
     this.btnLock = this.root.querySelector('[data-role="lock"]')!;
@@ -329,6 +348,7 @@ export class ChassisShell {
       onBpmChanged: (bpm) => this.updateStageTag(bpm),
       onShowToast: (m) => this.callbacks.onShowToast(m)
     });
+    this.deck.mountDock(this.workbenchDock);
   }
 
   private updateStageTag(bpm?: number): void {
@@ -347,10 +367,9 @@ export class ChassisShell {
   public loadCartridge(cart: Cartridge): void {
     this.cart = cart;
     this.applySkin(cart.skin ?? 0);
-    // Always reset Studio Edit lock when opening a cartridge so Play Mode feels fresh
-    this.deck.setStudioMode(false);
-    this.root.classList.remove('is-edit-mode');
-    this.btnLock.classList.remove('is-edit');
+    // Always reset Build lock & Expand mode when opening a cartridge
+    this.setExpanded(false);
+    this.setBuildMode(false, true);
 
     // Reset battery/DIP toys for clean cartridge feel
     this.aa1Popped = false;
@@ -421,7 +440,29 @@ export class ChassisShell {
     `;
   }
 
+  public setBuildMode(nextEdit: boolean, silent = false): void {
+    if (nextEdit && this.isExpanded) this.setExpanded(false);
+    this.deck.setStudioMode(nextEdit);
+    this.root.classList.toggle('is-edit-mode', nextEdit);
+    this.btnLock.classList.toggle('is-edit', nextEdit);
+    if (!silent) {
+      this.engine.foley.playToggleClack(nextEdit);
+      this.callbacks.onShowToast(nextEdit ? 'BUILD MODE — Tap + Peg or Part' : 'LIVE PLAY READY');
+    }
+  }
+
+  public setExpanded(on: boolean): void {
+    if (this.isExpanded === on) return;
+    if (on && this.isFlipped) this.setFlipped(false);
+    if (on && this.deck.studioMode) this.setBuildMode(false, true);
+    this.isExpanded = on;
+    this.root.classList.toggle('is-expanded', on);
+    this.btnExpand.classList.toggle('is-on', on);
+    this.engine.foley.playKeyClick(false);
+  }
+
   public setFlipped(flipped: boolean, openDoor = false): void {
+    if (flipped && this.isExpanded) this.setExpanded(false);
     this.isFlipped = flipped;
     this.deck.isChassisFlipped = flipped;
     if (flipped) {
@@ -445,18 +486,20 @@ export class ChassisShell {
     this.batteryDoor.classList.toggle('is-open', open);
     this.engine.foley.playBatterySlide(open);
     const btn = this.root.querySelector('[data-role="door-btn"]')!;
-    btn.textContent = open ? 'CLOSE BAY' : 'OPEN BAY';
-    btn.setAttribute('aria-label', open ? 'Close rear bay cover' : 'Open rear bay cover');
+    btn.textContent = open ? 'CLOSE HATCH' : 'OPEN HATCH';
+    btn.setAttribute('aria-label', open ? 'Close service hatch' : 'Open service hatch');
     const gripArrow = this.root.querySelector('.grip-arrow');
     if (gripArrow) {
-      const isPortraitPhone = window.innerWidth <= 580;
-      gripArrow.textContent = isPortraitPhone ? (open ? '▾ CLOSE' : '▴ OPEN') : open ? '◂ CLOSE' : '▸ OPEN';
+      const isPortraitPhone = window.innerWidth <= 680;
+      gripArrow.textContent = isPortraitPhone ? (open ? '▾ CLOSE' : '▴ HATCH') : open ? '◂ CLOSE' : '▸ HATCH';
     }
   }
 
   public syncTransportState(): void {
     this.btnPlay.classList.toggle('is-on', this.engine.isPlaying);
     this.btnPlay.textContent = this.engine.isPlaying ? '■ STOP' : '▶ PLAY';
+    this.btnExpandPlay.classList.toggle('is-on', this.engine.isPlaying);
+    this.btnExpandPlay.textContent = this.engine.isPlaying ? '■' : '▶';
     this.btnRec.classList.toggle('is-countin', this.engine.recState === 'count-in');
     this.btnRec.classList.toggle('is-rec', this.engine.recState === 'recording');
     this.btnUndo.disabled = !this.engine.canUndo();
@@ -565,12 +608,25 @@ export class ChassisShell {
     });
 
     this.btnLock.addEventListener('click', () => {
-      const nextEdit = !this.deck.studioMode;
-      this.deck.setStudioMode(nextEdit);
-      this.root.classList.toggle('is-edit-mode', nextEdit);
-      this.btnLock.classList.toggle('is-edit', nextEdit);
-      this.engine.foley.playToggleClack(nextEdit);
-      this.callbacks.onShowToast(nextEdit ? 'EDIT MODE — Snap & Rewire!' : 'LIVE PLAY READY');
+      this.setBuildMode(!this.deck.studioMode);
+    });
+
+    this.btnExpand.addEventListener('click', () => {
+      this.setExpanded(!this.isExpanded);
+    });
+    this.root.querySelector('[data-role="expand-close"]')!.addEventListener('click', () => {
+      this.setExpanded(false);
+    });
+    this.btnExpandPlay.addEventListener('click', async () => {
+      this.engine.unlock().catch(() => {});
+      this.engine.foley.playKeyClick(true);
+      if (this.engine.isPlaying) this.engine.pause();
+      else await this.engine.play();
+      this.syncTransportState();
+    });
+    this.root.querySelector('[data-role="guide"]')!.addEventListener('click', () => {
+      this.engine.foley.playKeyClick(false);
+      this.callbacks.onOpenGuide();
     });
 
     this.voiceBtns.forEach((btn, v) => {
