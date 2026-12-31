@@ -1,0 +1,158 @@
+export type LayoutTuple =
+  | ['arc', number, number, number, number, number, number]
+  | ['row', number, number, number]
+  | ['ring', number, number, number, number, number]
+  | ['stairs', number, number, number, number]
+  | ['grid', number, number, number, number, number];
+
+export type PhysicsTuple =
+  | ['pendulum', number, number, number]
+  | ['bounce', number, number, number]
+  | ['spin', number, number, number, number?]
+  | ['rise', number, number]
+  | ['pulse', number, number];
+
+export interface RigLayerDef {
+  v: number;
+  n: number;
+  shape: string;
+  sub?: string;
+  col: 'c1' | 'c2' | 'c3';
+  size?: number;
+  taper?: number;
+  layout: LayoutTuple;
+  phys?: PhysicsTuple;
+  fx?: string[];
+}
+
+export type ModuleKind = 'pad' | 'strip' | 'knob' | 'fader' | 'toggle' | 'oled';
+
+export type CapColorToken = 'o' | 'c' | 'd' | 'g' | 'b' | 'y';
+
+export type PerfFxId = 'stutter' | 'stop' | 'sweep' | 'drop' | 'crush' | 'dub';
+
+export type PowerMode = 'normal' | 'dying' | 'turbo9v';
+
+export interface DipState {
+  hyper: boolean;
+  slow: boolean;
+  crush: boolean;
+  mirror: boolean;
+}
+
+export interface DeckModule {
+  /** Runtime-only identifier, stripped before encoding into #v1. / #e1. URLs */
+  id?: string;
+  /** Module type */
+  k: ModuleKind;
+  /** Grid column (0..5) */
+  x: number;
+  /** Grid row (0..3) */
+  y: number;
+  /** Width in grid cells */
+  w: number;
+  /** Height in grid cells */
+  h: number;
+  /** Bound voice index (0..3) */
+  v?: number;
+  /**
+   * Mode:
+   * - pad: 'note' | 'chord' | 'step' | 'harm' | 'perf_stutter' | 'perf_stop' | 'perf_sweep' | 'perf_drop' | 'perf_crush' | 'perf_dub'
+   * - strip: 'scale'
+   * - toggle: 'mute' | 'groove' | 'flip' | 'fx'
+   * - knob/fader: 'bpm' | 'decay' | 'pitch' | 'tone' | 'k0' | 'k1' | 'k2' | 'k3'
+   * - oled: 'scope' | 'stage' | 'meter'
+   */
+  m?: string;
+  /** MIDI note, chord array, scale note list, or optional custom melody list */
+  n?: number | number[];
+  /** Short silkscreen label */
+  l?: string;
+  /** Cap color token */
+  c?: CapColorToken;
+  /** Initial normalized value (0..1) or toggle state (0 | 1) */
+  val?: number;
+}
+
+export interface Cartridge {
+  /** Title */
+  t: string;
+  /** Beats per minute */
+  bpm: number;
+  /** Steps per beat */
+  spb: number;
+  /** 4 ZzFXM+ instrument parameter arrays */
+  i: number[][];
+  /** Tracker patterns: p[patternIdx][voiceIdx][stepIdx]; >0 MIDI, 0 rest, -1 sustain/tie */
+  p: number[][][];
+  /** Sequence of pattern indices */
+  s: number[];
+  /** Color act keyframes: [progress, c1Hex, c2Hex, c3Hex] */
+  acts: [number, string, string, string][];
+  /** SVG path dictionary */
+  shapes: Record<string, string>;
+  /** Declarative 2D visual rig layers */
+  rigs: RigLayerDef[];
+  /** GLSL fragment shader body */
+  g: string;
+  /** Optional 1-byte theme ID: 0 = TE Stone Light, 1 = Pocket GT Charcoal, 2 = Signal Yellow */
+  skin?: number;
+  /** Optional 6x4 pegboard modular deck definition */
+  deck?: DeckModule[];
+}
+
+export interface NoteEvent {
+  time: number;
+  voice: number;
+  note: number;
+  step: number;
+  durationSteps: number;
+}
+
+export interface ExtractedSong {
+  notes: NoteEvent[];
+  duration: number;
+  stepSec: number;
+  totalSteps: number;
+}
+
+export interface GolfStats {
+  totalChars: number;
+  audioCh: number;
+  rigCh: number;
+  glslCh: number;
+  deckCh: number;
+  overPocketCap: boolean;
+}
+
+export class WrongPassphraseError extends Error {
+  constructor(message = 'Incorrect passphrase or corrupted #e1. cartridge') {
+    super(message);
+    this.name = 'WrongPassphraseError';
+  }
+}
+
+export const GRID_COLS = 6;
+export const GRID_ROWS = 4;
+export const POCKET_CAP_CHARS = 2000;
+export const MAX_QR_BYTES = 2953;
+
+export const VOICE_COLORS = ['#ff5000', '#2f80ed', '#00a878', '#e5a400'] as const;
+export const VOICE_NAMES = ['LEAD', 'BASS', 'HARM', 'DRUM'] as const;
+export const CAP_COLOR_MAP: Record<CapColorToken, { name: string; hex: string }> = {
+  o: { name: 'Orange', hex: '#ff5000' },
+  c: { name: 'Cream', hex: '#f4f2ec' },
+  d: { name: 'Charcoal', hex: '#2a2d30' },
+  g: { name: 'Mint', hex: '#14b885' },
+  b: { name: 'Cobalt', hex: '#2563eb' },
+  y: { name: 'Mustard', hex: '#f2b705' }
+};
+
+export const PERF_FX_MAP: Record<string, PerfFxId> = {
+  perf_stutter: 'stutter',
+  perf_stop: 'stop',
+  perf_sweep: 'sweep',
+  perf_drop: 'drop',
+  perf_crush: 'crush',
+  perf_dub: 'dub'
+};

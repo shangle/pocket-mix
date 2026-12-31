@@ -1,0 +1,2058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Pocket URL Mixtape — Generic Primitive Engine</title>
+  <style>
+    /* =========================================================================
+       GITHUB PRIMER LIGHT MODE — PURE VIEWER MIXTAPE UX
+       ========================================================================= */
+    :root {
+      --bg-page: #f6f8fa;
+      --surface: #ffffff;
+      --subtle: #f6f8fa;
+      --border: #d0d7de;
+      --border-strong: #afb8c1;
+      --text: #24292f;
+      --muted: #57606a;
+      --accent: #0969da;
+      --accent-hover: #0860ca;
+      --accent-bg: #ddf4ff;
+      --green: #1f883d;
+      --green-bg: #dafbe1;
+      --purple: #8250df;
+      --amber: #9a6700;
+      --red: #cf222e;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text);
+      font-family: var(--sans);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .mono { font-family: var(--mono); }
+
+    /* =========================================================================
+       VERTICAL SNAP-SCROLL MIXTAPE CONTAINER
+       ========================================================================= */
+    .mixtape-scroller {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .mixtape-scroller::-webkit-scrollbar { display: none; }
+
+    .slide {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 16px;
+    }
+
+    /* Phone + Bottom Pill Wrapper */
+    .phone-column {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-height: 100%;
+    }
+
+    /* 9:16 Pure Viewer Stage */
+    .stage-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      height: min(82vh, 780px);
+      max-width: 88vw;
+      border-radius: 22px;
+      border: 1px solid var(--border);
+      background: #080c16;
+      box-shadow:
+        0 24px 60px -18px rgba(31, 35, 40, 0.22),
+        0 8px 20px -6px rgba(31, 35, 40, 0.10);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .stage-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .gl-layer { z-index: 1; }
+    .fx-layer { z-index: 2; pointer-events: none; }
+
+    /* Initial Frosted-Glass Play Overlay (fades out once unlocked) */
+    .play-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: radial-gradient(circle at center, rgba(8, 12, 22, 0.10) 0%, rgba(8, 12, 22, 0.36) 100%);
+      transition: opacity 0.38s ease, visibility 0.38s ease;
+    }
+    .play-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .play-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .stage-frame:hover .play-circle { transform: scale(1.06); background: rgba(255, 255, 255, 0.96); }
+    .stage-frame:active .play-circle { transform: scale(0.96); }
+
+    .play-triangle {
+      width: 26px;
+      height: 26px;
+      margin-left: 4px;
+      fill: #1f2328;
+    }
+
+    .play-label {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: rgba(255, 255, 255, 0.94);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Tap Pause/Play Flash */
+    .tap-flash {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.84);
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 12;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .tap-flash.show { opacity: 1; transform: translate(-50%, -50%) scale(1.0); }
+    .tap-flash svg { width: 24px; height: 24px; fill: #ffffff; }
+
+    /* Hover-Only Top-Right Mute Button */
+    .mute-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.44);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.2s ease, background 0.18s ease, transform 0.14s ease;
+      z-index: 15;
+    }
+    .stage-frame:hover .mute-btn, .mute-btn:focus-visible { opacity: 0.8; }
+    .mute-btn:hover { opacity: 1 !important; background: rgba(15, 23, 42, 0.72); transform: scale(1.05); }
+    .mute-btn svg {
+      width: 16px; height: 16px;
+      fill: none; stroke: #ffffff; stroke-width: 2;
+      stroke-linecap: round; stroke-linejoin: round;
+    }
+
+    /* Ultra-Thin 3px Bottom Loop Progress Bar */
+    .progress-track {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.16);
+      z-index: 14;
+      pointer-events: none;
+    }
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(160, 224, 255, 0.9), rgba(255, 228, 140, 0.98));
+      will-change: width;
+    }
+
+    /* =========================================================================
+       MINIMAL BOTTOM PILL (OUTSIDE THE 9:16 STAGE)
+       ========================================================================= */
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(31, 35, 40, 0.06);
+      font-size: 12px;
+      color: var(--text);
+      max-width: 92vw;
+    }
+    .meta-title {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 190px;
+    }
+    .meta-dot { color: var(--border-strong); }
+    .meta-chars {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
+    }
+    .meta-chars.over { color: var(--amber); }
+
+    .inspect-btn {
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-bg);
+      border: 1px solid rgba(9, 105, 218, 0.22);
+      border-radius: 999px;
+      padding: 3px 9px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+    .inspect-btn:hover { background: var(--accent); color: #ffffff; }
+
+    /* =========================================================================
+       FLOATING RIGHT-EDGE NAVIGATION RAIL (▲ / DOTS / ▼)
+       ========================================================================= */
+    .nav-rail {
+      position: fixed;
+      right: max(14px, calc(50% - min(44vw, 240px) - 56px));
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    @media (max-width: 560px) {
+      .nav-rail { right: 8px; gap: 8px; }
+    }
+
+    .nav-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(31, 35, 40, 0.08);
+      transition: border-color 0.14s ease, color 0.14s ease, transform 0.12s ease;
+    }
+    .nav-arrow:hover { border-color: var(--accent); color: var(--accent); transform: scale(1.06); }
+    .nav-arrow:disabled { opacity: 0.35; cursor: default; transform: none; }
+
+    .nav-dots {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 4px;
+    }
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, background 0.16s ease;
+    }
+    .nav-dot.active {
+      background: var(--accent);
+      transform: scale(1.38);
+    }
+
+    /* =========================================================================
+       CLEAN LIGHT-MODE "INSPECT URL" SLIDE-OVER DRAWER
+       ========================================================================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(31, 35, 40, 0.38);
+      z-index: 40;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.24s ease, visibility 0.24s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; visibility: visible; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(420px, 94vw);
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      box-shadow: -12px 0 36px rgba(31, 35, 40, 0.14);
+      z-index: 45;
+      transform: translateX(100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      user-select: text;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-hdr {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .drawer-hdr h2 { font-size: 14px; font-weight: 700; }
+    .drawer-close {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+    .drawer-close:hover { background: #eaeef2; }
+
+    .drawer-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 12px;
+    }
+
+    .stat-card {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cap-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+    }
+    .cap-seg { height: 100%; transition: width 0.25s ease; }
+
+    .url-box {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 120px;
+      overflow-y: auto;
+      word-break: break-all;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .paste-area {
+      width: 100%;
+      min-height: 92px;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      resize: vertical;
+    }
+    .paste-area:focus { outline: none; border-color: var(--accent); background: #ffffff; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--subtle);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn:hover { background: #eaeef2; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-green { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .btn-green:hover { background: #1a7f37; }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #24292f;
+      color: #ffffff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- Vertical Snap-Scrolling Mixtape Feed -->
+  <div id="scroller" class="mixtape-scroller" aria-label="Pocket URL Mixtape Feed"></div>
+
+  <!-- Minimal Floating Navigation Rail -->
+  <aside class="nav-rail" aria-label="Track Navigation">
+    <button id="btnPrev" class="nav-arrow" type="button" title="Previous Track (Up Arrow)">&#9650;</button>
+    <div id="navDots" class="nav-dots"></div>
+    <button id="btnNext" class="nav-arrow" type="button" title="Next Track (Down Arrow)">&#9660;</button>
+  </aside>
+
+  <!-- Inspect URL Slide-Over Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="drawer" class="drawer" aria-label="Inspect URL Cartridge">
+    <div class="drawer-hdr">
+      <h2 id="drawerTitle">Inspect #v1. Cartridge</h2>
+      <button id="btnCloseDrawer" class="drawer-close" type="button">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <div class="stat-card">
+        <div class="stat-row">
+          <span style="font-weight:700;">Total #v1. URL Weight</span>
+          <span id="statTotal" class="mono" style="font-weight:800; color:var(--green);">0 / 2,000 chars</span>
+        </div>
+        <div class="cap-bar">
+          <div id="segAudio" class="cap-seg" style="background:var(--green); width:0%"></div>
+          <div id="segRig" class="cap-seg" style="background:var(--accent); width:0%"></div>
+          <div id="segGlsl" class="cap-seg" style="background:var(--purple); width:0%"></div>
+        </div>
+        <div class="stat-row" style="font-size:11px; color:var(--muted);">
+          <span><strong style="color:var(--green);">&#9632;</strong> ZzFXM+ Audio: <strong id="statAudio" class="mono">0</strong> ch</span>
+          <span><strong style="color:var(--accent);">&#9632;</strong> Visual Rig: <strong id="statRig" class="mono">0</strong> ch</span>
+          <span><strong style="color:var(--purple);">&#9632;</strong> GLSL: <strong id="statGlsl" class="mono">0</strong> ch</span>
+        </div>
+      </div>
+
+      <div>
+        <div style="font-weight:700; margin-bottom:6px;">Real Encoded #v1. URL Cartridge</div>
+        <div id="drawerUrlBox" class="url-box">#v1...</div>
+        <div class="btn-row" style="margin-top:8px;">
+          <button id="btnCopyHash" class="btn btn-primary" type="button">Copy #v1. URL</button>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border); padding-top:12px;">
+        <div style="font-weight:700; margin-bottom:4px;">Load Custom #v1. Cartridge / Mixtape</div>
+        <p style="font-size:11px; color:var(--muted); margin-bottom:8px;">
+          Paste one or more <span class="mono">#v1.</span> URLs (separated by spaces or newlines) to append them directly into the vertical scroller.
+        </p>
+        <textarea id="pasteMixtape" class="paste-area" placeholder="Paste #v1.d.... links here"></textarea>
+        <div class="btn-row" style="margin-top:8px;">
+          <button id="btnLoadMixtape" class="btn btn-green" type="button">Load Into Mixtape</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. REAL COMPRESSION & DECOMPRESSION (#v1.d. deflate-raw + Base64URL)
+            Zero hardcoded song logic — every cartridge round-trips through this.
+         ======================================================================= */
+      function toBase64Url(bytes) {
+        let bin = '';
+        for (let i = 0; i < bytes.length; i += 0x8000) {
+          bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+        }
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      }
+
+      function fromBase64Url(str) {
+        let s = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (s.length % 4) s += '=';
+        const bin = atob(s);
+        const out = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+        return out;
+      }
+
+      async function deflateBytes(raw) {
+        if (typeof CompressionStream !== 'undefined') {
+          try {
+            const cs = new CompressionStream('deflate-raw');
+            const w = cs.writable.getWriter();
+            w.write(raw);
+            w.close();
+            return { compressed: true, bytes: new Uint8Array(await new Response(cs.readable).arrayBuffer()) };
+          } catch (e) {}
+        }
+        return { compressed: false, bytes: raw };
+      }
+
+      async function encodeCartridge(obj) {
+        const raw = new TextEncoder().encode(JSON.stringify(obj));
+        const res = await deflateBytes(raw);
+        return (res.compressed ? '#v1.d.' : '#v1.r.') + toBase64Url(res.bytes);
+      }
+
+      async function decodeCartridge(hashStr) {
+        const clean = (hashStr || '').trim();
+        const idx = clean.indexOf('#v1.');
+        if (idx === -1) throw new Error('Missing #v1. prefix');
+        const frag = clean.slice(idx);
+        if (frag.startsWith('#v1.d.') && typeof DecompressionStream !== 'undefined') {
+          const bytes = fromBase64Url(frag.slice(6));
+          const ds = new DecompressionStream('deflate-raw');
+          const w = ds.writable.getWriter();
+          w.write(bytes);
+          w.close();
+          const raw = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+          return JSON.parse(new TextDecoder().decode(raw));
+        }
+        if (frag.startsWith('#v1.r.')) {
+          const raw = fromBase64Url(frag.slice(6));
+          return JSON.parse(new TextDecoder().decode(raw));
+        }
+        throw new Error('Unsupported #v1. format');
+      }
+
+      async function measureSectionChars(obj) {
+        const raw = new TextEncoder().encode(JSON.stringify(obj));
+        const res = await deflateBytes(raw);
+        return Math.ceil((res.bytes.length * 4) / 3);
+      }
+
+      /* =======================================================================
+         2. GENERIC ZzFXM+ AUDIO ENGINE & TIMED NOTE EVENT EXTRACTOR
+         ======================================================================= */
+      function midiToFreq(m) {
+        return 440.0 * Math.pow(2.0, (m - 69) / 12.0);
+      }
+
+      function zzfxSynth(sampleRate, p) {
+        // p = [vol, freq, att, sus, rel, shape, curve, slide, noise, mod, delay, susVol, dec]
+        const vol = p[0] ?? 0.8;
+        let freq = (p[1] ?? 220) * (Math.PI * 2) / sampleRate;
+        const att = Math.max(4, (p[2] ?? 0.005) * sampleRate);
+        const sus = (p[3] ?? 0.06) * sampleRate;
+        const rel = Math.max(8, (p[4] ?? 0.14) * sampleRate);
+        const shape = p[5] ?? 0; // 0=sin, 1=tri, 2=saw, 3=noise/sq, 4=bellFM
+        const curve = p[6] ?? 1.0;
+        let slide = (p[7] ?? 0) * 500 * (Math.PI * 2) / (sampleRate * sampleRate);
+        const noise = p[8] ?? 0;
+        const mod = (p[9] ?? 0) * (Math.PI * 2) / sampleRate;
+        const delay = (p[10] ?? 0) * sampleRate;
+        const susVol = p[11] ?? 0.7;
+        const dec = (p[12] ?? 0.03) * sampleRate;
+
+        const len = Math.floor(att + dec + sus + rel + delay);
+        const out = new Float32Array(len);
+        const PI2 = Math.PI * 2;
+        let t = 0, tm = 0;
+
+        for (let i = 0; i < len; i++) {
+          let env = 0;
+          if (i < att) env = i / att;
+          else if (i < att + dec) env = 1 - ((i - att) / Math.max(1, dec)) * (1 - susVol);
+          else if (i < att + dec + sus) env = susVol;
+          else if (i < len - delay) env = ((len - i - delay) / rel) * susVol;
+
+          let s = 0;
+          if (shape === 0) s = Math.sin(t);
+          else if (shape === 1) s = 1 - 4 * Math.abs(Math.round(t / PI2) - t / PI2);
+          else if (shape === 2) s = 1 - (2 * t / PI2 % 2 + 2) % 2;
+          else if (shape === 3) s = Math.sin(t) >= 0 ? 1 : -1;
+          else {
+            // Metallic FM bell harmonic shimmer
+            const fm = Math.sin(t * 2.756) * 0.45 * Math.exp(-i / (sampleRate * 0.09));
+            s = Math.sin(t + fm) + 0.32 * Math.sin(t * 2.0) * Math.exp(-i / (sampleRate * 0.18));
+          }
+
+          if (noise > 0) {
+            const nVal = ((Math.sin(i * 12.9898) * 43758.5453) % 1) * 2 - 1;
+            s = s * (1 - noise) + nVal * noise;
+          }
+
+          s = Math.sign(s) * Math.pow(Math.abs(s), curve) * vol * 0.32 * env;
+          if (delay > 0 && i >= delay) s = s * 0.65 + out[Math.floor(i - delay)] * 0.35;
+          out[i] = Number.isFinite(s) ? s : 0;
+
+          const f = (freq += slide) * (mod ? Math.cos(mod * tm++) : 1);
+          t += f;
+        }
+        return out;
+      }
+
+      function extractNotesFromCartridge(cart) {
+        const bpm = cart.bpm || 120;
+        const spb = cart.spb || 4; // steps per beat
+        const stepSec = 60.0 / (bpm * spb);
+        const notes = [];
+        let curStep = 0;
+
+        for (let si = 0; si < cart.s.length; si++) {
+          const pat = cart.p[cart.s[si]];
+          if (!pat) continue;
+          let patLen = 0;
+          for (let v = 0; v < pat.length; v++) {
+            const ch = pat[v];
+            if (ch.length > patLen) patLen = ch.length;
+            for (let st = 0; st < ch.length; st++) {
+              const midi = ch[st];
+              if (midi > 0) {
+                notes.push({
+                  time: (curStep + st) * stepSec,
+                  voice: v,
+                  note: midi,
+                  step: curStep + st
+                });
+              }
+            }
+          }
+          curStep += patLen;
+        }
+        const duration = Math.max(1.0, curStep * stepSec);
+        return { notes, duration, stepSec, totalSteps: curStep };
+      }
+
+      function synthesizeCartridgeAudio(cart, extracted, sampleRate) {
+        const totalSamples = Math.max(1, Math.round(extracted.duration * sampleRate));
+        const left = new Float32Array(totalSamples);
+        const right = new Float32Array(totalSamples);
+        const cache = {};
+
+        for (let i = 0; i < extracted.notes.length; i++) {
+          const ev = extracted.notes[i];
+          const inst = cart.i[ev.voice];
+          if (!inst) continue;
+
+          const key = ev.voice + '_' + ev.note;
+          if (!cache[key]) {
+            const p = inst.slice();
+            // Scale frequency from MIDI note unless instrument is fixed percussion (p[1] < 0)
+            p[1] = p[1] < 0 ? Math.abs(p[1]) : midiToFreq(ev.note);
+            cache[key] = zzfxSynth(sampleRate, p);
+          }
+          const buf = cache[key];
+          const start = Math.floor(ev.time * sampleRate);
+          // Subtle stereo spread by voice & pitch
+          const pan = ev.voice === 0 ? ((ev.note % 12) / 11 - 0.5) * 0.55
+                    : ev.voice === 2 ? (((ev.note + 5) % 12) / 11 - 0.5) * 0.7
+                    : 0;
+          const pL = Math.cos((pan + 1) * 0.25 * Math.PI);
+          const pR = Math.sin((pan + 1) * 0.25 * Math.PI);
+
+          for (let k = 0; k < buf.length; k++) {
+            const idx = (start + k) % totalSamples;
+            left[idx] += buf[k] * pL;
+            right[idx] += buf[k] * pR;
+          }
+        }
+
+        // Seamless circular room shimmer echo
+        const dL = Math.floor(0.071 * sampleRate);
+        const dR = Math.floor(0.107 * sampleRate);
+        const outL = new Float32Array(totalSamples);
+        const outR = new Float32Array(totalSamples);
+        for (let i = 0; i < totalSamples; i++) {
+          outL[i] = left[i] + right[(i - dL + totalSamples) % totalSamples] * 0.22;
+          outR[i] = right[i] + left[(i - dR + totalSamples) % totalSamples] * 0.22;
+        }
+
+        // Peak normalize cleanly to 0.85
+        let peak = 0.0001;
+        for (let i = 0; i < totalSamples; i++) {
+          const a = Math.abs(outL[i]), b = Math.abs(outR[i]);
+          if (a > peak) peak = a;
+          if (b > peak) peak = b;
+        }
+        const scale = 0.85 / peak;
+        for (let i = 0; i < totalSamples; i++) {
+          outL[i] *= scale;
+          outR[i] *= scale;
+        }
+        return { left: outL, right: outR, sampleRate, totalSamples };
+      }
+
+      /* =======================================================================
+         3. GENERIC WEBGL1 BACKDROP SHADER RUNNER (INLINE TWGL-STYLE HELPER)
+         ======================================================================= */
+      const QUAD_VS = `
+        attribute vec2 position;
+        varying vec2 vUv;
+        void main() {
+          vUv = position * 0.5 + 0.5;
+          gl_Position = vec4(position, 0.0, 1.0);
+        }
+      `;
+
+      function createWebGLRunner(canvas, fragBody) {
+        const gl = canvas.getContext('webgl', { antialias: true, alpha: false });
+        if (!gl) return null;
+
+        const fullFS = `
+          precision mediump float;
+          varying vec2 vUv;
+          uniform vec2  u_res;
+          uniform float u_time;
+          uniform float u_beat;
+          uniform float u_prog;
+          uniform float u_act;
+          uniform float u_energy;
+          uniform float u_v0;
+          uniform float u_v1;
+          uniform float u_v2;
+          uniform float u_v3;
+          uniform vec3  u_c1;
+          uniform vec3  u_c2;
+          uniform vec3  u_c3;
+          ${fragBody}
+        `;
+
+        function compile(type, src) {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+            console.warn('WebGL Shader Compile Error:', gl.getShaderInfoLog(s));
+            gl.deleteShader(s);
+            return null;
+          }
+          return s;
+        }
+
+        const vs = compile(gl.VERTEX_SHADER, QUAD_VS);
+        const fs = compile(gl.FRAGMENT_SHADER, fullFS);
+        if (!vs || !fs) return null;
+
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs);
+        gl.attachShader(prog, fs);
+        gl.linkProgram(prog);
+        if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+          console.warn('WebGL Program Link Error:', gl.getProgramInfoLog(prog));
+          return null;
+        }
+
+        const posBuf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, -1,1, 1,-1, 1,1]), gl.STATIC_DRAW);
+
+        const posLoc = gl.getAttribLocation(prog, 'position');
+        const locs = {};
+        ['u_res','u_time','u_beat','u_prog','u_act','u_energy','u_v0','u_v1','u_v2','u_v3','u_c1','u_c2','u_c3']
+          .forEach(k => { locs[k] = gl.getUniformLocation(prog, k); });
+
+        return {
+          render(w, h, u) {
+            gl.viewport(0, 0, w, h);
+            gl.useProgram(prog);
+            gl.bindBuffer(gl.ARRAY_BUFFER, posBuf);
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            if (locs.u_res)    gl.uniform2f(locs.u_res, w, h);
+            if (locs.u_time)   gl.uniform1f(locs.u_time, u.time);
+            if (locs.u_beat)   gl.uniform1f(locs.u_beat, u.beat);
+            if (locs.u_prog)   gl.uniform1f(locs.u_prog, u.prog);
+            if (locs.u_act)    gl.uniform1f(locs.u_act, u.act);
+            if (locs.u_energy) gl.uniform1f(locs.u_energy, u.energy);
+            if (locs.u_v0)     gl.uniform1f(locs.u_v0, u.v0);
+            if (locs.u_v1)     gl.uniform1f(locs.u_v1, u.v1);
+            if (locs.u_v2)     gl.uniform1f(locs.u_v2, u.v2);
+            if (locs.u_v3)     gl.uniform1f(locs.u_v3, u.v3);
+            if (locs.u_c1)     gl.uniform3fv(locs.u_c1, u.c1);
+            if (locs.u_c2)     gl.uniform3fv(locs.u_c2, u.c2);
+            if (locs.u_c3)     gl.uniform3fv(locs.u_c3, u.c3);
+
+            gl.drawArrays(gl.TRIANGLES, 0, 6);
+          }
+        };
+      }
+
+      /* =======================================================================
+         4. GENERIC DECLARATIVE 2D VISUAL RIG INTERPRETER
+            Zero song-specific code — interprets shapes, layouts, physics & FX!
+         ======================================================================= */
+      function hexToRgb01(hex) {
+        const n = parseInt(hex.replace('#', ''), 16);
+        return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+      }
+
+      function lerpColorHex(hexA, hexB, t) {
+        const a = hexToRgb01(hexA), b = hexToRgb01(hexB);
+        return [
+          a[0] + (b[0] - a[0]) * t,
+          a[1] + (b[1] - a[1]) * t,
+          a[2] + (b[2] - a[2]) * t
+        ];
+      }
+
+      function rgb01ToCss(c, alpha) {
+        return `rgba(${Math.round(c[0]*255)},${Math.round(c[1]*255)},${Math.round(c[2]*255)},${alpha})`;
+      }
+
+      function createRigInstance(cart, extracted) {
+        // Pre-compile SVG Path2D shapes from cartridge dictionary
+        const paths = {};
+        for (const k in cart.shapes) {
+          paths[k] = new Path2D(cart.shapes[k]);
+        }
+
+        // Build pitch-to-element index maps automatically for each voice
+        const voicePitchMaps = [{}, {}, {}, {}];
+        for (let v = 0; v < 4; v++) {
+          const uniq = Array.from(new Set(extracted.notes.filter(n => n.voice === v).map(n => n.note))).sort((a, b) => a - b);
+          voicePitchMaps[v] = uniq;
+        }
+
+        // Instantiate generic rig layers from cartridge.rigs
+        const layers = cart.rigs.map(def => {
+          const n = def.n || 1;
+          const items = [];
+          for (let i = 0; i < n; i++) {
+            items.push({
+              angle: 0, vel: 0,
+              jump: 0, scale: 1,
+              spin: 0, spinVel: 0,
+              rise: 0, glow: 0,
+              anticipation: 0
+            });
+          }
+          return {
+            def,
+            items,
+            lastIdx: -1,
+            fxSet: new Set(def.fx || [])
+          };
+        });
+
+        return {
+          paths,
+          voicePitchMaps,
+          layers,
+          shockwaves: [],
+          sparks: [],
+          ribbons: [],
+          voiceEnergy: [0, 0, 0, 0],
+          zoomPulse: 0,
+          lastTime: -0.01
+        };
+      }
+
+      function mapNoteToElement(rigInst, voice, midi, n) {
+        const list = rigInst.voicePitchMaps[voice];
+        if (!list || !list.length || n <= 1) return 0;
+        const pos = list.indexOf(midi);
+        if (pos === -1) return midi % n;
+        if (list.length === 1) return Math.floor(n / 2);
+        return Math.min(n - 1, Math.round((pos / (list.length - 1)) * (n - 1)));
+      }
+
+      function computeLayoutPos(layout, i, n, W, H, t) {
+        const type = layout[0];
+        const u = n > 1 ? i / (n - 1) : 0.5;
+        if (type === 'arc') {
+          const [, cx, cy, rx, ry, a0, a1] = layout;
+          const a = a0 + u * (a1 - a0);
+          return { x: W * (cx + Math.cos(a) * rx), y: H * (cy + Math.sin(a) * ry), u };
+        }
+        if (type === 'row') {
+          const [, x0, x1, y] = layout;
+          return { x: W * (x0 + u * (x1 - x0)), y: H * y, u };
+        }
+        if (type === 'ring') {
+          const [, cx, cy, rx, ry, rotSpeed] = layout;
+          const a = (i / n) * Math.PI * 2 + t * (rotSpeed || 0);
+          return { x: W * (cx + Math.cos(a) * rx), y: H * (cy + Math.sin(a) * ry), u };
+        }
+        if (type === 'stairs') {
+          const [, x0, x1, y0, y1] = layout;
+          return { x: W * (x0 + u * (x1 - x0)), y: H * (y0 + u * (y1 - y0)), u };
+        }
+        if (type === 'grid') {
+          const [, cols, x0, x1, y0, y1] = layout;
+          const rows = Math.max(1, Math.ceil(n / cols));
+          const col = i % cols;
+          const row = Math.floor(i / cols);
+          const ux = cols > 1 ? col / (cols - 1) : 0.5;
+          const uy = rows > 1 ? row / (rows - 1) : 0.5;
+          return { x: W * (x0 + ux * (x1 - x0)), y: H * (y0 + uy * (y1 - y0)), u };
+        }
+        return { x: W * 0.5, y: H * 0.5, u };
+      }
+
+      function getInterpolatedActColors(cart, t, duration) {
+        const acts = cart.acts || [[0, '#0969da', '#ff5a36', '#ffffff']];
+        const prog = (t % duration) / duration;
+        let idx = 0;
+        for (let i = 0; i < acts.length; i++) {
+          if (prog >= acts[i][0]) idx = i;
+        }
+        const cur = acts[idx];
+        const next = acts[(idx + 1) % acts.length];
+        const startP = cur[0];
+        const endP = idx + 1 < acts.length ? next[0] : 1.0;
+        const localT = Math.max(0, Math.min(1, (prog - startP) / Math.max(0.001, endP - startP)));
+        // Smooth crossfade during the final 18% of each act
+        const blend = localT > 0.82 ? (localT - 0.82) / 0.18 : 0;
+        return {
+          actIndex: idx,
+          c1: lerpColorHex(cur[1], next[1], blend),
+          c2: lerpColorHex(cur[2], next[2], blend),
+          c3: lerpColorHex(cur[3], next[3], blend)
+        };
+      }
+
+      function triggerRigNote(rigInst, ev, W, H, t, actColors) {
+        rigInst.voiceEnergy[ev.voice] = 1.0;
+        const accentCss = rgb01ToCss(ev.voice === 0 ? actColors.c2 : actColors.c3, 1);
+
+        for (let li = 0; li < rigInst.layers.length; li++) {
+          const layer = rigInst.layers[li];
+          const def = layer.def;
+          if (def.v !== ev.voice) continue;
+
+          const idx = mapNoteToElement(rigInst, ev.voice, ev.note, layer.items.length);
+          const item = layer.items[idx];
+          const pos = computeLayoutPos(def.layout, idx, layer.items.length, W, H, t);
+          item.glow = 1.0;
+
+          // Apply generic physics impulse
+          const ph = def.phys || ['pulse', 0.35, 3.0];
+          if (ph[0] === 'pendulum') {
+            const dir = (layer.lastIdx >= 0 && layer.lastIdx !== idx) ? Math.sign(idx - layer.lastIdx) : (idx % 2 ? -1 : 1);
+            item.vel += dir * (ph[3] || 6.5);
+          } else if (ph[0] === 'bounce') {
+            item.jump = ph[1] || 22;
+            item.scale = 1 + (ph[2] || 0.35);
+          } else if (ph[0] === 'spin') {
+            item.spinVel += (ph[1] || 12) * (idx % 2 ? -1 : 1);
+            item.scale = 1.28;
+          } else if (ph[0] === 'rise') {
+            item.rise = 1.0;
+          } else if (ph[0] === 'pulse') {
+            item.scale = 1 + (ph[1] || 0.45);
+          }
+
+          // Apply generic FX primitives
+          if (layer.fxSet.has('ring')) {
+            rigInst.shockwaves.push({ x: pos.x, y: pos.y, r: 8, maxR: 68, alpha: 0.9, color: accentCss });
+          }
+          if (layer.fxSet.has('sparks')) {
+            for (let k = 0; k < 8; k++) {
+              const a = Math.random() * Math.PI * 2;
+              const spd = 45 + Math.random() * 125;
+              rigInst.sparks.push({
+                x: pos.x, y: pos.y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 20,
+                life: 0, maxLife: 0.45 + Math.random() * 0.35, size: 1.8 + Math.random() * 2.2, color: accentCss
+              });
+            }
+          }
+          if (layer.fxSet.has('burst')) {
+            for (let k = 0; k < 14; k++) {
+              rigInst.sparks.push({
+                x: Math.random() * W, y: Math.random() * H * 0.78,
+                vx: (Math.random() - 0.5) * 60, vy: 20 + Math.random() * 55,
+                life: 0, maxLife: 0.55 + Math.random() * 0.4, size: 2.0 + Math.random() * 2.6, color: accentCss
+              });
+            }
+          }
+          if (layer.fxSet.has('zoom')) {
+            rigInst.zoomPulse = 0.06;
+          }
+          if (layer.fxSet.has('ribbon') && layer.lastIdx >= 0 && layer.lastIdx !== idx) {
+            rigInst.ribbons.push({ li, from: layer.lastIdx, to: idx, alpha: 1.0, color: accentCss });
+          }
+          layer.lastIdx = idx;
+        }
+      }
+
+      function renderGenericRig2D(ctx, W, H, t, dt, rigInst, extracted, actColors, isIdle) {
+        ctx.clearRect(0, 0, W, H);
+        const safeDt = Math.min(0.05, Math.max(0.001, dt));
+
+        // 1. Trigger newly crossed ZzFXM+ notes
+        if (!isIdle && extracted.notes.length) {
+          const wrapped = t < rigInst.lastTime - 1.0;
+          for (let i = 0; i < extracted.notes.length; i++) {
+            const ev = extracted.notes[i];
+            const hit = wrapped ? (ev.time > rigInst.lastTime || ev.time <= t) : (ev.time > rigInst.lastTime && ev.time <= t);
+            if (hit) triggerRigNote(rigInst, ev, W, H, t, actColors);
+          }
+          rigInst.lastTime = t;
+        }
+
+        // 2. 350ms Lookahead Comets for any layer with "comet" FX
+        const LOOKAHEAD = 0.35;
+        const comets = [];
+        for (let li = 0; li < rigInst.layers.length; li++) {
+          const layer = rigInst.layers[li];
+          for (let i = 0; i < layer.items.length; i++) layer.items[i].anticipation = 0;
+          if (!isIdle && layer.fxSet.has('comet')) {
+            for (let i = 0; i < extracted.notes.length; i++) {
+              const ev = extracted.notes[i];
+              if (ev.voice !== layer.def.v) continue;
+              let ahead = ev.time - t;
+              if (ahead < 0) ahead += extracted.duration;
+              if (ahead > 0.001 && ahead <= LOOKAHEAD) {
+                const prog = 1 - (ahead / LOOKAHEAD);
+                const idx = mapNoteToElement(rigInst, ev.voice, ev.note, layer.items.length);
+                if (prog > layer.items[idx].anticipation) layer.items[idx].anticipation = prog;
+                comets.push({ li, idx, prog });
+              }
+            }
+          }
+        }
+
+        // 3. Step generic physics & decays
+        for (let v = 0; v < 4; v++) rigInst.voiceEnergy[v] = Math.max(0, rigInst.voiceEnergy[v] - safeDt * 2.4);
+        rigInst.zoomPulse = Math.max(0, rigInst.zoomPulse - safeDt * 0.28);
+
+        for (let li = 0; li < rigInst.layers.length; li++) {
+          const layer = rigInst.layers[li];
+          const ph = layer.def.phys || ['pulse', 0.35, 3.0];
+          for (let i = 0; i < layer.items.length; i++) {
+            const it = layer.items[i];
+            it.glow = Math.max(0, it.glow - safeDt * 1.9);
+            if (ph[0] === 'pendulum') {
+              const acc = -(ph[1] || 42) * it.angle - (ph[2] || 5.2) * it.vel;
+              it.vel += acc * safeDt;
+              it.angle += it.vel * safeDt;
+            } else if (ph[0] === 'bounce') {
+              it.jump *= Math.exp(-safeDt * (ph[3] || 7.5));
+              it.scale += (1 - it.scale) * Math.min(1, safeDt * 10);
+            } else if (ph[0] === 'spin') {
+              it.spin += (it.spinVel + (ph[3] || 0.35)) * safeDt;
+              it.spinVel *= Math.exp(-safeDt * (ph[2] || 4.2));
+              it.scale += (1 - it.scale) * Math.min(1, safeDt * 9);
+            } else if (ph[0] === 'rise') {
+              it.rise = Math.max(0, it.rise - safeDt * (ph[2] || 1.6));
+            } else {
+              it.scale += (1 - it.scale) * Math.min(1, safeDt * (ph[2] || 6.0));
+            }
+          }
+        }
+
+        // Apply subtle stage zoom pulse
+        ctx.save();
+        if (rigInst.zoomPulse > 0.001) {
+          const z = 1 + rigInst.zoomPulse;
+          ctx.translate(W * 0.5, H * 0.5);
+          ctx.scale(z, z);
+          ctx.translate(-W * 0.5, -H * 0.5);
+        }
+
+        // 4. Draw Melodic Light Ribbons
+        for (let i = rigInst.ribbons.length - 1; i >= 0; i--) {
+          const r = rigInst.ribbons[i];
+          r.alpha -= safeDt * 2.1;
+          if (r.alpha <= 0) { rigInst.ribbons.splice(i, 1); continue; }
+          const lay = rigInst.layers[r.li];
+          const p1 = computeLayoutPos(lay.def.layout, r.from, lay.items.length, W, H, t);
+          const p2 = computeLayoutPos(lay.def.layout, r.to, lay.items.length, W, H, t);
+          ctx.save();
+          ctx.strokeStyle = r.color;
+          ctx.globalAlpha = r.alpha * 0.72;
+          ctx.lineWidth = 1.6 + r.alpha * 2.0;
+          ctx.beginPath();
+          ctx.moveTo(p1.x, p1.y);
+          ctx.quadraticCurveTo((p1.x + p2.x) * 0.5, Math.min(p1.y, p2.y) - 36, p2.x, p2.y);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 5. Draw Lookahead Comets
+        for (let i = 0; i < comets.length; i++) {
+          const cm = comets[i];
+          const lay = rigInst.layers[cm.li];
+          const p = computeLayoutPos(lay.def.layout, cm.idx, lay.items.length, W, H, t);
+          const eased = cm.prog * cm.prog;
+          const cy = (p.y - 72) + 72 * eased;
+          ctx.save();
+          ctx.strokeStyle = rgb01ToCss(actColors.c3, 0.35 + cm.prog * 0.65);
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.moveTo(p.x, cy - 20);
+          ctx.lineTo(p.x, cy);
+          ctx.stroke();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(p.x, cy, 2.5 + cm.prog * 1.8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // 6. Draw Generic Declarative Rig Layers
+        for (let li = 0; li < rigInst.layers.length; li++) {
+          const layer = rigInst.layers[li];
+          const def = layer.def;
+          const path = rigInst.paths[def.shape];
+          const subPath = def.sub ? rigInst.paths[def.sub] : null;
+          if (!path) continue;
+
+          const baseCol = def.col === 'c1' ? actColors.c1 : (def.col === 'c2' ? actColors.c2 : actColors.c3);
+
+          for (let i = 0; i < layer.items.length; i++) {
+            const it = layer.items[i];
+            const pos = computeLayoutPos(def.layout, i, layer.items.length, W, H, t);
+            const sz = (def.size || 1.0) * (def.taper ? (1.18 - pos.u * 0.36) : 1.0);
+            const riseH = (def.phys && def.phys[0] === 'rise') ? it.rise * (def.phys[1] || 75) : 0;
+
+            // Optional "beam" vertical light shaft on strike
+            if (layer.fxSet.has('beam') && (it.glow > 0.04 || it.rise > 0.04)) {
+              const e = Math.max(it.glow, it.rise);
+              const bg = ctx.createLinearGradient(pos.x, pos.y + 30, pos.x, pos.y - 110 - riseH);
+              bg.addColorStop(0, rgb01ToCss(baseCol, e * 0.55));
+              bg.addColorStop(1, rgb01ToCss(baseCol, 0));
+              ctx.fillStyle = bg;
+              ctx.fillRect(pos.x - 10 * sz, pos.y - 110 - riseH, 20 * sz, 140 + riseH);
+            }
+
+            // Anticipation halo
+            if (it.anticipation > 0.03) {
+              ctx.save();
+              ctx.strokeStyle = rgb01ToCss(actColors.c3, it.anticipation * 0.78);
+              ctx.lineWidth = 1.5 + it.anticipation * 1.4;
+              ctx.beginPath();
+              ctx.arc(pos.x, pos.y, (18 + (1 - it.anticipation) * 18) * sz, 0, Math.PI * 2);
+              ctx.stroke();
+              ctx.restore();
+            }
+
+            ctx.save();
+            ctx.translate(pos.x, pos.y - it.jump - riseH * 0.5);
+            ctx.rotate(it.angle + it.spin - it.anticipation * 0.12);
+            const scY = (def.phys && def.phys[0] === 'rise') ? sz * (1 + it.rise * 1.6) : sz * it.scale;
+            ctx.scale(sz * it.scale, scY);
+
+            // Optional sub-shape (e.g., pendulum clapper)
+            if (subPath) {
+              ctx.save();
+              ctx.rotate(-it.angle * 0.55);
+              ctx.fillStyle = it.glow > 0.25 ? '#ffffff' : rgb01ToCss(baseCol, 0.85);
+              ctx.fill(subPath);
+              ctx.restore();
+            }
+
+            // Main SVG shape
+            ctx.fillStyle = it.glow > 0.1
+              ? rgb01ToCss([
+                  Math.min(1, baseCol[0] + it.glow * 0.45),
+                  Math.min(1, baseCol[1] + it.glow * 0.45),
+                  Math.min(1, baseCol[2] + it.glow * 0.45)
+                ], 0.92)
+              : rgb01ToCss(baseCol, 0.48 + (isIdle ? 0.15 : 0));
+            ctx.fill(path);
+
+            ctx.strokeStyle = it.glow > 0.1
+              ? `rgba(255,255,255,${0.55 + it.glow * 0.45})`
+              : rgb01ToCss(actColors.c3, 0.35 + it.anticipation * 0.55);
+            ctx.lineWidth = (1.2 + it.glow * 1.2) / Math.max(0.5, sz);
+            ctx.stroke(path);
+            ctx.restore();
+          }
+        }
+
+        // 7. Draw Shockwaves & Sparks (Additive)
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        for (let i = rigInst.shockwaves.length - 1; i >= 0; i--) {
+          const s = rigInst.shockwaves[i];
+          s.r += (s.maxR - s.r) * safeDt * 7.5;
+          s.alpha -= safeDt * 2.1;
+          if (s.alpha <= 0.01) { rigInst.shockwaves.splice(i, 1); continue; }
+          ctx.strokeStyle = s.color;
+          ctx.globalAlpha = s.alpha;
+          ctx.lineWidth = 2.0;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        for (let i = rigInst.sparks.length - 1; i >= 0; i--) {
+          const sp = rigInst.sparks[i];
+          sp.life += safeDt;
+          if (sp.life >= sp.maxLife) { rigInst.sparks.splice(i, 1); continue; }
+          sp.x += sp.vx * safeDt;
+          sp.y += sp.vy * safeDt;
+          sp.vy += 110 * safeDt;
+          const a = 1 - sp.life / sp.maxLife;
+          ctx.fillStyle = sp.color;
+          ctx.globalAlpha = a;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, sp.size * a, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+        ctx.restore();
+      }
+
+      /* =======================================================================
+         5. FOUR 100% DATA-DRIVEN CARTRIDGES (AUDIO + CUSTOM GLSL + SVG RIGS)
+         ======================================================================= */
+      const PRELOADED_CARTRIDGES = [
+        /* ---------------------------------------------------------------------
+           CARTRIDGE 1: CAROL OF THE BELLS (E Minor, 150 BPM, 3/4 feel, ~28.8s)
+           --------------------------------------------------------------------- */
+        {
+          t: 'Carol of the Bells',
+          bpm: 150, spb: 2, // 6 eighth-notes per 3/4 bar (1.2s/bar x 24 bars = 28.8s)
+          i: [
+            [0.95, 220, 0.003, 0.05, 0.45, 4, 1.0, 0, 0, 0, 0.04, 0.7, 0.04],   // 0: Carillon Bell
+            [0.90, 110, 0.015, 0.25, 0.40, 1, 1.1, 0, 0, 0, 0,    0.8, 0.06],   // 1: Cathedral Organ Bass
+            [0.55, 440, 0.004, 0.06, 0.35, 0, 1.0, 0, 0, 0, 0.05, 0.6, 0.03],   // 2: Crystal Chimes
+            [0.42,-4200,0.001, 0.01, 0.08, 3, 1.0, 0, 0.85, 0, 0, 0.4, 0.02]    // 3: Sleigh Bells
+          ],
+          p: [
+            // P0: Solo Ostinato
+            [[71,0,70,71,67,0], [0,0,0,0,0,0], [0,0,0,0,0,0], [0,0,0,0,60,0]],
+            // P1: Bass E enters
+            [[71,0,70,71,67,0], [40,0,0,0,0,0], [79,0,0,76,0,0], [60,0,60,0,60,0]],
+            // P2: Bass D
+            [[71,0,70,71,67,0], [38,0,0,0,0,0], [78,0,0,74,0,0], [60,0,60,0,60,0]],
+            // P3: Bass C
+            [[71,0,70,71,67,0], [36,0,0,0,0,0], [76,0,0,72,0,0], [60,0,60,0,60,0]],
+            // P4: Bass B
+            [[71,0,70,71,67,69],[35,0,0,0,0,0], [75,0,78,75,71,0],[60,0,60,60,60,0]],
+            // P5: High Climax E5
+            [[76,0,76,76,74,72],[40,0,0,43,0,0],[83,79,83,88,83,79],[60,60,60,60,60,60]],
+            // P6: High Climax B4
+            [[71,0,71,71,69,67],[38,0,0,42,0,0],[81,78,86,84,81,78],[60,60,60,60,60,60]],
+            // P7: High Climax A4
+            [[69,0,69,69,71,69],[36,0,0,40,0,0],[83,0,86,84,83,81],[60,60,60,60,60,60]],
+            // P8: Sweeping Finale
+            [[64,66,67,69,71,76],[40,0,0,0,0,0],[76,79,83,88,83,88],[60,0,60,0,60,0]]
+          ],
+          s: [0,0,0,0, 1,2,3,4, 1,2,3,4, 5,6,7,4, 5,6,7,4, 8,1,4,8],
+          acts: [
+            [0.00, '#0a1936', '#7ce8ff', '#eef8ff'],
+            [0.25, '#2b1014', '#ffb84d', '#fff1c9'],
+            [0.50, '#08202c', '#18e0b8', '#c8f8ff'],
+            [0.75, '#240822', '#ff4d6d', '#ffe27a']
+          ],
+          shapes: {
+            bell: 'M-5,-12 Q-9,2 -14,12 Q0,16 14,12 Q9,2 5,-12 Z',
+            clap: 'M-2,6 L2,6 L3,16 A3,3 0 1,1 -3,16 Z',
+            pipe: 'M-9,-14 L9,-14 L9,14 L-9,14 Z',
+            prism: 'M0,-12 L7,0 L0,12 L-7,0 Z'
+          },
+          rigs: [
+            { v: 0, n: 11, shape: 'bell', sub: 'clap', col: 'c2', size: 1.0, taper: 1,
+              layout: ['arc', 0.5, 0.52, 0.42, 0.14, 3.35, 6.08],
+              phys: ['pendulum', 44, 5.2, 6.8], fx: ['comet','ribbon','ring','sparks'] },
+            { v: 1, n: 6, shape: 'pipe', col: 'c2', size: 1.1,
+              layout: ['row', 0.15, 0.85, 0.90],
+              phys: ['rise', 75, 1.5], fx: ['beam','zoom'] },
+            { v: 2, n: 8, shape: 'prism', col: 'c3', size: 0.9,
+              layout: ['arc', 0.5, 0.24, 0.36, 0.08, 3.3, 6.12],
+              phys: ['spin', 10, 3.5, 0.3], fx: ['beam','sparks'] },
+            { v: 3, n: 1, shape: 'prism', col: 'c3', size: 0.01,
+              layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+          ],
+          g: `
+            float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+            void main(){
+              vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);
+              vec3 col=mix(u_c1*0.4,u_c1*1.15,smoothstep(-0.9,0.9,p.y));
+              float w=sin(p.x*4.2+u_time*1.3)*0.18+cos(p.x*7.0-u_time)*0.07;
+              col+=u_c2*exp(-abs(p.y-0.2-w)*4.5)*(0.45+0.55*u_v0);
+              float a=atan(p.y,p.x), r=length(p);
+              col+=u_c3*pow(abs(cos(a*6.0+u_time*0.4)),6.0)*exp(-r*2.2)*(0.25+0.6*u_v1);
+              vec2 sUv=p*7.0+vec2(sin(u_time*0.6)*0.5,u_time*0.8);
+              float sn=smoothstep(0.08,0.01,length(fract(sUv)-0.5))*step(0.65,hash(floor(sUv)));
+              col+=u_c3*sn*0.7;
+              gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
+            }`
+        },
+
+        /* ---------------------------------------------------------------------
+           CARTRIDGE 2: LINUS & LUCY (C Major, 148 BPM, Bouncy Jazz Vamp, ~26s)
+           --------------------------------------------------------------------- */
+        {
+          t: 'Linus & Lucy',
+          bpm: 148, spb: 4, // 16 sixteenth-notes per bar (1.62s/bar x 16 = 25.9s)
+          i: [
+            [0.95, 220, 0.004, 0.06, 0.22, 2, 0.9, 0, 0, 0, 0.02, 0.65, 0.04], // 0: Bouncy Jazz Keys
+            [0.95, 110, 0.004, 0.08, 0.16, 1, 1.2, 0, 0, 0, 0,    0.75, 0.04], // 1: Syncopated Bass Vamp
+            [0.70, 330, 0.004, 0.05, 0.16, 1, 0.85,0, 0, 0, 0.03, 0.6,  0.03], // 2: Chord Stabs
+            [0.35,-3600,0.001, 0.01, 0.05, 3, 1.0, 0, 0.9, 0, 0,  0.35, 0.01]  // 3: Jazz Brush
+          ],
+          p: [
+            // P0: Iconic C Vamp + Melody A
+            [
+              [60,0,62,0, 64,0,64,0, 62,0,60,0, 62,0,0,0],
+              [36,0,0,43, 0,0,45,0, 36,0,0,43, 0,45,43,0],
+              [0,0,67,0,  0,0,72,0, 0,0,67,0,  0,0,71,0],
+              [60,0,0,60, 0,0,60,0, 60,0,0,60, 0,0,60,0]
+            ],
+            // P1: C Vamp + Melody B
+            [
+              [64,0,67,0, 72,0,71,0, 69,0,67,0, 64,0,62,0],
+              [36,0,0,43, 0,0,45,0, 36,0,0,43, 0,45,43,0],
+              [0,0,72,0,  0,0,76,0, 0,0,72,0,  0,0,67,0],
+              [60,0,60,0, 60,0,60,0, 60,0,60,0, 60,0,60,60]
+            ],
+            // P2: F Vamp Bridge
+            [
+              [65,0,67,0, 69,0,69,0, 67,0,65,0, 67,0,0,0],
+              [41,0,0,48, 0,0,50,0, 41,0,0,48, 0,50,48,0],
+              [0,0,72,0,  0,0,77,0, 0,0,72,0,  0,0,74,0],
+              [60,0,0,60, 0,0,60,0, 60,0,0,60, 0,0,60,0]
+            ],
+            // P3: Joyful Turnaround
+            [
+              [72,0,74,76, 79,0,76,0, 74,0,72,0, 67,69,72,0],
+              [43,0,0,50,  0,0,48,0, 45,0,0,43, 0,41,38,0],
+              [79,0,0,76,  0,0,74,0, 72,0,0,71, 0,0,72,0],
+              [60,0,60,0,  60,0,60,60, 60,0,60,0, 60,60,60,0]
+            ]
+          ],
+          s: [0,1,0,1, 2,2,0,1, 0,1,2,3, 0,1,2,3],
+          acts: [
+            [0.00, '#1e3a4c', '#f5b700', '#faf3e0'],
+            [0.33, '#2d232e', '#ff6b4a', '#ffe8a3'],
+            [0.66, '#0f4c5c', '#2ec4b6', '#ffbf69']
+          ],
+          shapes: {
+            key: 'M-11,-7 L11,-7 L11,7 L-11,7 Z',
+            disc: 'M0,-12 A12,12 0 1,0 0,12 A12,12 0 1,0 0,-12 Z',
+            star: 'M0,-13 L3,-3 L13,0 L3,3 L0,13 L-3,3 L-13,0 L-3,-3 Z'
+          },
+          rigs: [
+            { v: 0, n: 10, shape: 'key', col: 'c2', size: 1.0,
+              layout: ['stairs', 0.12, 0.88, 0.62, 0.34],
+              phys: ['bounce', 26, 0.35, 8.0], fx: ['comet','ribbon','sparks'] },
+            { v: 1, n: 5, shape: 'disc', col: 'c3', size: 1.25,
+              layout: ['row', 0.16, 0.84, 0.84],
+              phys: ['pulse', 0.55, 6.5], fx: ['ring','zoom'] },
+            { v: 2, n: 6, shape: 'star', col: 'c2', size: 1.05,
+              layout: ['arc', 0.5, 0.24, 0.36, 0.08, 3.3, 6.1],
+              phys: ['spin', 11, 3.5, 0.5], fx: ['beam'] },
+            { v: 3, n: 1, shape: 'star', col: 'c3', size: 0.01,
+              layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+          ],
+          g: `
+            void main(){
+              vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);
+              float stripe=sin((p.x*1.4+p.y*0.8)*9.0-u_time*1.6)*0.5+0.5;
+              vec3 col=mix(u_c1*0.65,u_c1*1.15,stripe);
+              float a=atan(p.y-0.05,p.x), r=length(p-vec2(0.0,0.05));
+              float rays=smoothstep(0.3,0.85,cos(a*10.0+u_time*0.6));
+              col+=u_c2*rays*exp(-r*1.7)*(0.38+0.48*u_v0);
+              col+=u_c3*smoothstep(0.42+u_v1*0.08,0.12,r)*0.32;
+              gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
+            }`
+        },
+
+        /* ---------------------------------------------------------------------
+           CARTRIDGE 3: KOROBEINIKI — ARCADE REMIX (A Minor, 144 BPM, ~26.7s)
+           --------------------------------------------------------------------- */
+        {
+          t: 'Korobeiniki (Arcade)',
+          bpm: 144, spb: 4, // 16 steps/bar (1.67s/bar x 16 = 26.7s)
+          i: [
+            [0.85, 220, 0.002, 0.06, 0.10, 3, 1.0, 0, 0, 0, 0.02, 0.7, 0.02],  // 0: 8-bit Square Lead
+            [0.95, 110, 0.002, 0.07, 0.11, 2, 1.1, 0, 0, 0, 0,    0.75,0.02],  // 1: Octave Synth Bass
+            [0.55, 440, 0.002, 0.04, 0.10, 1, 1.0, 0, 0, 0, 0.03, 0.6, 0.02],  // 2: Arp Counter
+            [0.45,-2400,0.001, 0.01, 0.06, 3, 1.0, 0, 0.92,0, 0,  0.4, 0.01]   // 3: 8-bit Snare/Hat
+          ],
+          p: [
+            // P0: E5 - B4 C5 D5 - C5 B4
+            [
+              [76,0,0,0, 71,0,72,0, 74,0,0,0, 72,0,71,0],
+              [40,0,52,0, 40,0,52,0, 40,0,52,0, 40,0,52,0],
+              [64,68,71,76, 64,68,71,76, 64,68,71,76, 64,68,71,76],
+              [0,0,60,0,  0,0,60,0,  0,0,60,0,  0,0,60,0]
+            ],
+            // P1: A4 - A4 C5 E5 - D5 C5
+            [
+              [69,0,0,0, 69,0,72,0, 76,0,0,0, 74,0,72,0],
+              [45,0,57,0, 45,0,57,0, 45,0,57,0, 45,0,57,0],
+              [69,72,76,81, 69,72,76,81, 69,72,76,81, 69,72,76,81],
+              [0,0,60,0,  0,0,60,0,  0,0,60,0,  0,0,60,60]
+            ],
+            // P2: B4 - - C5 D5 - E5 -
+            [
+              [71,0,0,0, 0,0,72,0, 74,0,0,0, 76,0,0,0],
+              [40,0,52,0, 40,0,52,0, 40,0,52,0, 40,0,52,0],
+              [68,71,76,80, 68,71,76,80, 68,71,76,80, 68,71,76,80],
+              [0,0,60,0,  0,0,60,0,  0,0,60,0,  0,0,60,0]
+            ],
+            // P3: C5 - A4 - A4 - - -
+            [
+              [72,0,0,0, 69,0,0,0, 69,0,0,0, 0,0,0,0],
+              [45,0,57,0, 45,0,57,0, 45,0,43,0, 41,0,40,0],
+              [69,72,76,81, 69,72,76,81, 69,72,76,81, 76,74,72,71],
+              [0,0,60,0,  0,0,60,0,  60,0,60,0, 60,60,60,0]
+            ],
+            // P4: D5 - F5 A5 - G5 F5
+            [
+              [0,0,74,0, 0,0,77,0, 81,0,0,0, 79,0,77,0],
+              [38,0,50,0, 38,0,50,0, 38,0,50,0, 38,0,50,0],
+              [62,65,69,74, 62,65,69,74, 62,65,69,74, 62,65,69,74],
+              [0,0,60,0,  0,0,60,0,  0,0,60,0,  0,0,60,0]
+            ],
+            // P5: E5 - - C5 E5 - D5 C5
+            [
+              [76,0,0,0, 0,0,72,0, 76,0,0,0, 74,0,72,0],
+              [45,0,57,0, 45,0,57,0, 45,0,57,0, 45,0,57,0],
+              [69,72,76,81, 69,72,76,81, 69,72,76,81, 69,72,76,81],
+              [0,0,60,0,  0,0,60,0,  0,0,60,0,  0,0,60,60]
+            ]
+          ],
+          s: [0,1,2,3, 4,5,2,3, 0,1,2,3, 4,5,2,3],
+          acts: [
+            [0.00, '#100c2b', '#00e5ff', '#ff2a85'],
+            [0.33, '#1a0933', '#ff2a85', '#ffe600'],
+            [0.66, '#071e26', '#00ffaa', '#00e5ff']
+          ],
+          shapes: {
+            tile: 'M-11,-11 L11,-11 L11,11 L-11,11 Z',
+            eq:   'M-7,-12 L7,-12 L7,12 L-7,12 Z',
+            diam: 'M0,-11 L11,0 L0,11 L-11,0 Z'
+          },
+          rigs: [
+            { v: 0, n: 12, shape: 'tile', col: 'c2', size: 1.05,
+              layout: ['grid', 4, 0.22, 0.78, 0.34, 0.58],
+              phys: ['bounce', 16, 0.35, 9.0], fx: ['comet','ribbon','ring'] },
+            { v: 1, n: 8, shape: 'eq', col: 'c3', size: 1.0,
+              layout: ['row', 0.14, 0.86, 0.88],
+              phys: ['rise', 68, 2.2], fx: ['beam','zoom'] },
+            { v: 2, n: 6, shape: 'diam', col: 'c2', size: 0.85,
+              layout: ['arc', 0.5, 0.20, 0.36, 0.06, 3.3, 6.1],
+              phys: ['spin', 14, 4.0, 0.6], fx: ['sparks'] },
+            { v: 3, n: 1, shape: 'diam', col: 'c3', size: 0.01,
+              layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst'] }
+          ],
+          g: `
+            void main(){
+              vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);
+              vec3 col=mix(u_c1*0.45,u_c1*1.2,smoothstep(-0.8,0.8,p.y));
+              float y=max(0.06,abs(p.y+0.12));
+              vec2 g=vec2(p.x/y, 0.75/y+u_time*2.6);
+              vec2 f=abs(fract(g)-0.5);
+              float line=1.0-smoothstep(0.03,0.11,min(f.x,f.y));
+              col+=u_c2*line*smoothstep(0.15,-0.85,p.y)*(0.55+0.5*u_v1);
+              col+=u_c3*exp(-abs(p.y+0.12)*16.0)*(0.6+0.6*u_v0);
+              gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
+            }`
+        },
+
+        /* ---------------------------------------------------------------------
+           CARTRIDGE 4: TOCCATA IN D MINOR (D Minor, 132 BPM, Gothic, ~29.1s)
+           --------------------------------------------------------------------- */
+        {
+          t: 'Toccata in D Minor',
+          bpm: 132, spb: 4, // 16 steps/bar (1.82s/bar x 16 = 29.1s)
+          i: [
+            [0.95, 220, 0.005, 0.09, 0.28, 2, 1.0, 0, 0, 0, 0.04, 0.75, 0.04], // 0: Gothic Pipe Lead
+            [1.00, 110, 0.015, 0.30, 0.45, 1, 1.2, 0, 0, 0, 0,    0.85, 0.05], // 1: Deep Organ Pedal
+            [0.65, 440, 0.004, 0.05, 0.22, 4, 1.0, 0, 0, 0, 0.05, 0.65, 0.03], // 2: Baroque Chime Arp
+            [0.70,-120, 0.001, 0.04, 0.20, 0, 1.2,-18,0.2,0,0,    0.55, 0.03]  // 3: Thunder Timpani
+          ],
+          p: [
+            // P0: Famous Opening Mordent A5-G5-A5
+            [
+              [81,79,81,0, 0,0,0,0, 79,77,76,74, 73,0,74,0],
+              [38,0,0,0,   0,0,0,0, 38,0,0,0,    0,0,0,0],
+              [0,0,0,0,    0,0,0,0, 0,0,0,0,     69,0,74,0],
+              [60,0,0,0,   0,0,0,0, 0,0,0,0,     60,0,0,0]
+            ],
+            // P1: Lower Octave Mordent
+            [
+              [69,67,69,0, 0,0,0,0, 67,65,64,62, 61,0,62,0],
+              [38,0,0,0,   0,0,0,0, 33,0,0,0,    38,0,0,0],
+              [74,0,77,0,  81,0,0,0, 73,0,76,0,  74,0,0,0],
+              [60,0,0,0,   0,0,0,0, 60,0,0,0,    60,0,0,0]
+            ],
+            // P2: Cascading Baroque Arpeggios I
+            [
+              [74,77,81,77, 74,77,81,86, 85,81,79,76, 73,76,79,81],
+              [38,0,0,0,    41,0,0,0,    45,0,0,0,    37,0,0,0],
+              [62,65,69,74, 65,69,74,77, 69,73,76,81, 73,76,81,85],
+              [60,0,0,0,    0,0,60,0,    60,0,0,0,    0,0,60,0]
+            ],
+            // P3: Cascading Baroque Arpeggios II
+            [
+              [86,81,77,74, 79,76,72,69, 77,74,70,67, 76,73,69,67],
+              [38,0,0,0,    36,0,0,0,    34,0,0,0,    33,0,0,0],
+              [74,77,81,86, 72,76,79,84, 70,74,77,82, 69,73,76,81],
+              [60,0,60,0,   60,0,60,0,   60,0,60,0,   60,0,60,60]
+            ]
+          ],
+          s: [0,1,2,3, 2,3,0,1, 2,3,2,3, 0,2,3,1],
+          acts: [
+            [0.00, '#121324', '#d4a72c', '#d8f3ff'],
+            [0.33, '#1f0d2e', '#9d4edd', '#ffbe0b'],
+            [0.66, '#0d1b2a', '#48cae4', '#ffd166']
+          ],
+          shapes: {
+            gear:   'M-4,-13 L4,-13 L5,-9 L9,-8 L12,-10 L14,-5 L10,-2 L10,2 L14,5 L12,10 L9,8 L5,9 L4,13 L-4,13 L-5,9 L-9,8 L-12,10 L-14,5 L-10,2 L-10,-2 L-14,-5 L-12,-10 L-9,-8 L-5,-9 Z',
+            spire:  'M-8,14 L-8,-6 L0,-16 L8,-6 L8,14 Z',
+            lancet: 'M0,-14 Q7,-4 7,12 L-7,12 Q-7,-4 0,-14 Z'
+          },
+          rigs: [
+            { v: 0, n: 12, shape: 'gear', col: 'c2', size: 1.0,
+              layout: ['ring', 0.5, 0.48, 0.34, 0.21, 0.16],
+              phys: ['spin', 11, 3.8, 0.25], fx: ['comet','ribbon','ring','sparks'] },
+            { v: 1, n: 7, shape: 'spire', col: 'c2', size: 1.05,
+              layout: ['row', 0.14, 0.86, 0.90],
+              phys: ['rise', 78, 1.5], fx: ['beam','zoom'] },
+            { v: 2, n: 8, shape: 'lancet', col: 'c3', size: 0.85,
+              layout: ['arc', 0.5, 0.22, 0.36, 0.08, 3.3, 6.1],
+              phys: ['pulse', 0.48, 5.5], fx: ['beam'] },
+            { v: 3, n: 1, shape: 'lancet', col: 'c3', size: 0.01,
+              layout: ['row', 0.5, 0.5, 0.5], phys: ['pulse', 0.1, 4], fx: ['burst','zoom'] }
+          ],
+          g: `
+            void main(){
+              vec2 p=(gl_FragCoord.xy-0.5*u_res)/min(u_res.x,u_res.y);
+              float r=length(p), a=atan(p.y,p.x);
+              float swirl=sin(a*8.0+r*9.0-u_time*2.2)*0.5+0.5;
+              vec3 col=mix(u_c1*0.4,u_c1*1.15,swirl);
+              float rose=pow(abs(cos(a*6.0-u_time*0.35)),5.0)*exp(-r*1.9);
+              col+=u_c2*rose*(0.45+0.6*u_v0);
+              col+=u_c3*(0.06/(r+0.07))*(0.4+0.65*u_v1+0.5*u_v3);
+              gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);
+            }`
+        }
+      ];
+
+      /* =======================================================================
+         6. MIXTAPE APPLICATION STATE, AUDIO LIFECYCLE & SCROLL SYNC
+         ======================================================================= */
+      const scroller = document.getElementById('scroller');
+      const navDots = document.getElementById('navDots');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const drawer = document.getElementById('drawer');
+      const drawerBackdrop = document.getElementById('drawerBackdrop');
+
+      const app = {
+        tracks: [], // { hash, cart, extracted, rigInst, glRunner, fxCtx, els, stats, audioBuf }
+        activeIndex: 0,
+        audioUnlocked: false,
+        isPlaying: false,
+        isMuted: false,
+        audioCtx: null,
+        gainNode: null,
+        currentSource: null,
+        startCtxTime: 0,
+        pausedOffset: 0
+      };
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), 1800);
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function stopCurrentAudio() {
+        if (app.currentSource) {
+          try { app.currentSource.stop(); } catch (e) {}
+          app.currentSource.disconnect();
+          app.currentSource = null;
+        }
+        app.isPlaying = false;
+      }
+
+      async function playTrackAt(index, offsetSec) {
+        const tr = app.tracks[index];
+        if (!tr) return;
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!app.audioCtx) {
+          app.audioCtx = new AudioCtx();
+          app.gainNode = app.audioCtx.createGain();
+          app.gainNode.gain.value = app.isMuted ? 0 : 1;
+          app.gainNode.connect(app.audioCtx.destination);
+        }
+        if (app.audioCtx.state === 'suspended') {
+          await app.audioCtx.resume();
+        }
+        if (!tr.audioBuf) {
+          const pcm = synthesizeCartridgeAudio(tr.cart, tr.extracted, app.audioCtx.sampleRate);
+          const buf = app.audioCtx.createBuffer(2, pcm.totalSamples, pcm.sampleRate);
+          buf.getChannelData(0).set(pcm.left);
+          buf.getChannelData(1).set(pcm.right);
+          tr.audioBuf = buf;
+        }
+
+        stopCurrentAudio();
+        const src = app.audioCtx.createBufferSource();
+        src.buffer = tr.audioBuf;
+        src.loop = true;
+        src.loopStart = 0;
+        src.loopEnd = tr.extracted.duration;
+        src.connect(app.gainNode);
+
+        const cleanOff = ((offsetSec % tr.extracted.duration) + tr.extracted.duration) % tr.extracted.duration;
+        src.start(0, cleanOff);
+        app.currentSource = src;
+        app.startCtxTime = app.audioCtx.currentTime - cleanOff;
+        tr.rigInst.lastTime = cleanOff - 0.005;
+        app.isPlaying = true;
+        app.audioUnlocked = true;
+
+        // Hide all initial frosted Play overlays once audio is unlocked
+        app.tracks.forEach(item => item.els.overlay.classList.add('hidden'));
+      }
+
+      function pauseCurrentTrack() {
+        const tr = app.tracks[app.activeIndex];
+        if (tr && app.audioCtx && app.isPlaying) {
+          app.pausedOffset = ((app.audioCtx.currentTime - app.startCtxTime) % tr.extracted.duration + tr.extracted.duration) % tr.extracted.duration;
+        }
+        stopCurrentAudio();
+      }
+
+      function flashStageIcon(tr, playing) {
+        tr.els.flashIcon.innerHTML = playing
+          ? '<path d="M8 5v14l11-7z"/>'
+          : '<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+        tr.els.flash.classList.add('show');
+        clearTimeout(tr.els.flash._t);
+        tr.els.flash._t = setTimeout(() => tr.els.flash.classList.remove('show'), 450);
+      }
+
+      function updateMuteIcons() {
+        const svg = app.isMuted
+          ? `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff" stroke="none"></polygon>
+             <line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line>`
+          : `<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="#ffffff" stroke="none"></polygon>
+             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>`;
+        app.tracks.forEach(tr => { tr.els.muteIcon.innerHTML = svg; });
+      }
+
+      function updateNavRail() {
+        navDots.innerHTML = '';
+        app.tracks.forEach((tr, idx) => {
+          const d = document.createElement('button');
+          d.className = 'nav-dot' + (idx === app.activeIndex ? ' active' : '');
+          d.title = tr.cart.t || ('Track ' + (idx + 1));
+          d.onclick = () => scrollToTrack(idx);
+          navDots.appendChild(d);
+        });
+        btnPrev.disabled = app.activeIndex <= 0;
+        btnNext.disabled = app.activeIndex >= app.tracks.length - 1;
+      }
+
+      function scrollToTrack(idx) {
+        const clamped = Math.max(0, Math.min(app.tracks.length - 1, idx));
+        const slide = scroller.children[clamped];
+        if (slide) slide.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      function setActiveTrack(newIdx) {
+        if (newIdx === app.activeIndex || newIdx < 0 || newIdx >= app.tracks.length) return;
+        app.activeIndex = newIdx;
+        app.pausedOffset = 0;
+        updateNavRail();
+        if (app.audioUnlocked) {
+          playTrackAt(newIdx, 0);
+        }
+      }
+
+      /* =======================================================================
+         7. BUILD SLIDE DOM FROM DECODED #v1. CARTRIDGE
+         ======================================================================= */
+      async function appendCartridgeFromHash(hashStr) {
+        const cart = await decodeCartridge(hashStr);
+        const extracted = extractNotesFromCartridge(cart);
+        const rigInst = createRigInstance(cart, extracted);
+
+        // Measure live byte/char breakdown
+        const [audioCh, rigCh, glslCh] = await Promise.all([
+          measureSectionChars({ bpm: cart.bpm, spb: cart.spb, i: cart.i, p: cart.p, s: cart.s }),
+          measureSectionChars({ t: cart.t, acts: cart.acts, shapes: cart.shapes, rigs: cart.rigs }),
+          measureSectionChars({ g: cart.g })
+        ]);
+        const totalChars = hashStr.length;
+
+        const slide = document.createElement('section');
+        slide.className = 'slide';
+        slide.innerHTML = `
+          <div class="phone-column">
+            <div class="stage-frame">
+              <canvas class="stage-canvas gl-layer"></canvas>
+              <canvas class="stage-canvas fx-layer"></canvas>
+              <div class="play-overlay ${app.audioUnlocked ? 'hidden' : ''}">
+                <div class="play-circle" aria-hidden="true">
+                  <svg class="play-triangle" viewBox="0 0 24 24">
+                    <path d="M6 4.75a1.25 1.25 0 0 1 1.9-.1l12.2 7.25a1.25 1.25 0 0 1 0 2.15L7.9 21.3A1.25 1.25 0 0 1 6 20.25V4.75z"/>
+                  </svg>
+                </div>
+                <div class="play-label">${cart.t || 'Untitled Cartridge'}</div>
+              </div>
+              <div class="tap-flash" aria-hidden="true"><svg viewBox="0 0 24 24"></svg></div>
+              <button class="mute-btn" type="button" aria-label="Toggle mute"><svg viewBox="0 0 24 24"></svg></button>
+              <div class="progress-track"><div class="progress-fill"></div></div>
+            </div>
+            <div class="meta-pill">
+              <span class="meta-title">${cart.t || 'Untitled'}</span>
+              <span class="meta-dot">&bull;</span>
+              <span class="meta-chars ${totalChars > 2000 ? 'over' : ''}">${totalChars.toLocaleString()} chars</span>
+              <button class="inspect-btn" type="button">Inspect URL</button>
+            </div>
+          </div>
+        `;
+        scroller.appendChild(slide);
+
+        const stage = slide.querySelector('.stage-frame');
+        const glCanvas = slide.querySelector('.gl-layer');
+        const fxCanvas = slide.querySelector('.fx-layer');
+        const fxCtx = fxCanvas.getContext('2d');
+        const overlay = slide.querySelector('.play-overlay');
+        const flash = slide.querySelector('.tap-flash');
+        const flashIcon = flash.querySelector('svg');
+        const muteBtn = slide.querySelector('.mute-btn');
+        const muteIcon = muteBtn.querySelector('svg');
+        const progFill = slide.querySelector('.progress-fill');
+        const inspectBtn = slide.querySelector('.inspect-btn');
+
+        const glRunner = createWebGLRunner(glCanvas, cart.g || 'void main(){gl_FragColor=vec4(u_c1,1.0);}');
+        const trackIndex = app.tracks.length;
+
+        const trackObj = {
+          hash: hashStr,
+          cart,
+          extracted,
+          rigInst,
+          glRunner,
+          glCanvas,
+          fxCanvas,
+          fxCtx,
+          audioBuf: null,
+          stats: { totalChars, audioCh, rigCh, glslCh },
+          els: { slide, stage, overlay, flash, flashIcon, muteBtn, muteIcon, progFill }
+        };
+        app.tracks.push(trackObj);
+
+        stage.addEventListener('click', async (e) => {
+          if (e.target.closest('.mute-btn')) return;
+          if (app.activeIndex !== trackIndex) {
+            app.activeIndex = trackIndex;
+            updateNavRail();
+          }
+          if (!app.audioUnlocked) {
+            await playTrackAt(trackIndex, 0);
+            return;
+          }
+          if (app.isPlaying) {
+            pauseCurrentTrack();
+            flashStageIcon(trackObj, false);
+          } else {
+            await playTrackAt(trackIndex, app.pausedOffset);
+            flashStageIcon(trackObj, true);
+          }
+        });
+
+        muteBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          app.isMuted = !app.isMuted;
+          if (app.gainNode && app.audioCtx) {
+            app.gainNode.gain.setTargetAtTime(app.isMuted ? 0 : 1, app.audioCtx.currentTime, 0.02);
+          }
+          updateMuteIcons();
+        });
+
+        inspectBtn.addEventListener('click', () => openDrawer(trackIndex));
+        updateMuteIcons();
+        updateNavRail();
+      }
+
+      /* =======================================================================
+         8. INSPECT URL SLIDE-OVER DRAWER
+         ======================================================================= */
+      function openDrawer(idx) {
+        const tr = app.tracks[idx];
+        if (!tr) return;
+        const { totalChars, audioCh, rigCh, glslCh } = tr.stats;
+        const cap = 2000;
+        const sumParts = Math.max(1, audioCh + rigCh + glslCh);
+        const totalPct = Math.min(100, (totalChars / cap) * 100);
+
+        document.getElementById('drawerTitle').textContent = `Inspect: ${tr.cart.t || 'Cartridge'}`;
+        const statTotal = document.getElementById('statTotal');
+        statTotal.textContent = `${totalChars.toLocaleString()} / 2,000 chars`;
+        statTotal.style.color = totalChars <= 2000 ? 'var(--green)' : 'var(--amber)';
+
+        document.getElementById('segAudio').style.width = ((audioCh / sumParts) * totalPct).toFixed(1) + '%';
+        document.getElementById('segRig').style.width   = ((rigCh / sumParts) * totalPct).toFixed(1) + '%';
+        document.getElementById('segGlsl').style.width  = ((glslCh / sumParts) * totalPct).toFixed(1) + '%';
+
+        document.getElementById('statAudio').textContent = audioCh.toLocaleString();
+        document.getElementById('statRig').textContent   = rigCh.toLocaleString();
+        document.getElementById('statGlsl').textContent  = glslCh.toLocaleString();
+        document.getElementById('drawerUrlBox').textContent = tr.hash;
+
+        document.getElementById('btnCopyHash').onclick = () => {
+          copyText(window.location.origin + window.location.pathname + tr.hash);
+          showToast(`Copied ${totalChars.toLocaleString()} char #v1. URL!`);
+        };
+
+        drawerBackdrop.classList.add('open');
+        drawer.classList.add('open');
+      }
+
+      function closeDrawer() {
+        drawerBackdrop.classList.remove('open');
+        drawer.classList.remove('open');
+      }
+
+      /* =======================================================================
+         9. 60FPS RENDER LOOP (ACTIVE + VISIBLE CARDS WITH IDLE ANIMATION)
+         ======================================================================= */
+      let lastFrameMs = 0;
+      function animate(nowMs) {
+        requestAnimationFrame(animate);
+        const dt = lastFrameMs ? (nowMs - lastFrameMs) * 0.001 : 0.016;
+        lastFrameMs = nowMs;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+        for (let idx = 0; idx < app.tracks.length; idx++) {
+          // Only render active card + immediate neighbors for smooth scrolling performance
+          if (Math.abs(idx - app.activeIndex) > 1) continue;
+          const tr = app.tracks[idx];
+          const cssW = tr.els.stage.clientWidth;
+          const cssH = tr.els.stage.clientHeight;
+          if (!cssW || !cssH) continue;
+
+          const pxW = Math.floor(cssW * dpr);
+          const pxH = Math.floor(cssH * dpr);
+          if (tr.glCanvas.width !== pxW || tr.glCanvas.height !== pxH) {
+            tr.glCanvas.width = pxW; tr.glCanvas.height = pxH;
+            tr.fxCanvas.width = pxW; tr.fxCanvas.height = pxH;
+          }
+
+          const isActivePlaying = (idx === app.activeIndex && app.isPlaying && app.audioCtx);
+          const isIdle = !isActivePlaying;
+          let t = 0;
+          if (isActivePlaying) {
+            t = ((app.audioCtx.currentTime - app.startCtxTime) % tr.extracted.duration + tr.extracted.duration) % tr.extracted.duration;
+          } else if (idx === app.activeIndex && app.audioUnlocked) {
+            t = app.pausedOffset;
+          } else {
+            t = (nowMs * 0.0005) % tr.extracted.duration;
+          }
+
+          const prog = t / tr.extracted.duration;
+          if (idx === app.activeIndex && app.audioUnlocked) {
+            tr.els.progFill.style.width = (prog * 100).toFixed(2) + '%';
+          }
+
+          const actColors = getInterpolatedActColors(tr.cart, t, tr.extracted.duration);
+          const ve = tr.rigInst.voiceEnergy;
+          const energy = Math.max(ve[0], ve[1], ve[2], ve[3]);
+
+          // Layer 1: Generic WebGL1 Backdrop Shader (or graceful fallback gradient)
+          if (tr.glRunner) {
+            tr.glRunner.render(pxW, pxH, {
+              time: t,
+              beat: t * (tr.cart.bpm / 60),
+              prog,
+              act: actColors.actIndex,
+              energy,
+              v0: ve[0], v1: ve[1], v2: ve[2], v3: ve[3],
+              c1: actColors.c1, c2: actColors.c2, c3: actColors.c3
+            });
+          }
+
+          // Layer 2: Generic Declarative 2D Visual Rig Interpreter
+          tr.fxCtx.save();
+          tr.fxCtx.scale(dpr, dpr);
+          renderGenericRig2D(tr.fxCtx, cssW, cssH, t, dt, tr.rigInst, tr.extracted, actColors, isIdle);
+          tr.fxCtx.restore();
+        }
+      }
+
+      /* =======================================================================
+         10. SCROLL, KEYBOARD & DRAWER EVENT WIRING + BOOT
+         ======================================================================= */
+      function initEvents() {
+        // Detect active slide via scroll position
+        let scrollTimer = null;
+        scroller.addEventListener('scroll', () => {
+          clearTimeout(scrollTimer);
+          scrollTimer = setTimeout(() => {
+            const h = scroller.clientHeight || 1;
+            const idx = Math.round(scroller.scrollTop / h);
+            setActiveTrack(idx);
+          }, 90);
+        }, { passive: true });
+
+        // Debounced Mouse Wheel for crisp single-card stepping
+        let wheelLock = false;
+        scroller.addEventListener('wheel', (e) => {
+          if (drawer.classList.contains('open')) return;
+          if (Math.abs(e.deltaY) < 18) return;
+          e.preventDefault();
+          if (wheelLock) return;
+          wheelLock = true;
+          scrollToTrack(app.activeIndex + (e.deltaY > 0 ? 1 : -1));
+          setTimeout(() => { wheelLock = false; }, 380);
+        }, { passive: false });
+
+        btnPrev.onclick = () => scrollToTrack(app.activeIndex - 1);
+        btnNext.onclick = () => scrollToTrack(app.activeIndex + 1);
+
+        window.addEventListener('keydown', (e) => {
+          if (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT') return;
+          if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); scrollToTrack(app.activeIndex + 1); }
+          else if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); scrollToTrack(app.activeIndex - 1); }
+          else if (e.key === 'Escape') closeDrawer();
+        });
+
+        drawerBackdrop.onclick = closeDrawer;
+        document.getElementById('btnCloseDrawer').onclick = closeDrawer;
+
+        document.getElementById('btnLoadMixtape').onclick = async () => {
+          const raw = document.getElementById('pasteMixtape').value;
+          const matches = raw.match(/#v1\.[dr]\.[A-Za-z0-9\-_]+/g);
+          if (!matches || !matches.length) {
+            showToast('No valid #v1. cartridges found');
+            return;
+          }
+          let loaded = 0;
+          const firstNewIdx = app.tracks.length;
+          for (const hash of matches) {
+            try {
+              await appendCartridgeFromHash(hash);
+              loaded++;
+            } catch (e) {}
+          }
+          if (loaded > 0) {
+            closeDrawer();
+            document.getElementById('pasteMixtape').value = '';
+            scrollToTrack(firstNewIdx);
+            showToast(`Loaded ${loaded} cartridge(s) into Mixtape!`);
+          } else {
+            showToast('Could not decode pasted #v1. links');
+          }
+        };
+      }
+
+      window.onload = async function () {
+        initEvents();
+        // Round-trip every preloaded cartridge through real deflate-raw #v1. encoding -> decoding!
+        for (const rawCart of PRELOADED_CARTRIDGES) {
+          const hash = await encodeCartridge(rawCart);
+          await appendCartridgeFromHash(hash);
+        }
+        // If opened with a custom #v1. hash in the browser URL, load it too
+        if (window.location.hash && window.location.hash.startsWith('#v1.')) {
+          try {
+            await appendCartridgeFromHash(window.location.hash);
+            scrollToTrack(app.tracks.length - 1);
+          } catch (e) {}
+        }
+        requestAnimationFrame(animate);
+      };
+    })();
+  </script>
+</body>
+</html>

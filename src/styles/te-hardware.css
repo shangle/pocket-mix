@@ -1,0 +1,2691 @@
+/* ============================================================================
+   PM-06 POCKET MIX — HYPER-SKEUOMORPHIC INDUSTRIAL DESIGN
+   Teenage Engineering OP-1/EP-133 × Dieter Rams Braun × Playdate × Snap Circuits
+   3 Complete Physical Hardware Skins • Laser-Engraved QR • Secret Battery Bay
+   Bulletproof Mobile Portrait (390×844) & Landscape Handheld (844×390) Layouts
+   ============================================================================ */
+
+:root {
+  /* Single reusable 120×120 VDI-27 matte ABS pebble grain overlay (zero runtime SVG filters!) */
+  --abs-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  --torx-star: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1.5l1.2 1.6 2 .1-.4 2 1.5 1.3-1.5 1.3.4 2-2 .1L6 11.5 4.8 9.9l-2-.1.4-2L1.7 6.5l1.5-1.3-.4-2 2-.1z' fill='%23232527' opacity='0.72'/%3E%3C/svg%3E");
+
+  --desk: #e9e7e0;
+  --desk-grid: rgba(24, 26, 28, 0.045);
+
+  --sans: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --mint: #12b886;
+  --cobalt: #2563eb;
+  --mustard: #f0b000;
+  --red: #e03131;
+}
+
+/* ============================================================================
+   THREE PHYSICAL HARDWARE EDITIONS (1-byte cart.skin: 0 | 1 | 2)
+   ============================================================================ */
+:root,
+[data-skin='0'] {
+  --abs-hi: #f4f2ec;
+  --abs-base: #e5e2d9;
+  --abs-lo: #d1cdc1;
+  --abs-edge: #b2ada0;
+  --abs-specular: rgba(255, 255, 255, 0.88);
+  --abs-lip: rgba(0, 0, 0, 0.16);
+  --grain-op: 0.06;
+
+  --ink: #1d1f21;
+  --ink-muted: #58564f;
+  --signal: #ff5000;
+  --signal-hi: #ff702c;
+  --signal-lo: #a93400;
+
+  --well: #c8c4b8;
+  --well-deep: #b8b3a5;
+  --peg-collar: #d9d5c9;
+  --peg-line: rgba(0, 0, 0, 0.1);
+  --coord-ink: rgba(30, 32, 34, 0.62);
+
+  --mod-hi: #f5f3ed;
+  --mod-base: #e2dfd6;
+  --mod-lo: #d4d0c5;
+  --mod-edge: #a7a294;
+  --mod-skirt: #969184;
+  --mod-specular: rgba(255, 255, 255, 0.9);
+
+  --btn-hi: #faf9f5;
+  --btn-lo: #dfdcd2;
+  --btn-edge: #a09b8e;
+  --btn-ink: #1e2022;
+
+  --knob-track: rgba(0, 0, 0, 0.16);
+  --knob-rim-lo: #605f5a;
+  --bay-rim: #8e8a7d;
+  --door-hi: #ebe8e0;
+  --door-base: #dcd8cd;
+  --door-lo: #c8c3b6;
+
+  /* Laser-engraved directly into matte Stone ABS */
+  --qr-plate-hi: #e4e1d8;
+  --qr-plate-lo: #d4d0c4;
+  --qr-well-border: #aba698;
+  --qr-etch-ink: #171819;
+  --qr-etch-muted: #4b4942;
+  --qr-bevel-hi: rgba(255, 255, 255, 0.52);
+
+  --pcb-bg: #0f271d;
+  --pcb-trace: #1e4b38;
+  --pcb-gold: #d8b33e;
+  --pcb-silk: #d9f0e4;
+
+  --oled-phosphor: #43f5b3;
+  --engrave-ink: rgba(28, 30, 32, 0.42);
+  --engrave-hi: rgba(255, 255, 255, 0.72);
+  --engrave-lo: rgba(0, 0, 0, 0.22);
+  --ok-text: #097c59;
+}
+
+/* Skin 1: Pocket GT Anodized Charcoal & Amber (with milled satin Al QR inlay!) */
+[data-skin='1'] {
+  --abs-hi: #383c42;
+  --abs-base: #24272c;
+  --abs-lo: #17191d;
+  --abs-edge: #0f1013;
+  --abs-specular: rgba(255, 255, 255, 0.16);
+  --abs-lip: rgba(0, 0, 0, 0.55);
+  --grain-op: 0.085;
+
+  --ink: #eceae4;
+  --ink-muted: #a1a6ad;
+  --signal: #ff9214;
+  --signal-hi: #ffad42;
+  --signal-lo: #a65900;
+
+  --well: #15171b;
+  --well-deep: #0e1012;
+  --peg-collar: #2c3036;
+  --peg-line: rgba(255, 255, 255, 0.07);
+  --coord-ink: rgba(235, 233, 226, 0.52);
+
+  --mod-hi: #363a40;
+  --mod-base: #272a2f;
+  --mod-lo: #1d2024;
+  --mod-edge: #111316;
+  --mod-skirt: #0d0e11;
+  --mod-specular: rgba(255, 255, 255, 0.16);
+
+  --btn-hi: #3c4047;
+  --btn-lo: #24272c;
+  --btn-edge: #111316;
+  --btn-ink: #f0eee8;
+
+  --knob-track: rgba(255, 255, 255, 0.16);
+  --knob-rim-lo: #0d0e10;
+  --bay-rim: #121417;
+  --door-hi: #34383e;
+  --door-base: #25282d;
+  --door-lo: #1b1d21;
+
+  /* Flush CNC-milled satin aluminum inlay so QR stays >11:1 scannable! */
+  --qr-plate-hi: #d8d6ce;
+  --qr-plate-lo: #c4c1b8;
+  --qr-well-border: #111316;
+  --qr-etch-ink: #131517;
+  --qr-etch-muted: #3f4144;
+  --qr-bevel-hi: rgba(255, 255, 255, 0.46);
+
+  --pcb-bg: #111418;
+  --pcb-trace: #272d36;
+  --pcb-gold: #e5be4f;
+  --pcb-silk: #eae6dc;
+
+  --oled-phosphor: #ffb347;
+  --engrave-ink: rgba(255, 255, 255, 0.28);
+  --engrave-hi: rgba(255, 255, 255, 0.1);
+  --engrave-lo: rgba(0, 0, 0, 0.72);
+  --ok-text: #4be3ae;
+}
+
+/* Skin 2: Playdate Signal Yellow & Jet Black */
+[data-skin='2'] {
+  --abs-hi: #ffe354;
+  --abs-base: #f7c918;
+  --abs-lo: #ddb006;
+  --abs-edge: #b08700;
+  --abs-specular: rgba(255, 251, 210, 0.75);
+  --abs-lip: rgba(110, 76, 0, 0.28);
+  --grain-op: 0.055;
+
+  --ink: #1c1b15;
+  --ink-muted: #5a4906;
+  --signal: #ff4500;
+  --signal-hi: #ff692e;
+  --signal-lo: #a62b00;
+
+  --well: #d4a605;
+  --well-deep: #be9304;
+  --peg-collar: #e6ba12;
+  --peg-line: rgba(80, 56, 0, 0.16);
+  --coord-ink: rgba(45, 32, 0, 0.64);
+
+  --mod-hi: #fff0a3;
+  --mod-base: #f4c820;
+  --mod-lo: #dfb20c;
+  --mod-edge: #ad8400;
+  --mod-skirt: #967200;
+  --mod-specular: rgba(255, 252, 224, 0.85);
+
+  --btn-hi: #fff4b8;
+  --btn-lo: #ebc017;
+  --btn-edge: #a37d00;
+  --btn-ink: #1c1b15;
+
+  --knob-track: rgba(60, 44, 0, 0.22);
+  --knob-rim-lo: #634a00;
+  --bay-rim: #9e7900;
+  --door-hi: #ffe14f;
+  --door-base: #f3c415;
+  --door-lo: #d9ac08;
+
+  /* Laser-etched directly into Signal Yellow ABS (>11:1 contrast!) */
+  --qr-plate-hi: #fad232;
+  --qr-plate-lo: #e6ba12;
+  --qr-well-border: #ad8400;
+  --qr-etch-ink: #161306;
+  --qr-etch-muted: #4b3a03;
+  --qr-bevel-hi: rgba(255, 250, 200, 0.56);
+
+  --pcb-bg: #171336;
+  --pcb-trace: #2c2463;
+  --pcb-gold: #f2c94c;
+  --pcb-silk: #f1e9ff;
+
+  --oled-phosphor: #d4ff4d;
+  --engrave-ink: rgba(54, 38, 0, 0.48);
+  --engrave-hi: rgba(255, 250, 195, 0.62);
+  --engrave-lo: rgba(85, 58, 0, 0.26);
+  --ok-text: #0a684b;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--sans);
+  color: #1e2022;
+  background-color: var(--desk);
+  background-image: radial-gradient(circle at 1px 1px, var(--desk-grid) 1px, transparent 0);
+  background-size: 22px 22px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  position: relative;
+}
+
+.shadow-device {
+  box-shadow:
+    0 36px 70px -22px rgba(18, 18, 16, 0.42),
+    0 14px 26px -10px rgba(18, 18, 16, 0.26),
+    0 3px 6px -1px rgba(18, 18, 16, 0.22),
+    inset 0 2px 0 var(--abs-specular),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -4px 0 var(--abs-lip),
+    inset 0 -5px 6px rgba(0, 0, 0, 0.14);
+}
+
+/* ============================================================================
+   VIEW SWITCHING (VIEWER FEED vs PLAY/STUDIO WORKBENCH)
+   ============================================================================ */
+.viewer-root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+body.mode-play .viewer-root {
+  display: none;
+}
+
+.studio-root {
+  display: none;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  padding: 12px 16px;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  overflow: hidden;
+}
+body.mode-play .studio-root {
+  display: flex;
+}
+
+/* Top-left brand badge on Viewer desk */
+.desk-brand {
+  position: fixed;
+  top: 14px;
+  left: 16px;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(242, 240, 234, 0.9);
+  border: 1px solid #b5b0a2;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+.desk-brand-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff5000;
+  box-shadow: 0 0 8px rgba(255, 80, 0, 0.75);
+}
+.desk-brand-txt {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1d1f21;
+}
+.desk-brand-sub {
+  font-size: 10px;
+  font-weight: 600;
+  color: #5a5851;
+}
+
+/* ============================================================================
+   1. VERTICAL 9:16 MIXTAPE VIEWER FEED
+   ============================================================================ */
+.mixtape-scroller {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+.mixtape-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+/* Curated Mixtape Channel Switcher Bar */
+.channel-bar {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 6px;
+  border-radius: 999px;
+  background: rgba(242, 240, 234, 0.92);
+  border: 1px solid #b5b0a2;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  max-width: calc(100vw - 24px);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.channel-bar::-webkit-scrollbar { display: none; }
+.ch-pill {
+  flex: 0 0 auto;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #3f3d37;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.ch-pill:hover { background: rgba(0, 0, 0, 0.06); }
+.ch-pill.active {
+  background: #1d1f21;
+  color: #f4f2ec;
+  border-color: #1d1f21;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+}
+.ch-shuffle {
+  border: 1px solid #c2bdb0;
+  background: linear-gradient(180deg, #faf9f5, #e2dfd6);
+  color: #ff5000;
+}
+.ch-shuffle:active { transform: scale(0.95); }
+
+/* Windowed Track Counter in Nav Rail */
+.nav-counter {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(242, 240, 234, 0.92);
+  border: 1px solid #b5b0a2;
+  color: #1d1f21;
+}
+
+.slide {
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 14px 12px;
+}
+
+.phone-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-height: 100%;
+  width: 100%;
+  max-width: 440px;
+}
+
+.stage-bezel,
+.play-stage-bezel {
+  padding: 11px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, var(--abs-hi) 0%, var(--abs-base) 62%, var(--abs-lo) 100%);
+  border: 1px solid var(--abs-edge);
+  box-shadow:
+    0 34px 66px -22px rgba(18, 18, 16, 0.42),
+    0 12px 24px -10px rgba(18, 18, 16, 0.26),
+    inset 0 2px 0 var(--abs-specular),
+    inset 0 -4px 0 var(--abs-lip);
+  position: relative;
+  overflow: hidden;
+}
+.stage-bezel::before,
+.play-stage-bezel::before,
+.chassis-face::before,
+.battery-door::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: var(--abs-grain);
+  background-size: 120px 120px;
+  opacity: var(--grain-op);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.stage-frame {
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 9 / 16;
+  height: min(76vh, 690px);
+  max-width: 82vw;
+  border-radius: 17px;
+  background: #0a0e14;
+  border: 2px solid #1d2024;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+}
+/* Optical Fresnel glass reflection & gasket */
+.stage-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.68), inset 0 0 0 1.5px rgba(255, 255, 255, 0.08);
+  background: linear-gradient(132deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 26%, transparent 45%);
+  pointer-events: none;
+  z-index: 16;
+}
+
+.stage-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Hypnotic Attract Overlay (live visuals shine right through!) */
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: radial-gradient(circle at center, rgba(10, 14, 20, 0.06) 0%, rgba(10, 14, 20, 0.42) 100%);
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+.play-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.attract-chip {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #fff;
+  background: rgba(15, 18, 22, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.play-circle {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(248, 246, 241, 0.94);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36), inset 0 -4px 0 rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: attractPulse 1.8s ease-in-out infinite;
+}
+@keyframes attractPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+.play-triangle {
+  width: 26px;
+  height: 26px;
+  margin-left: 4px;
+  fill: #ff5000;
+}
+.play-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+}
+.attract-cta {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #1c1e20;
+  background: #ffe066;
+  padding: 4px 10px;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.32);
+}
+.swipe-cue {
+  position: absolute;
+  bottom: 14px;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+.tap-flash {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.84);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 12;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.tap-flash.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.tap-flash svg { width: 22px; height: 22px; fill: #fff; }
+
+.mute-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(15, 20, 26, 0.56);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  z-index: 18;
+}
+.stage-frame:hover .mute-btn, .mute-btn:focus-visible { opacity: 0.94; }
+@media (hover: none) {
+  .mute-btn { opacity: 0.88; }
+}
+.mute-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.2);
+  z-index: 17;
+}
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--signal), #ffe066);
+}
+
+/* Skin-matched tactile bottom dock pill */
+.meta-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 9px 7px 14px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, var(--abs-hi), var(--abs-base));
+  border: 1px solid var(--abs-edge);
+  color: var(--ink);
+  box-shadow: 0 5px 14px rgba(18, 18, 16, 0.16), inset 0 1px 0 var(--abs-specular);
+  max-width: min(94vw, 440px);
+}
+.meta-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 1px;
+}
+.meta-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.meta-sub {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  color: var(--ok-text);
+  white-space: nowrap;
+}
+.meta-sub.over { color: #d9480f; }
+
+.meta-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--btn-edge);
+  border-radius: 10px;
+  padding: 8px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  touch-action: manipulation;
+  transition: transform 0.08s ease;
+}
+.pill-btn:active { transform: translateY(1.5px); }
+.pill-btn-play {
+  background: linear-gradient(180deg, var(--signal-hi), var(--signal));
+  color: #ffffff;
+  border-color: var(--signal-lo);
+  box-shadow: 0 2.5px 0 var(--signal-lo);
+}
+.pill-btn-qr {
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));
+  color: var(--btn-ink);
+  box-shadow: 0 2.5px 0 var(--btn-edge);
+}
+
+/* Floating Navigation Rail */
+.nav-rail {
+  position: fixed;
+  right: max(14px, calc(50% - min(44vw, 250px) - 62px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.nav-arrow {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #b2ada0;
+  background: linear-gradient(180deg, #f5f3ed, #e2dfd6);
+  color: #1d1f21;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #b2ada0, 0 5px 12px rgba(0, 0, 0, 0.14);
+}
+.nav-arrow:active { transform: translateY(2px); box-shadow: 0 1px 0 #b2ada0; }
+.nav-arrow:disabled { opacity: 0.32; cursor: default; }
+.nav-dots { display: flex; flex-direction: column; gap: 7px; padding: 6px 0; }
+.nav-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  background: #c0bbb0;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.nav-dot.active {
+  background: #ff5000;
+  border-color: #a83300;
+  transform: scale(1.4);
+  box-shadow: 0 0 8px rgba(255, 80, 0, 0.55);
+}
+
+/* ============================================================================
+   2. PLAY / STUDIO WORKBENCH — SPLIT STAGE + PM-06 6x4 HARDWARE TOY
+   ============================================================================ */
+.play-stage-col {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+.play-stage-bezel .stage-frame {
+  height: min(74vh, 610px);
+  max-width: min(40vw, 355px);
+}
+.play-stage-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #4f4d46;
+  text-transform: uppercase;
+}
+
+/* 3D FLIP WRAPPER */
+.chassis-scene {
+  flex: 1 1 560px;
+  max-width: 680px;
+  width: 100%;
+  perspective: 1750px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flip-card {
+  width: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flip-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.chassis-face {
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border-radius: 24px;
+  background: linear-gradient(165deg, var(--abs-hi) 0%, var(--abs-base) 54%, var(--abs-lo) 100%);
+  border: 1px solid var(--abs-edge);
+  color: var(--ink);
+  box-shadow:
+    0 36px 70px -22px rgba(18, 18, 16, 0.42),
+    0 14px 26px -10px rgba(18, 18, 16, 0.26),
+    0 3px 6px -1px rgba(18, 18, 16, 0.22),
+    inset 0 2px 0 var(--abs-specular),
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -4px 0 var(--abs-lip),
+    inset 0 -5px 6px rgba(0, 0, 0, 0.14);
+  padding: 15px 17px 17px;
+  position: relative;
+  overflow: hidden;
+}
+/* Hairline molded faceplate parting seam */
+.chassis-face::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 20px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), inset 0 1px 0 var(--abs-specular);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chassis-front {
+  z-index: 2;
+  transition: visibility 0s linear 0s;
+}
+.flip-card.flipped .chassis-front {
+  pointer-events: none;
+  z-index: 1;
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+
+.chassis-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 10px;
+  background: linear-gradient(165deg, var(--abs-base) 0%, var(--abs-lo) 100%);
+  pointer-events: none;
+  z-index: 1;
+  visibility: hidden;
+  transition: visibility 0s linear 0.3s;
+}
+.flip-card.flipped .chassis-back {
+  pointer-events: auto;
+  z-index: 3;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+/* Countersunk 6-lobe Torx T6 screws with varied corner rotations */
+.torx {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e2e0d8, #9c988f 65%, #5f5c55);
+  box-shadow: inset 0 1.5px 2.5px rgba(0, 0, 0, 0.52), 0 1px 0 var(--abs-specular);
+  z-index: 5;
+  pointer-events: none;
+}
+.torx::after {
+  content: '';
+  position: absolute;
+  inset: 1.5px;
+  background: var(--torx-star) center / contain no-repeat;
+}
+.torx-tl { top: 8px; left: 8px; transform: rotate(12deg); }
+.torx-tr { top: 8px; right: 8px; transform: rotate(37deg); }
+.torx-bl { bottom: 8px; left: 8px; transform: rotate(24deg); }
+.torx-br { bottom: 8px; right: 8px; transform: rotate(51deg); }
+
+/* TOP CHASSIS BEZEL */
+.chassis-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 11px;
+  padding: 0 5px;
+  flex-wrap: wrap;
+}
+.bezel-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hw-btn-back {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  padding: 6px 10px;
+  min-height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--btn-edge);
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));
+  color: var(--btn-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 var(--btn-edge);
+}
+.hw-btn-back:active { transform: translateY(1.5px); box-shadow: 0 0.5px 0 var(--btn-edge); }
+
+.model-stamp {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.04;
+}
+.model-code {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.model-name {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+/* Voice selector LED cluster */
+.voice-cluster {
+  display: flex;
+  gap: 5px;
+}
+.voice-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 8px;
+  min-height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--btn-edge);
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--btn-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 0 var(--btn-edge);
+}
+.voice-btn.is-muted { opacity: 0.42; }
+.voice-btn.is-active {
+  border-color: var(--vc);
+  box-shadow: 0 0 0 1px var(--vc), 0 2px 0 var(--btn-edge);
+}
+.voice-led {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 50%;
+  background: rgba(120, 120, 120, 0.55);
+}
+.voice-btn:not(.is-muted) .voice-led {
+  background: var(--vc);
+  box-shadow: 0 0 6px var(--vc);
+}
+
+/* 10-LED URL Golf Meter */
+.golf-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.golf-leds {
+  display: flex;
+  gap: 2.5px;
+}
+.golf-led {
+  width: 6px;
+  height: 9px;
+  border-radius: 1.5px;
+  background: var(--well-deep);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.32);
+}
+.golf-led.lit {
+  background: var(--mint);
+  box-shadow: 0 0 5px rgba(18, 184, 134, 0.72);
+}
+.golf-led.lit.warn {
+  background: var(--mustard);
+  box-shadow: 0 0 5px rgba(240, 176, 0, 0.75);
+}
+.golf-led.lit.over {
+  background: var(--red);
+  box-shadow: 0 0 6px rgba(224, 49, 49, 0.8);
+}
+.golf-txt {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.golf-txt.is-over { color: var(--red); }
+
+/* ============================================================================
+   3. THE 6×4 SNAP-CIRCUITS × TEENAGE ENGINEERING PEGBOARD
+   ============================================================================ */
+.deck-mount {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.pegboard-frame {
+  position: relative;
+  padding: 14px 11px 11px 17px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, var(--well-deep) 0%, var(--well) 100%);
+  box-shadow:
+    inset 0 4px 10px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(0, 0, 0, 0.16),
+    0 1px 0 var(--abs-specular);
+  border: 1px solid var(--abs-edge);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.deck-mount.is-studio .pegboard-frame {
+  border: 2px dashed var(--signal);
+  box-shadow:
+    inset 0 3px 8px rgba(255, 80, 0, 0.14),
+    0 0 0 3px rgba(255, 80, 0, 0.14);
+}
+
+.peg-coords-top {
+  position: absolute;
+  top: 2px;
+  left: 17px;
+  right: 11px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  color: var(--coord-ink);
+}
+.peg-coords-left {
+  position: absolute;
+  top: 14px;
+  bottom: 11px;
+  left: 5px;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  color: var(--coord-ink);
+}
+
+.pegboard-grid {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 4;
+}
+
+.peg-holes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 7px;
+}
+
+.peg-cell {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--peg-line);
+  box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Chrome Snap-Circuits snap-fastener stud inside molded collar */
+.peg-stud {
+  width: 38%;
+  height: 38%;
+  min-width: 16px;
+  min-height: 16px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.72), var(--peg-collar) 68%, rgba(0, 0, 0, 0.28) 100%);
+  box-shadow:
+    0 3px 4px rgba(0, 0, 0, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.72);
+  position: relative;
+}
+.peg-stud::after {
+  content: '';
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #181a1c 0% 34%, #6a6d72 38%, #f2f4f7 56%, #888c92 78%, #d4d8dc 100%);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 0.5px 0 rgba(255, 255, 255, 0.72);
+}
+
+.trace-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.modules-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 7px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.snap-ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9;
+  opacity: 0;
+  border-radius: 12px;
+  background: rgba(18, 184, 134, 0.28);
+  border: 2px solid var(--mint);
+}
+.snap-ghost.show { opacity: 1; }
+.snap-ghost.bad {
+  background: rgba(224, 49, 49, 0.28);
+  border-color: var(--red);
+}
+
+/* Chunky Snap-On Module Block with 4 corner locking pins */
+.mod-slot {
+  pointer-events: auto;
+  position: relative;
+  border-radius: 11px;
+  background: linear-gradient(170deg, var(--mod-hi) 0%, var(--mod-base) 58%, var(--mod-lo) 100%);
+  border: 1px solid var(--mod-edge);
+  box-shadow:
+    0 4px 0 var(--mod-skirt),
+    0 7px 14px -4px rgba(0, 0, 0, 0.34),
+    inset 0 1.5px 0 var(--mod-specular),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.14);
+  padding: 5px;
+  display: flex;
+  overflow: hidden;
+  transition: box-shadow 0.14s ease;
+}
+.mod-slot::before {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background:
+    radial-gradient(circle, rgba(0, 0, 0, 0.22) 1px, transparent 1.5px) top left / 6px 6px no-repeat,
+    radial-gradient(circle, rgba(0, 0, 0, 0.22) 1px, transparent 1.5px) top right / 6px 6px no-repeat,
+    radial-gradient(circle, rgba(0, 0, 0, 0.22) 1px, transparent 1.5px) bottom left / 6px 6px no-repeat,
+    radial-gradient(circle, rgba(0, 0, 0, 0.22) 1px, transparent 1.5px) bottom right / 6px 6px no-repeat;
+  pointer-events: none;
+  z-index: 1;
+}
+.mod-slot.selected {
+  box-shadow:
+    0 0 0 2.5px var(--signal),
+    0 4px 0 var(--mod-skirt),
+    0 10px 18px -6px rgba(255, 80, 0, 0.38);
+  z-index: 6;
+}
+
+/* Module cap color palettes */
+.cap-o { --cap-hi: #ff702c; --cap-base: #ff5000; --cap-lo: #b83900; --cap-ink: #ffffff; }
+.cap-c { --cap-hi: #fbfaf6; --cap-base: #ece9e0; --cap-lo: #c4bfb1; --cap-ink: #1e2022; }
+.cap-d { --cap-hi: #464b52; --cap-base: #2a2d32; --cap-lo: #141618; --cap-ink: #f4f2ec; }
+.cap-g { --cap-hi: #2de2aa; --cap-base: #12b886; --cap-lo: #0a845f; --cap-ink: #ffffff; }
+.cap-b { --cap-hi: #4f86f7; --cap-base: #2563eb; --cap-lo: #1842a3; --cap-ink: #ffffff; }
+.cap-y { --cap-hi: #ffd545; --cap-base: #f0b000; --cap-lo: #b58300; --cap-ink: #221f14; }
+
+/* Subsurface frosted LED pinhole */
+.mod-led {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5);
+  z-index: 3;
+  transition: background 0.08s ease, box-shadow 0.08s ease;
+}
+.mod-led.lit,
+.te-pad.is-pressed .mod-led {
+  background: #ffffff;
+  box-shadow: 0 0 2px #fff, 0 0 7px #fff, 0 0 16px 3px var(--cap-base);
+}
+
+.mod-micro-lbl {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  opacity: 0.86;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* CONCAVE ELASTOMER PAD / 2x2 JUMBO TOY BUTTON */
+.te-pad {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 9px;
+  border: 1px solid var(--cap-lo);
+  background: linear-gradient(180deg, var(--cap-hi) 0%, var(--cap-base) 100%);
+  box-shadow:
+    0 4px 0 var(--cap-lo),
+    inset 0 2px 3px rgba(255, 255, 255, 0.38),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  transition: transform 0.05s ease, box-shadow 0.05s ease, filter 0.06s ease;
+}
+.te-pad.is-big {
+  border-radius: 11px;
+  box-shadow:
+    0 6px 0 var(--cap-lo),
+    inset 0 4px 8px rgba(255, 255, 255, 0.34),
+    inset 0 -6px 14px rgba(0, 0, 0, 0.2);
+}
+.te-pad.is-perf {
+  border-style: dashed;
+}
+.te-pad:active,
+.te-pad.is-pressed {
+  transform: translateY(3px);
+  filter: brightness(1.07);
+  box-shadow: 0 1px 0 var(--cap-lo), inset 0 3px 10px rgba(0, 0, 0, 0.26);
+}
+.te-pad.is-big:active,
+.te-pad.is-big.is-pressed {
+  transform: translateY(5px);
+}
+
+.pad-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 82%;
+  height: 82%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 52% 68%, rgba(255, 255, 255, 0.2) 0%, rgba(0, 0, 0, 0.12) 100%);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.2), inset 0 -2px 4px rgba(255, 255, 255, 0.2);
+}
+.pad-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--cap-ink);
+  text-align: center;
+  white-space: nowrap;
+}
+.te-pad.is-big .pad-label {
+  font-size: clamp(12px, 2.3vw, 15px);
+  letter-spacing: 0.08em;
+}
+.pad-sub {
+  font-family: var(--mono);
+  font-size: 6.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--cap-ink);
+  opacity: 0.82;
+  white-space: nowrap;
+}
+.te-pad.is-big .pad-sub {
+  font-size: 8px;
+}
+
+.step-dots {
+  display: flex;
+  gap: 4px;
+  margin-top: 3px;
+}
+.step-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+.step-dots i.lit {
+  background: #ffffff;
+  box-shadow: 0 0 6px #fff;
+}
+
+/* FOOLPROOF SCALE STRIP */
+.te-strip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  position: relative;
+  z-index: 2;
+}
+.mod-micro-hdr {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--mono);
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  padding: 0 2px;
+}
+.voice-dot { width: 5px; height: 5px; border-radius: 50%; }
+.strip-keys { flex: 1; display: flex; gap: 4px; }
+.strip-key {
+  flex: 1;
+  border-radius: 6px;
+  border: 1px solid var(--cap-lo);
+  background: linear-gradient(180deg, var(--cap-hi), var(--cap-base));
+  box-shadow: 0 3px 0 var(--cap-lo), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  color: var(--cap-ink);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding-bottom: 5px;
+  position: relative;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.strip-key:active,
+.strip-key.is-pressed { transform: translateY(2px); box-shadow: 0 1px 0 var(--cap-lo); }
+.strip-led {
+  position: absolute;
+  top: 5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.25);
+}
+.strip-key.is-pressed .strip-led { background: var(--signal); box-shadow: 0 0 6px var(--signal); }
+.strip-note { font-family: var(--mono); font-size: 9px; font-weight: 800; }
+
+/* MACHINED KNURLED ROTARY KNOB — STATIONARY DESK SHADOW & LIGHT DOME! */
+.te-knob {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: ns-resize;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+.knob-well {
+  position: relative;
+  width: 68%;
+  max-width: 52px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.knob-ticks {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+}
+.knob-body {
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  position: relative;
+  box-shadow:
+    0 5px 9px rgba(0, 0, 0, 0.36),
+    0 2px 0 var(--knob-rim-lo),
+    0 0 0 1px rgba(0, 0, 0, 0.32);
+}
+.knob-rotor {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #b8b8ba, #707175);
+}
+.knob-knurl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(0, 0, 0, 0.28) 0deg 4deg, rgba(255, 255, 255, 0.34) 4deg 7deg, transparent 7deg 10deg);
+}
+.knob-notch {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px;
+  height: 40%;
+  border-radius: 2px;
+  background: var(--signal);
+  z-index: 3;
+}
+/* Stationary brushed anodized aluminum dome (11 o'clock reflection never spins!) */
+.knob-light-dome {
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.6) 0%, transparent 58%),
+    conic-gradient(from 15deg, #eceae4, #bdbec0, #f5f4f0, #aeb0b4, #eceae4);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 0 0 0.5px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 2;
+}
+.knob-lbl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 7px;
+  max-width: 100%;
+  overflow: hidden;
+}
+.knob-val { color: var(--signal); }
+
+/* TICK-RULED CONCAVE SADDLE FADER */
+.te-fader {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  cursor: pointer;
+  position: relative;
+  z-index: 2;
+}
+.te-fader.is-vert { flex-direction: column; padding: 6px 2px 3px; }
+.te-fader.is-horiz { flex-direction: row; padding: 2px 6px; }
+.fader-slot-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 0;
+}
+.te-fader.is-horiz .fader-slot-wrap { flex-direction: column; }
+.fader-scale {
+  opacity: 0.45;
+  pointer-events: none;
+}
+.te-fader.is-vert .fader-scale {
+  width: 6px;
+  height: 88%;
+  background: repeating-linear-gradient(to bottom, var(--ink) 0 1px, transparent 1px 7px);
+}
+.te-fader.is-horiz .fader-scale {
+  height: 5px;
+  width: 88%;
+  background: repeating-linear-gradient(to right, var(--ink) 0 1px, transparent 1px 8px);
+}
+.fader-track {
+  position: relative;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16181a, #090a0b 50%, #16181a);
+  box-shadow: inset 0 2px 5px #000, 0 1px 0 var(--abs-specular);
+}
+.te-fader.is-vert .fader-track { width: 8px; height: 100%; }
+.te-fader.is-horiz .fader-track { height: 8px; width: 100%; }
+.fader-fill { position: absolute; border-radius: 999px; background: var(--signal); }
+.te-fader.is-vert .fader-fill { left: 0; right: 0; bottom: 0; }
+.te-fader.is-horiz .fader-fill { top: 0; bottom: 0; left: 0; }
+.fader-thumb {
+  position: absolute;
+  background: linear-gradient(180deg, #f8f6f0 0%, #c6c2b6 38%, #eae7de 52%, #c2beb2 66%, #d8d4c8 100%);
+  border: 1px solid #7f7b70;
+  border-radius: 5px;
+  box-shadow: 0 4px 7px rgba(0, 0, 0, 0.42), 0 1px 0 #66635a, inset 0 1px 0 #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.te-fader.is-vert .fader-thumb { width: 28px; height: 15px; left: 50%; transform: translate(-50%, 50%); }
+.te-fader.is-horiz .fader-thumb { width: 15px; height: 28px; top: 50%; transform: translate(-50%, -50%); }
+.fader-groove { background: var(--signal); border-radius: 1px; }
+.te-fader.is-vert .fader-groove { width: 16px; height: 2.5px; }
+.te-fader.is-horiz .fader-groove { width: 2.5px; height: 16px; }
+
+/* MECHANICAL BAT-SWITCH TOGGLE WITH I / O */
+.te-toggle {
+  flex: 1;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  position: relative;
+  z-index: 2;
+  touch-action: manipulation;
+}
+.toggle-body {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.toggle-io {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 28px;
+  font-family: var(--mono);
+  font-size: 6.5px;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+.toggle-well {
+  width: 22px;
+  height: 36px;
+  border-radius: 999px;
+  background: #1b1d20;
+  border: 1.5px solid var(--mod-edge);
+  padding: 2.5px;
+  box-shadow: inset 0 3px 7px rgba(0, 0, 0, 0.8), 0 1px 0 var(--abs-specular);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.te-toggle.is-on .toggle-well { align-items: flex-start; }
+.toggle-lever {
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #faf9f5, #c8c4b8);
+  border: 1px solid #757268;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+.te-toggle.is-on .toggle-lever {
+  background: linear-gradient(180deg, var(--cap-hi), var(--cap-base));
+  border-color: var(--cap-lo);
+}
+
+/* SMOKED-ACRYLIC MINI OLED SCOPE */
+.te-oled {
+  flex: 1;
+  border-radius: 8px;
+  background: #0b0e10;
+  border: 2px solid #1d2023;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.88);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+.oled-canvas { width: 100%; height: 100%; display: block; }
+.oled-glare {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.14) 0 1px, transparent 1px 3px),
+    linear-gradient(132deg, rgba(255, 255, 255, 0.12) 0%, transparent 44%);
+  pointer-events: none;
+}
+
+/* Studio Edit Overlay & Non-overlapping OLED badge */
+.studio-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  cursor: grab;
+  touch-action: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 3px;
+}
+.mod-oled .studio-overlay {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 3px 4px 10px;
+}
+.mod-knob .studio-overlay,
+.mod-toggle .studio-overlay,
+.mod-fader .studio-overlay {
+  align-items: flex-start;
+  justify-content: flex-end;
+}
+.studio-overlay:active { cursor: grabbing; }
+.studio-grip {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  background: rgba(20, 22, 24, 0.86);
+  color: #fff;
+  padding: 1.5px 4px;
+  border-radius: 4px;
+}
+
+/* ============================================================================
+   STUDIO MODE: TOY-FIRST INSPECTOR + PARTS TRAY
+   ============================================================================ */
+.studio-drawer {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  background: linear-gradient(180deg, var(--well), var(--well-deep));
+  border: 1px solid var(--abs-edge);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.18);
+}
+.deck-mount.is-studio .studio-drawer { display: flex; }
+
+.insp-empty {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  text-align: center;
+  padding: 3px;
+}
+.insp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.insp-input {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  padding: 5px 7px;
+  min-height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--btn-edge);
+  background: var(--btn-hi);
+  color: var(--btn-ink);
+  width: 74px;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.insp-group { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.insp-chip {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 5px 7px;
+  min-height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--btn-edge);
+  background: var(--btn-hi);
+  color: var(--btn-ink);
+  cursor: pointer;
+}
+.insp-chip.active { background: var(--cc); border-color: var(--cc); color: #fff; }
+.insp-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+.insp-swatch.active {
+  border-color: var(--ink);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 2px #fff;
+}
+.insp-del {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 5px 8px;
+  min-height: 28px;
+  border-radius: 6px;
+  border: 1px solid #a82020;
+  background: var(--red);
+  color: #fff;
+  cursor: pointer;
+}
+
+.parts-tray-wrap {
+  padding-top: 6px;
+  border-top: 1px solid rgba(0, 0, 0, 0.14);
+}
+.tray-hdr {
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.tray-sub { color: var(--ink-muted); font-weight: 600; }
+.parts-tray {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 2px 12px 6px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--btn-edge) transparent;
+}
+.parts-tray::-webkit-scrollbar { height: 5px; }
+.parts-tray::-webkit-scrollbar-thumb { background: var(--btn-edge); border-radius: 999px; }
+.tray-item {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 6px 9px;
+  min-height: 44px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-edge);
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));
+  color: var(--btn-ink);
+  box-shadow: 0 2px 0 var(--btn-edge);
+  cursor: pointer;
+  touch-action: none;
+}
+.tray-item:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--btn-edge); }
+.tray-size { font-family: var(--mono); font-size: 8px; font-weight: 800; color: var(--signal); }
+.tray-name { font-family: var(--mono); font-size: 9px; font-weight: 800; color: var(--btn-ink); }
+.tray-desc { font-size: 7.5px; color: var(--ink-muted); }
+
+/* ============================================================================
+   BOTTOM CHASSIS BEZEL (TRANSPORT, SPEAKER GRILLE, LOCK, FLIP)
+   ============================================================================ */
+.chassis-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 11px;
+  padding: 0 3px;
+  flex-wrap: wrap;
+}
+.transport-cluster { display: flex; align-items: center; gap: 5px; }
+
+.tr-btn {
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--btn-edge);
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));
+  box-shadow: 0 3px 0 var(--btn-edge);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--btn-ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.tr-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-edge); }
+.tr-btn:disabled { opacity: 0.38; cursor: default; }
+
+.tr-play.is-on {
+  background: linear-gradient(180deg, #2ce0a8, #12b886);
+  border-color: #0b805d;
+  box-shadow: 0 3px 0 #09694c;
+  color: #fff;
+}
+.tr-rec {
+  background: linear-gradient(180deg, #4b4f54, #292c30);
+  border-color: #141618;
+  box-shadow: 0 3px 0 #101214;
+  color: #f4f2ec;
+}
+.rec-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 2px rgba(224, 49, 49, 0.35); }
+.tr-rec.is-countin .rec-dot { background: var(--mustard); animation: pulseLed 0.35s ease infinite alternate; }
+.tr-rec.is-rec .rec-dot { background: #ff4d4d; box-shadow: 0 0 10px #ff3b3b; animation: pulseLed 0.45s ease infinite alternate; }
+@keyframes pulseLed { from { opacity: 0.45; } to { opacity: 1; } }
+
+/* Braun dual-layer countersunk speaker grille */
+.speaker-grille {
+  width: 63px;
+  height: 28px;
+  background-image:
+    radial-gradient(circle at 3.5px 3.5px, #16181a 1.45px, transparent 1.75px),
+    radial-gradient(circle at 4px 4.3px, var(--abs-specular) 1.2px, transparent 1.75px);
+  background-size: 7px 7px;
+  opacity: 0.88;
+}
+
+.mode-right { display: flex; align-items: center; gap: 7px; }
+.lock-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  min-height: 36px;
+  border-radius: 8px;
+  background: #1d1f22;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.72);
+  cursor: pointer;
+  border: none;
+  touch-action: manipulation;
+}
+.lock-opt {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 6px 9px;
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.46);
+  letter-spacing: 0.05em;
+}
+.lock-switch:not(.is-edit) .lock-play {
+  background: linear-gradient(180deg, #faf9f5, #dcd8ce);
+  color: #1e2022;
+}
+.lock-switch.is-edit .lock-edit {
+  background: linear-gradient(180deg, var(--signal-hi), var(--signal));
+  color: #fff;
+  box-shadow: 0 0 8px rgba(255, 80, 0, 0.45);
+}
+.tr-flip {
+  background: linear-gradient(180deg, var(--signal-hi), var(--signal));
+  border-color: var(--signal-lo);
+  box-shadow: 0 3px 0 var(--signal-lo);
+  color: #fff;
+}
+
+/* ============================================================================
+   4. BACKPLATE: LASER-ENGRAVED QR DOOR, SECRET AA BATT BAY, DIP & FR-4 PCB
+   ============================================================================ */
+.back-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 8px;
+  padding: 0 4px;
+}
+.back-title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+.back-hdr-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.skin-dots {
+  display: flex;
+  gap: 5px;
+  padding: 3px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.14);
+}
+.skin-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+.skin-dot.active {
+  border-color: var(--signal);
+  box-shadow: 0 0 0 1.5px #fff;
+  transform: scale(1.15);
+}
+
+.back-bay {
+  flex: 1;
+  position: relative;
+  z-index: 3;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 2px solid var(--bay-rim);
+  box-shadow:
+    inset 0 8px 18px rgba(0, 0, 0, 0.72),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.54),
+    0 1px 0 var(--abs-specular);
+  background: var(--pcb-bg);
+  min-height: 360px;
+}
+.bay-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 4;
+  pointer-events: none;
+}
+.bay-rail-top { top: 0; }
+.bay-rail-bot { bottom: 0; }
+
+/* Secret Toy Compartment + FR-4 PCB Cavity */
+.pcb-cavity {
+  position: absolute;
+  inset: 0;
+  background-color: var(--pcb-bg);
+  padding: 10px 44px 10px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--pcb-silk);
+  overflow: hidden;
+}
+.pcb-artwork {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.secret-hw-strip,
+.pcb-silk-top,
+.pcb-editor,
+.pcb-err,
+.pcb-actions {
+  position: relative;
+  z-index: 2;
+}
+
+/* Removable AA Batteries + 4 Miniature PCB DIP Switches */
+.secret-hw-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: rgba(5, 11, 8, 0.62);
+  border: 1px solid rgba(217, 240, 228, 0.22);
+  border-radius: 8px;
+  padding: 6px 8px;
+  flex-wrap: wrap;
+}
+.batt-bay {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aa-cell {
+  display: inline-flex;
+  align-items: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 0;
+}
+.aa-cell.is-popped {
+  transform: translateY(-6px) rotate(-8deg);
+  filter: brightness(0.8);
+}
+.aa-nub {
+  width: 4px;
+  height: 11px;
+  border-radius: 2px 0 0 2px;
+  background: #d8d5cd;
+}
+.aa-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #ff702c 0%, #c93b00 45%, #1e2022 46%, #141618 100%);
+  border: 1px solid #0e0f11;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+}
+.turbo-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  border: 1.5px solid #d4af37;
+  background: #1b1710;
+  color: #ffd95c;
+  font-family: var(--mono);
+  font-size: 8px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.turbo-cell.is-on {
+  background: linear-gradient(180deg, #ffe033, #f0b000);
+  color: #161306;
+  box-shadow: 0 0 12px rgba(255, 224, 51, 0.65);
+}
+
+.dip-bank {
+  display: flex;
+  gap: 5px;
+  background: #a61e1e;
+  border: 1.5px solid #6b1111;
+  border-radius: 5px;
+  padding: 3px 5px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+.dip-sw {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 6.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+.dip-slot {
+  width: 14px;
+  height: 18px;
+  border-radius: 2px;
+  background: #2b0909;
+  padding: 1.5px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.dip-sw.is-on .dip-slot { align-items: flex-start; }
+.dip-nub {
+  width: 100%;
+  height: 8px;
+  border-radius: 1px;
+  background: #f4f2ec;
+  display: block;
+}
+.dip-sw.is-on .dip-nub {
+  background: #ffe066;
+  box-shadow: 0 0 6px #ffe066;
+}
+
+.pcb-silk-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.pcb-tabs { display: flex; gap: 4px; }
+.pcb-tab {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 5px 8px;
+  min-height: 28px;
+  border-radius: 4px;
+  border: 1px solid rgba(217, 240, 228, 0.34);
+  background: #0c1d16;
+  color: rgba(217, 240, 228, 0.88);
+  cursor: pointer;
+}
+.pcb-tab.active {
+  background: var(--pcb-gold);
+  border-color: var(--pcb-gold);
+  color: #14221b;
+}
+.pcb-chip-label {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  color: var(--pcb-gold);
+  background: rgba(5, 11, 8, 0.86);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+.pcb-editor {
+  flex: 1;
+  width: 100%;
+  min-height: 96px;
+  resize: none;
+  border-radius: 6px;
+  border: 1px solid rgba(217, 240, 228, 0.28);
+  background: rgba(4, 11, 8, 0.86);
+  color: #9bf6cc;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.42;
+  padding: 7px;
+  user-select: text;
+  -webkit-user-select: text;
+  scrollbar-width: thin;
+  scrollbar-color: #2f5e4b rgba(5, 13, 10, 0.78);
+}
+.pcb-editor::-webkit-scrollbar { width: 6px; height: 6px; }
+.pcb-editor::-webkit-scrollbar-track { background: rgba(5, 13, 10, 0.65); }
+.pcb-editor::-webkit-scrollbar-thumb { background: #2f5e4b; border-radius: 999px; }
+.pcb-err {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: #ff9c9c;
+  background: rgba(180, 30, 30, 0.4);
+  border: 1px solid var(--red);
+  border-radius: 5px;
+  padding: 4px 7px;
+  display: none;
+}
+.pcb-err.show { display: block; }
+.pcb-actions { display: flex; gap: 6px; align-items: center; justify-content: space-between; }
+.pcb-btn-row { display: flex; gap: 5px; }
+.pcb-btn {
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 6px 10px;
+  min-height: 30px;
+  border-radius: 5px;
+  border: 1px solid var(--pcb-gold);
+  background: var(--pcb-gold);
+  color: #12211a;
+  cursor: pointer;
+}
+.pcb-btn-ghost {
+  background: #0c1d16;
+  color: var(--pcb-silk);
+  border-color: rgba(217, 240, 228, 0.4);
+}
+
+/* SLIDING BATTERY-DOOR WITH LASER-ENGRAVED QR WELL */
+.battery-door {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(155deg, var(--door-hi) 0%, var(--door-base) 62%, var(--door-lo) 100%);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 2px 0 var(--abs-specular),
+    -6px 0 18px rgba(0, 0, 0, 0.45);
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 13px;
+  transition: transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 6;
+  overflow: hidden;
+}
+.battery-door.is-open {
+  transform: translateX(calc(100% - 36px));
+  pointer-events: none;
+}
+.battery-door.is-open .door-grip { pointer-events: auto; }
+
+.door-grip {
+  position: relative;
+  z-index: 2;
+  flex: 0 0 34px;
+  align-self: stretch;
+  border-radius: 8px;
+  background: linear-gradient(90deg, var(--door-lo), var(--door-hi));
+  border: 1px solid var(--btn-edge);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: grab;
+  touch-action: none;
+  box-shadow: inset 0 1px 0 var(--abs-specular);
+}
+.grip-ridges { display: flex; flex-direction: column; gap: 4px; }
+.grip-rib {
+  width: 18px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--abs-specular), var(--door-lo), rgba(0, 0, 0, 0.38));
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.28);
+}
+.grip-arrow {
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 800;
+  color: var(--signal);
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+}
+
+.door-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* LASER-ENGRAVED QR WELL (debossed into plastic / milled satin Al inlay!) */
+.qr-engraved-well {
+  flex: 0 0 178px;
+  width: 178px;
+  padding: 9px 9px 7px;
+  border-radius: 9px;
+  border: 1px solid var(--qr-well-border);
+  background: linear-gradient(160deg, var(--qr-plate-lo), var(--qr-plate-hi));
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.24),
+    inset 0 -1px 0 var(--abs-specular),
+    0 1px 0 var(--abs-specular);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: zoom-in;
+}
+.qr-engraved-well::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) top left / 6px 1px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) top left / 1px 6px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) top right / 6px 1px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) top right / 1px 6px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) bottom left / 6px 1px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) bottom left / 1px 6px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) bottom right / 6px 1px no-repeat,
+    linear-gradient(var(--qr-etch-muted), var(--qr-etch-muted)) bottom right / 1px 6px no-repeat;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.qr-engraved-well svg {
+  width: 158px;
+  height: 158px;
+  display: block;
+}
+.qr-caption {
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--qr-etch-muted);
+  text-shadow: 0 1px 0 var(--qr-bevel-hi);
+}
+.qr-over {
+  width: 158px;
+  height: 158px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: var(--signal);
+  border: 1.5px dashed var(--signal);
+  border-radius: 6px;
+  padding: 10px;
+}
+
+.spec-col { flex: 1; display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.spec-heading { font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--ink); }
+.spec-bars { display: flex; height: 8px; border-radius: 999px; overflow: hidden; background: var(--well-deep); }
+.spec-seg { height: 100%; }
+.spec-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.spec-btns { display: flex; flex-direction: column; gap: 6px; }
+.spec-btn {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 8px 10px;
+  min-height: 36px;
+  border-radius: 7px;
+  border: 1px solid var(--btn-edge);
+  background: linear-gradient(180deg, var(--btn-hi), var(--btn-lo));
+  color: var(--btn-ink);
+  box-shadow: 0 2px 0 var(--btn-edge);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+}
+.spec-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--btn-edge); }
+.spec-btn-primary {
+  background: linear-gradient(180deg, var(--signal-hi), var(--signal));
+  border-color: var(--signal-lo);
+  box-shadow: 0 2px 0 var(--signal-lo);
+  color: #fff;
+}
+.encrypt-row { display: flex; gap: 5px; }
+.encrypt-input {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 10px;
+  padding: 6px 8px;
+  min-height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--btn-edge);
+  background: #faf9f5;
+  color: #1e2022;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.batt-polarity {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-hi), 0 -0.5px 0 var(--engrave-lo);
+  margin-top: 2px;
+}
+
+/* Molded debossed factory engraving featuring SHANGLE.ME/LOVE */
+.rear-engraving {
+  position: relative;
+  z-index: 3;
+  margin-top: 7px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--engrave-ink);
+  text-shadow: 0 1px 0 var(--engrave-hi), 0 -0.6px 0 var(--engrave-lo);
+}
+.engraved-mark { letter-spacing: 0.13em; }
+
+/* Modals & Toast */
+.qr-modal,
+.unlock-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 18, 20, 0.72);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  padding: 16px;
+}
+.qr-modal.open,
+.unlock-modal.open { display: flex; }
+.qr-modal-card,
+.unlock-card {
+  width: min(390px, 94vw);
+  background: #faf9f5;
+  border: 1px solid #b5b0a2;
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #1d1f21;
+}
+.qr-modal-title,
+.unlock-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.qr-modal-svg svg {
+  width: min(74vw, 310px);
+  height: min(74vw, 310px);
+  display: block;
+  border-radius: 8px;
+  border: 1px solid #dcd8ce;
+}
+.qr-modal-sub,
+.unlock-sub { font-size: 11px; color: #58564f; text-align: center; }
+.unlock-card { align-items: stretch; }
+.unlock-err { font-family: var(--mono); font-size: 10px; color: var(--red); display: none; }
+.unlock-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+.toast {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1c1f;
+  color: #f4f2ec;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 95;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; }
+
+/* ============================================================================
+   5. BULLETPROOF MOBILE RESPONSIVE (PORTRAIT 390×844 & LANDSCAPE 844×390)
+   ============================================================================ */
+
+/* Portrait phones & narrow tablets */
+@media (max-width: 580px) {
+  .desk-brand { display: none; }
+  .channel-bar {
+    top: 6px;
+    left: 8px;
+    right: 8px;
+    transform: none;
+    max-width: none;
+    padding: 4px 5px;
+    gap: 4px;
+  }
+  .ch-pill { padding: 5px 9px; font-size: 9px; min-height: 28px; }
+  .nav-rail {
+    right: 5px;
+    top: 46%;
+    gap: 4px;
+  }
+  .nav-arrow { width: 32px; height: 32px; }
+  .nav-counter { font-size: 8px; padding: 2px 5px; }
+
+  .slide { padding: 48px 8px 8px; }
+  .stage-bezel { padding: 7px; border-radius: 22px; }
+  .stage-bezel .stage-frame {
+    height: min(65dvh, 555px);
+    max-width: calc(100vw - 98px);
+  }
+  .mute-btn { opacity: 0.92; }
+  .meta-pill {
+    flex-direction: column;
+    align-items: stretch;
+    width: min(94vw, 360px);
+    padding: 9px 10px;
+    gap: 7px;
+  }
+  .meta-info {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .meta-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .pill-btn { min-height: 44px; font-size: 10.5px; text-align: center; }
+
+  /* Play Mode Portrait (390×844 zero-scroll thumb-ergonomic fit!) */
+  body.mode-play .studio-root {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding: 6px;
+    gap: 7px;
+    overflow-y: auto;
+  }
+  .play-stage-col { width: 100%; }
+  .play-stage-bezel {
+    width: 100%;
+    padding: 6px;
+    border-radius: 18px;
+  }
+  .play-stage-bezel .stage-frame {
+    width: 100%;
+    height: min(26dvh, 210px);
+    max-width: none;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+  .play-stage-tag { display: none; }
+
+  /* In Studio Edit Mode on portrait phone, compact the stage to a 74px visualizer strip so EVERYTHING fits inside 844px! */
+  .studio-root.is-edit-mode .play-stage-bezel .stage-frame {
+    height: 74px;
+  }
+
+  .chassis-scene {
+    flex: 0 0 auto;
+    max-width: none;
+    width: 100%;
+  }
+  .chassis-face {
+    padding: 12px 10px 12px;
+    border-radius: 20px;
+  }
+  .chassis-top {
+    margin-bottom: 8px;
+    gap: 5px;
+    padding: 0 2px;
+  }
+  .hw-btn-back { min-height: 36px; padding: 5px 8px; }
+  .voice-btn { min-height: 34px; padding: 4px 6px; }
+  .golf-meter { display: none; }
+
+  .pegboard-frame { padding: 12px 6px 8px 13px; }
+  .peg-holes, .modules-layer { gap: 5px; }
+  .mod-slot { padding: 3px; border-radius: 9px; }
+  .knob-well { width: 72%; }
+  .knob-lbl { font-size: 6px; }
+  .knob-name { display: none; } /* Prevents "SPEED 124" clipping on 390px! */
+  .knob-val { font-size: 8px; font-weight: 800; }
+
+  .speaker-grille { display: none; }
+  .chassis-bottom { margin-top: 8px; gap: 6px; padding: 0; }
+  .transport-cluster { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .mode-right { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .tr-btn { min-height: 42px; height: 42px; justify-content: center; padding: 0 6px; font-size: 9.5px; }
+  .lock-switch { min-height: 42px; justify-content: stretch; }
+  .lock-opt { flex: 1; text-align: center; padding: 9px 6px; }
+
+  /* Rear Bay Portrait: FULL-WIDTH vertical battery cover slide! */
+  .chassis-back { padding: 11px 10px 8px; }
+  .back-title { font-size: 9.5px; }
+  .back-bay { min-height: 460px; }
+  .battery-door {
+    flex-direction: column-reverse;
+    padding: 10px 10px 6px;
+    gap: 8px;
+  }
+  .battery-door.is-open {
+    transform: translateY(calc(-100% + 40px));
+  }
+  .door-grip {
+    flex: 0 0 34px;
+    width: 100%;
+    flex-direction: row;
+    gap: 10px;
+  }
+  .grip-ridges { flex-direction: row; }
+  .grip-rib { width: 4px; height: 14px; }
+  .grip-arrow { writing-mode: horizontal-tb; letter-spacing: 0.12em; }
+  .door-content {
+    flex-direction: column;
+    width: 100%;
+    overflow-y: auto;
+    gap: 8px;
+  }
+  .qr-engraved-well {
+    flex: 0 0 auto;
+    width: 148px;
+  }
+  .qr-engraved-well svg, .qr-over { width: 128px; height: 128px; }
+  .spec-col { width: 100%; }
+  .spec-btn { min-height: 40px; text-align: center; }
+  .pcb-cavity { padding: 48px 8px 8px 8px; }
+  .pcb-tab { min-height: 34px; padding: 5px 9px; }
+  .pcb-btn { min-height: 36px; }
+  .rear-engraving { font-size: 6.5px; flex-wrap: wrap; justify-content: center; gap: 4px 10px; }
+
+  .insp-chip, .insp-del, .insp-input { min-height: 34px; }
+  .insp-swatch { width: 28px; height: 28px; }
+}
+
+/* Tablet portrait / medium split */
+@media (min-width: 581px) and (max-width: 900px) {
+  body.mode-play .studio-root {
+    flex-direction: column;
+    overflow-y: auto;
+    justify-content: flex-start;
+    padding: 10px;
+    gap: 12px;
+  }
+  .play-stage-bezel .stage-frame {
+    height: min(32vh, 260px);
+    aspect-ratio: 16 / 9;
+    max-width: 92vw;
+  }
+  .play-stage-tag { display: none; }
+  .chassis-scene { flex: 0 0 auto; max-width: 580px; }
+}
+
+/* LANDSCAPE PHONE HANDHELD MODE (844×390 ZERO-SCROLL SWITCH / PLAYDATE LAYOUT!) */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.mode-play .studio-root {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    padding: 6px 10px;
+    gap: 10px;
+    overflow: hidden;
+  }
+  .play-stage-col {
+    flex: 0 0 38%;
+    max-width: 320px;
+    height: 100%;
+    justify-content: center;
+  }
+  .play-stage-bezel {
+    width: 100%;
+    height: 100%;
+    padding: 6px;
+    border-radius: 18px;
+    display: flex;
+  }
+  .play-stage-bezel .stage-frame {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    border-radius: 12px;
+  }
+  .play-stage-tag { display: none; }
+  .chassis-scene {
+    flex: 1 1 62%;
+    height: 100%;
+    max-width: 560px;
+  }
+  .flip-card { height: 100%; }
+  .chassis-face {
+    height: 100%;
+    padding: 8px 10px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .chassis-top { margin-bottom: 4px; flex-wrap: nowrap; }
+  .golf-meter, .speaker-grille { display: none; }
+  .deck-mount { flex: 1; min-height: 0; justify-content: center; }
+  .pegboard-frame { padding: 10px 6px 6px 13px; flex: 1; display: flex; min-height: 0; }
+  .pegboard-grid { aspect-ratio: auto; flex: 1; width: 100%; height: 100%; }
+  .peg-holes, .modules-layer { gap: 4px; }
+  .mod-slot { padding: 2px; border-radius: 8px; }
+  .knob-well { width: 56%; max-width: 38px; }
+  .chassis-bottom { margin-top: 4px; flex-wrap: nowrap; gap: 5px; }
+  .tr-btn { height: 32px; padding: 0 8px; font-size: 9px; }
+  .lock-switch { min-height: 32px; }
+  .lock-opt { padding: 4px 6px; font-size: 8.5px; }
+  .back-bay { min-height: 0; }
+  .qr-engraved-well { flex: 0 0 132px; width: 132px; padding: 6px; }
+  .qr-engraved-well svg, .qr-over { width: 118px; height: 118px; }
+  .rear-engraving { display: none; }
+}
